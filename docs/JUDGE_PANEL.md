@@ -81,7 +81,7 @@ Build: `main` after #85, plus the measured Eval Lab (#86). Video: `fieldproof-de
 | The video and the site show different Office Desk numbers (video: 13% readiness and 1 conflict; site: 6/64 and 2 conflicts) | 3 |
 | The video chart and the Eval Lab put the 4B research model first. Make the shipped 0.8B the hero ("matches the cloud model, runs on the phone") | 3 |
 | The Field App opens on an empty start screen. Open it with a sample photo and the fuse box warning, or add a "see a warning" button | 2 |
-| Show how a report gets into Reonic, and add a price or a one-crew pilot offer | 2 |
+| Show how a report gets into Reonic. Add a price or a one-crew pilot offer | 2 |
 | Build the Reonic HQ report from visit 1, so the totals match | 1 |
 | Give the Eval Lab one headline line: "0.7% before training, 77.8% after" | 1 |
 
