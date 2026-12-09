@@ -14,23 +14,25 @@
 > **Open:** [the product page](https://rhaveen-sa.github.io/fieldproof-ai/): what it is in two lines, the demo video, then one click into each view.
 > **Watch:** [2:26 demo video](https://github.com/rhaveen-sa/fieldproof-ai/releases/download/demo-video-2026-12-09/fieldproof-demo.mp4)
 > **Try it:** [Field App (consultant)](https://rhaveen-sa.github.io/fieldproof-ai/worker) · [Office Desk (planner, real Reonic visit 1)](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) · [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) · [Homeowner Link](https://rhaveen-sa.github.io/fieldproof-ai/verify/demo) · [Stage view](https://rhaveen-sa.github.io/fieldproof-ai/stage?visit=reonic_1)
-> **Proof:** [Partner proof](docs/PARTNER_PROOF.md) · [Aikido security scan](docs/AIKIDO_SCAN.md) · [Verified numbers](docs/FACTS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Pitch deck](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
+> **Proof:** [Partner proof](docs/PARTNER_PROOF.md) · [Judge panel](docs/JUDGE_PANEL.md) · [Aikido security scan](docs/AIKIDO_SCAN.md) · [Verified numbers](docs/FACTS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Pitch deck](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
 
 Built for the **Reonic: Site Visit Copilot** track at Big Berlin Hack 2026.
 
 ## Product tour: one real visit, every view (2 minutes, nothing to install)
 
-**Watch first:** [2:26 demo video](https://github.com/rhaveen-sa/fieldproof-ai/releases/download/demo-video-2026-12-09/fieldproof-demo.mp4). A consultant photographs an old fuse box in a basement with no signal. FieldProof flags the EUR 2,500 risk on site and fills the Reonic checklist with proof for every answer. The planner then sees real Reonic visit 1: an asbestos roof the homeowner called clay tiles, and 6 risks worth EUR 8,550 found before install day.
+**Watch first:** [2:26 demo video](https://github.com/rhaveen-sa/fieldproof-ai/releases/download/demo-video-2026-12-09/fieldproof-demo.mp4). A consultant photographs an old fuse box in a basement with no signal. FieldProof flags the EUR 2,500 risk on site and drafts checklist answers with the proof for each one. The planner then sees real Reonic visit 1: an asbestos roof the homeowner called clay tiles, and 6 risks worth EUR 8,550 found before install day.
 
-Real Reonic visit 1 is already filled in, with its photos and conversation. Open the links in order:
+Real Reonic visit 1 is already loaded, with its photos and conversation. Open the links in order:
 
 | # | View | Who | What to look at |
 | :--- | :--- | :--- | :--- |
 | 1 | [Field App](https://rhaveen-sa.github.io/fieldproof-ai/worker) | Consultant on site | Start the visit, take photos, see the instant warnings |
-| 2 | [Office Desk](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) | Planner | The filled checklist, the proof for every answer, the tile-vs-asbestos conflict and 6 risks worth EUR 8,550 |
-| 3 | [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) | Reonic HQ | A complete Reonic checklist, segment by segment |
+| 2 | [Office Desk](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) | Planner | 6 risks worth EUR 8,550, the tile-vs-asbestos conflict, the proof for each answer and the items still open (6 of 64 drafted) |
+| 3 | [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) | Reonic HQ | What a fully filled Reonic checklist looks like, segment by segment. This one is an example visit, not visit 1 |
 | 4 | [Homeowner check](https://rhaveen-sa.github.io/fieldproof-ai/verify/visit_01) | Homeowner | Add a missing photo and sign |
 | 5 | [Side by side](https://rhaveen-sa.github.io/fieldproof-ai/stage?visit=reonic_1) | Everyone | Field App and Office Desk on one screen |
+
+The public site has no server. Every view runs in your browser on saved results from real runs, so it needs no account and no key. The live cloud AI review, the trained offline model and live voice run on the local setup (see [Quick start](#quick-start)).
 
 
 <table>
@@ -42,7 +44,7 @@ Real Reonic visit 1 is already filled in, with its photos and conversation. Open
 </table>
 
 <p align="center"><img src="docs/assets/screenshots/planner.png" width="900" alt="Office Desk with real Reonic visit 1: site photos, 2 conflicts, 6 risks worth 8,550 euros and the proof for each answer"><br>
-<sub><b>4. Office Desk, real Reonic visit 1.</b> Site photos, the filled checklist and the proof for each answer. The owner said clay tiles. The photos show fibre cement panels (possible asbestos). 6 risks worth €8,550 on one visit.</sub></p>
+<sub><b>4. Office Desk, real Reonic visit 1.</b> Site photos, the drafted checklist and the proof for each answer. The owner said clay tiles. The photos show fibre cement panels (possible asbestos). 6 risks worth €8,550 on one visit.</sub></p>
 
 ## The problem
 
@@ -334,3 +336,5 @@ SLM_TIER=4b ./distil/scripts/serve_local_slm.sh # Opt-in 4B research build, Q4_K
 3. **Conservative pixel thresholds:** Heavy glare on curved metal plates can trigger false blur alerts on the 24x24 acutance metric. Non-blocking export lets the consultant override and submit immediately.
 4. **Apple Silicon 16 GB RAM limit:** `Qwen3.5-4B` (`2.58 GB`) requires `-ngl 20` capping and takes `~11-12s` per shot. Keep `SLM_TIER=0.8b` (`774 MiB`, `~2.5s`) active on site.
 5. **Human-only signatures:** AI never fills `Signature` fields. They remain `needs_human` until signed by a person on site or via `/verify/:token`.
+6. **The cloud AI review drafts a small part of the checklist:** about 1 in 10 items (6 of 64 on Reonic visit 1). The offline warnings and the owner-vs-photo conflicts are the strong part. The rest stays open for the consultant, the planner or the homeowner.
+7. **The public site shows saved results:** a new photo on GitHub Pages gets only the quick photo check in the browser (blur and darkness). It does not get a fresh cloud AI review.

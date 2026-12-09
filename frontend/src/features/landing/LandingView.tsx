@@ -62,8 +62,8 @@ export function LandingView() {
           <p className="fp-label text-accent-text">Site-visit copilot for solar and heat-pump installers</p>
           <h1 className="fp-display mt-3 text-[3rem] leading-[1.02] text-ink sm:text-[4rem]">Know before install day.</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
-            FieldProof checks every photo during the site visit, even in a basement with no signal. It fills the
-            checklist from the photos and the conversation, shows the proof for every answer and flags costly risks
+            FieldProof checks every photo during the site visit, even in a basement with no signal. It drafts
+            checklist answers from the photos and the conversation, shows the proof for each one and flags costly risks
             before a crew is booked.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -103,7 +103,7 @@ export function LandingView() {
 
       <section id="try" className="mt-12 scroll-mt-24">
         <h2 className="fp-display text-[2rem] text-ink">Try it yourself</h2>
-        <p className="mt-2 text-ink-muted">Each view runs in your browser with real Reonic sample data. No account needed.</p>
+        <p className="mt-2 text-ink-muted">Each view runs in your browser on saved results. No account needed.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VIEWS.map((v) => (
             <Link
