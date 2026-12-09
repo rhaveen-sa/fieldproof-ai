@@ -362,63 +362,29 @@ export function getMockCustomerLink(visit: VisitAuditResult, token = "demo"): Cu
   };
 }
 
+/**
+ * Offline snapshot of the ClickHouse Eval Lab for the public site (no backend there).
+ * Real rows exported from the local ClickHouse eval table on 2026-12-09: the Distil Labs
+ * benchmark on 135 unseen test cases (see docs/FACTS.md), and one real planner fix.
+ */
 export const MOCK_EVAL_SUMMARY: EvalSummaryResponse = {
-  engine: "chdb_embedded_fallback",
+  engine: "clickhouse-snapshot",
   by_model: [
-    {
-      model_name: "Qwen3.5-2B-distilled-fieldproof",
-      model_variant: "distilled",
-      runs: 135,
-      avg_slot_accuracy: 0.96,
-      avg_hazard_recall: 0.94,
-      avg_conflict_recall: 0.91,
-      avg_json_valid_rate: 1.0,
-      avg_latency_ms: 142,
-    },
-    {
-      model_name: "Qwen3.5-2B-base",
-      model_variant: "base",
-      runs: 135,
-      avg_slot_accuracy: 0.61,
-      avg_hazard_recall: 0.54,
-      avg_conflict_recall: 0.48,
-      avg_json_valid_rate: 0.82,
-      avg_latency_ms: 168,
-    },
-    {
-      model_name: "gemini-4-neon",
-      model_variant: "gemini_live",
-      runs: 25,
-      avg_slot_accuracy: 0.98,
-      avg_hazard_recall: 0.97,
-      avg_conflict_recall: 0.96,
-      avg_json_valid_rate: 1.0,
-      avg_latency_ms: 1420,
-    },
+    { model_name: "Qwen3.5-4B (after training, research build)", model_variant: "distilled", runs: 1, avg_slot_accuracy: 0.896, avg_hazard_recall: 1.0, avg_conflict_recall: 1.0, avg_json_valid_rate: 1.0, avg_latency_ms: 0 },
+    { model_name: "Qwen3.5-0.8B (after training, runs on the phone)", model_variant: "distilled", runs: 1, avg_slot_accuracy: 0.778, avg_hazard_recall: 1.0, avg_conflict_recall: 0.92, avg_json_valid_rate: 1.0, avg_latency_ms: 0 },
+    { model_name: "Big cloud teacher model", model_variant: "base", runs: 1, avg_slot_accuracy: 0.796, avg_hazard_recall: 0.996, avg_conflict_recall: 1.0, avg_json_valid_rate: 1.0, avg_latency_ms: 0 },
+    { model_name: "Qwen3.5-0.8B (before training)", model_variant: "base", runs: 1, avg_slot_accuracy: 0.007, avg_hazard_recall: 0.007, avg_conflict_recall: 0.007, avg_json_valid_rate: 0.007, avg_latency_ms: 0 },
   ],
-  recent_runs: [
-    {
-      run_id: "eval_001",
-      visit_id: "visit_01",
-      model_name: "Qwen3.5-2B-distilled-fieldproof",
-      model_variant: "distilled",
-      slot_accuracy: 0.96,
-      hazard_recall: 1.0,
-      conflict_recall: 1.0,
-      json_valid_rate: 1.0,
-      avg_latency_ms: 138,
-      created_at: NOW,
-    },
-  ],
-  total_override_diffs: 3,
+  recent_runs: [],
+  total_override_diffs: 1,
 };
 
 export const MOCK_OVERRIDES: OverrideDiffRecord[] = [
   {
-    visit_id: "visit_01",
-    item_id: "hot_water_supply",
-    previous_value: "Instantaneous water heater",
-    new_value: '["Hot water tank"]',
+    visit_id: "reonic_transcript_1",
+    item_id: "tile_type",
+    previous_value: "Other",
+    new_value: "The site photo shows corrugated fibre cement roof panels.",
     previous_status: "conflict",
     new_status: "filled",
     editor: "planner",

@@ -1,6 +1,7 @@
 import { Component, useEffect, type ErrorInfo, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ChecklistPreview } from "@/features/checklist/ChecklistPreview";
+import { LandingView } from "@/features/landing/LandingView";
 import { AnalyticsView } from "@/features/analytics/AnalyticsView";
 import { PlannerView } from "@/features/planner/PlannerView";
 import { SplitStageView } from "@/features/stage/SplitStageView";
@@ -87,7 +88,7 @@ export function App() {
     <AppErrorBoundary>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
-          <Route path="/" element={<WorkerView />} />
+          <Route path="/" element={<LandingView />} />
           <Route path="/worker" element={<WorkerView />} />
           <Route path="/planner" element={<PlannerView />} />
           <Route path="/analytics" element={<AnalyticsView />} />
