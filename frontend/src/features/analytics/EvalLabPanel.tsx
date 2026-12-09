@@ -16,6 +16,12 @@ function plainValue(v: string | null | undefined): string {
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
+/** Speed per answer. A cloud model is timed by its provider, so it shows "Cloud", not a made-up 0 ms. */
+function latencyLabel(modelName: string, ms: number): string {
+  if (ms > 0) return ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms)} ms`;
+  return /cloud|teacher|gemini/i.test(modelName) ? "Cloud" : "—";
+}
+
 export function EvalLabPanel() {
   const [summary, setSummary] = useState<EvalSummaryResponse | null>(null);
   const [overrides, setOverrides] = useState<OverrideDiffRecord[]>([]);
@@ -106,7 +112,7 @@ export function EvalLabPanel() {
                   <td className="py-2 pr-3">{pct(row.avg_hazard_recall)}</td>
                   <td className="py-2 pr-3">{pct(row.avg_conflict_recall)}</td>
                   <td className="py-2 pr-3">{pct(row.avg_json_valid_rate)}</td>
-                  <td className="py-2">{Math.round(row.avg_latency_ms)} ms</td>
+                  <td className="py-2">{latencyLabel(row.model_name, row.avg_latency_ms)}</td>
                 </tr>
               ))}
             </tbody>
