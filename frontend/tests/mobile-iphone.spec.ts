@@ -36,7 +36,7 @@ const ROUTES: RouteCheck[] = [
   {
     slug: "home",
     route: "./",
-    expectedText: /Start\s+inspection/i,
+    expectedText: /Know before install day/i,
     enforceStrictOverflow: true,
   },
   {
@@ -101,7 +101,8 @@ function attachTelemetry(page: Page): PageTelemetry {
   };
 
   page.on("console", (msg) => {
-    if (msg.type() === "error") {
+    // WebKit logs its own native video-control icons as errors; that is browser chrome, not the app.
+    if (msg.type() === "error" && !/^Button failed to load, iconName = /.test(msg.text())) {
       telemetry.consoleErrors.push(msg.text());
     }
   });
@@ -111,6 +112,8 @@ function attachTelemetry(page: Page): PageTelemetry {
   });
 
   page.on("requestfailed", (req) => {
+    // A video with preload="metadata" reads the file header and then aborts the request on purpose.
+    if (req.resourceType() === "media" && /ERR_ABORTED|cancelled/i.test(req.failure()?.errorText ?? "")) return;
     telemetry.failedStaticRequests.push(
       `${req.method()} ${req.url()} (${req.failure()?.errorText ?? "failed"})`
     );
@@ -185,7 +188,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     page,
   }) => {
     const telemetry = attachTelemetry(page);
-    await page.goto("./", { waitUntil: "networkidle" });
+    await page.goto("./worker", { waitUntil: "networkidle" });
 
     const pwaMeta = await page.evaluate(async () => {
       const appleIcon = document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute("href");
@@ -272,7 +275,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     );
 
     const telemetry = attachTelemetry(page);
-    await page.goto("./", { waitUntil: "networkidle" });
+    await page.goto("./worker", { waitUntil: "networkidle" });
     await enterInspection(page);
 
     // Confirm distinct rear-camera input (capture=environment) and multi-select gallery input (multiple, no capture)
@@ -332,7 +335,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     const telemetry = attachTelemetry(page);
 
     // 1. Worker view: step 1 form -> step 2 flagged points -> send, never blocked by open items
-    await page.goto("./", { waitUntil: "networkidle" });
+    await page.goto("./worker", { waitUntil: "networkidle" });
     await enterInspection(page);
     await expect(page.locator("#root")).not.toContainText(/Departure Blocked/i);
     await expect(page.getByTestId("site-visit-form")).toContainText(/Customer Signature/i);
@@ -428,6 +431,18 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     expect(await page.locator("#root").innerText()).not.toMatch(/Gemini_Generated_Image|\.jpe?g\b/i);
   });
 
+  test("front page explains the product in one screen: headline, demo video and links to every view", async ({ page }) => {
+    await page.goto("./", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { name: "Know before install day." })).toBeVisible();
+    const video = page.getByTestId("landing-video");
+    await expect(video).toBeAttached();
+    expect(await video.getAttribute("src")).toMatch(/media\/fieldproof-demo\.mp4$/);
+    const links = page.getByTestId("landing-view-link");
+    await expect(links).toHaveCount(4);
+    await links.filter({ hasText: "Office Desk" }).click();
+    await expect(page.getByText(/8,550/).first()).toBeVisible({ timeout: 20000 });
+  });
+
   test("planner shows plain photo names, never raw image file names", async ({ page }) => {
     await page.goto("./planner?visit=reonic_1", { waitUntil: "networkidle" });
     await expect(page.getByText(/8,550/).first()).toBeVisible({ timeout: 20000 });
@@ -440,7 +455,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     page,
   }, testInfo) => {
     const telemetry = attachTelemetry(page);
-    await page.goto("./", { waitUntil: "networkidle" });
+    await page.goto("./worker", { waitUntil: "networkidle" });
     await enterInspection(page);
 
     // Upload a real meter cabinet photo from the Roof surfaces row (mismatched target)
@@ -495,7 +510,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     }
 
     const telemetry = attachTelemetry(page);
-    await page.goto("./", { waitUntil: "networkidle" });
+    await page.goto("./worker", { waitUntil: "networkidle" });
     await enterInspection(page);
 
     const form = page.getByTestId("site-visit-form");
@@ -564,7 +579,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     page,
   }, testInfo) => {
     const telemetry = attachTelemetry(page);
-    await page.goto("./", { waitUntil: "networkidle" });
+    await page.goto("./worker", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { name: /Start inspection/i })).toBeVisible();
     await enterInspection(page);
 
