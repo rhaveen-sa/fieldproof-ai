@@ -25,6 +25,14 @@ import { StartInspection } from "./StartInspection";
 import { useVoiceRecorder } from "./useVoiceRecorder";
 import { VisitReview, type ReviewIssue } from "./VisitReview";
 
+/** Sample photo for "Try a sample photo": the old fuse box from Reonic visit 1. */
+const SAMPLE_PHOTO = {
+  file: "Gemini_Generated_Image_1l7ird1l7ird1l7i.jpeg",
+  name: "sample-old-fuse-box-diazed.jpg",
+  note: "Old fuse box with Diazed screw fuses on a wooden board",
+  slot: "photos_meter_cabinet",
+};
+
 const REQUIRED_SLOTS_BY_TRADE: Record<TradeType, string[]> = {
   PV: [
     "photos_roof_surfaces",
@@ -686,6 +694,20 @@ export function WorkerView({ embedded = false }: WorkerViewProps) {
     }
   };
 
+  /** Start a visit without recording and audit our sample photo of an old fuse box (Reonic visit 1). */
+  const handleTrySample = async () => {
+    await handleStart(false);
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}demo-pack/images/${SAMPLE_PHOTO.file}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const file = new File([blob], SAMPLE_PHOTO.name, { type: blob.type || "image/jpeg" });
+      await enqueuePhotos([file], SAMPLE_PHOTO.note, "diazed", SAMPLE_PHOTO.slot);
+    } catch {
+      setAuditError("Could not load the sample photo. Take a photo instead.");
+    }
+  };
+
   /** Merge Gradium (from WAV upload or live words) with any phone-dictation lines. */
   const runTranscription = async () => {
     const deviceSegments = deviceSegmentsRef.current;
@@ -771,6 +793,7 @@ export function WorkerView({ embedded = false }: WorkerViewProps) {
         embedded={embedded}
         starting={starting}
         onStart={(r) => void handleStart(r)}
+        onTrySample={() => void handleTrySample()}
       />
     );
     if (embedded) return start;
