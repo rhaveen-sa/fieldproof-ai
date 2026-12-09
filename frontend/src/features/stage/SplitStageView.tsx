@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ClipboardCheck, Columns2, Smartphone } from "lucide-react";
 import { StatusBadge, SurfaceShell } from "@/design-system";
 import { PlannerView } from "@/features/planner/PlannerView";
+import { PhoneQrCard } from "@/features/shared/PhoneQrCode";
 import { WorkerView } from "@/features/worker/WorkerView";
 
 type StageLayout = "split" | "worker" | "planner";
@@ -51,6 +52,7 @@ export function SplitStageView() {
               <span>Planner</span>
             </button>
           </div>
+          <PhoneQrCard size={120} className="hidden p-3 xl:flex" />
         </div>
 
         <div
