@@ -60,6 +60,11 @@ jobs:
           fi
           npx vite build --base=/fieldproof-ai/
           cp dist/index.html dist/404.html
+          # Serve the app's main links with HTTP 200 instead of the 404 fallback.
+          for route in worker planner analytics checklist-preview stage; do
+            cp dist/index.html "dist/${route}.html"
+          done
+          mkdir -p dist/verify && cp dist/index.html dist/verify/demo.html
 
       - name: Upload GitHub Pages artifact
         if: steps.check.outputs.has_frontend == 'true'
