@@ -79,6 +79,10 @@ export function EvalLabPanel() {
           <BarChart3 className="h-4 w-4 text-ink-muted" />
           <h3 className="text-sm font-semibold text-ink">Model Benchmark Comparison</h3>
         </div>
+        <p className="text-sm leading-relaxed text-ink">
+          Training took the small model from <strong>0.7%</strong> to <strong>77.8%</strong> right answers on 135
+          unseen cases. The big cloud teacher scores 79.6%. The trained model runs right on the phone.
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>

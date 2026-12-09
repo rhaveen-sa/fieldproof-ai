@@ -18,6 +18,9 @@ export interface ReonicHqExportBarProps {
   buildReportPayload: () => Record<string, unknown>;
   compact?: boolean;
   optionalFollowUpAction?: React.ReactNode;
+  /** When given, the panel leads with what the visit found. Open points follow as a to-do list. */
+  riskCount?: number;
+  riskEur?: number;
 }
 
 export function ReonicHqExportBar({
@@ -28,6 +31,8 @@ export function ReonicHqExportBar({
   buildReportPayload,
   compact = false,
   optionalFollowUpAction,
+  riskCount,
+  riskEur,
 }: ReonicHqExportBarProps) {
   const [sentAt, setSentAt] = useState<string | null>(null);
   const [sentWithWarnings, setSentWithWarnings] = useState(false);
@@ -100,7 +105,19 @@ export function ReonicHqExportBar({
     URL.revokeObjectURL(url);
   };
 
-  const sendButtonLabel = sentAt
+  const leadWithRisks = !sentAt && !isComplete && riskCount !== undefined && riskCount > 0;
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  const todoList = [
+    conflictCount > 0 ? `${plural(conflictCount, "conflict", "conflicts")} to decide` : null,
+    missingCount > 0 ? `${plural(missingCount, "item", "items")} to fill after the visit` : null,
+    signaturePendingCount > 0 ? `${plural(signaturePendingCount, "signature", "signatures")} to collect` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const sendButtonLabel = leadWithRisks
+    ? "Send Report to Reonic HQ"
+    : sentAt
     ? isComplete
       ? "Re-Send Report to Reonic HQ"
       : `Re-Send to Reonic HQ (${warningTotal} warning${warningTotal === 1 ? "" : "s"})`
@@ -108,7 +125,9 @@ export function ReonicHqExportBar({
     ? "Send Report to Reonic HQ"
     : `Send Report to Reonic HQ (${warningTotal} warning${warningTotal === 1 ? "" : "s"})`;
 
-  const statusLine = sentAt
+  const statusLine = leadWithRisks
+    ? `${plural(riskCount ?? 0, "risk", "risks")} found${riskEur ? `, €${riskEur.toLocaleString("en-US")}` : ""}, before install day`
+    : sentAt
     ? sentWithWarnings
       ? `Sent w/ Warnings at ${sentAt}`
       : `Sent to Reonic HQ at ${sentAt}`
@@ -137,6 +156,8 @@ export function ReonicHqExportBar({
           <p className="text-xs leading-relaxed text-ink-muted">
             {isComplete
               ? "No missing items, no conflicts, signature captured."
+              : leadWithRisks
+              ? `To do: ${todoList}. You can send now. Open points travel with the report.`
               : `${warningSummary}. You can send now and follow up later.`}
           </p>
         </div>
