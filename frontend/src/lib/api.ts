@@ -113,6 +113,7 @@ const DEMO_PACK_IMAGES = new Set([
   "Gemini_Generated_Image_2ev91n2ev91n2ev9.jpeg",
   "Gemini_Generated_Image_2lwd9u2lwd9u2lwd.jpeg",
   "Gemini_Generated_Image_3pcwxa3pcwxa3pcw.jpeg",
+  "Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg",
 ]);
 
 /** Site photos bundled with the app (frontend/public/demo-pack/gallery). */

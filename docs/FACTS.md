@@ -3,13 +3,13 @@
 Use only these numbers in the deck, scripts, README, video and submission text.
 If you measure a new number, change it here first, in the same PR.
 
-**Last verified:** 2026-12-09, browser tests rerun on the product page branch (72/72). Backend tests 74/74.
+**Last verified:** 2026-12-09, browser tests rerun on the product page branch (72/72). Backend tests 76/76.
 
 ## Tests
 
 | Check | Result | How to rerun |
 | :--- | :--- | :--- |
-| Backend tests | 74/74 pass on `main` | `uv run pytest -q` |
+| Backend tests | 76/76 pass on `main` | `uv run pytest -q` |
 | Mobile browser tests | 72/72 pass on 4 device profiles: iPhone 15 WebKit, mobile Chromium, Android Pixel 7 and desktop Chrome | `cd frontend && npx playwright test` |
 | Synthetic visits | 10/10 pass: 100% hazard recall, 100% conflict recall, 100% valid JSON | `uv run python evals/run_evals.py` |
 
