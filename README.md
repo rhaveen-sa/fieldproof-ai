@@ -5,7 +5,7 @@
 [![Product page](https://img.shields.io/badge/Product_page_%2B_demo-open-ff5500)](https://rhaveen-sa.github.io/fieldproof-ai/)
 [![Pitch deck](https://img.shields.io/badge/Pitch_deck-open-111111)](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
 [![Demo video](https://img.shields.io/badge/Demo_video-2_min_26-ff5500)](https://github.com/rhaveen-sa/fieldproof-ai/releases/download/demo-video-2026-12-09/fieldproof-demo.mp4)
-![Backend tests](https://img.shields.io/badge/backend_tests-74%2F74-2ea44f)
+![Backend tests](https://img.shields.io/badge/backend_tests-76%2F76-2ea44f)
 ![Browser tests](https://img.shields.io/badge/browser_tests-72%2F72_on_4_devices-2ea44f)
 [![Aikido](https://img.shields.io/badge/Aikido-0_open_issues-2ea44f)](docs/AIKIDO_SCAN.md)
 ![Offline model](https://img.shields.io/badge/offline_model-0.7%25_%E2%86%92_77.8%25-ff5500)
@@ -233,7 +233,7 @@ We tested every model on a held-out **135-row exam** scored by `zai.glm-5.3-low-
 
 Additional verification suites:
 - **End-to-end evals (`evals/run_evals.py`):** `10/10` synthetic ground-truth visits pass `100.00%` of slot, hazard, conflict and schema checks.
-- **Backend API & unit tests (`pytest`):** `74/74` tests pass across contracts, dynamic schema, deterministic CV, local SLM, Gemini, Gradium and Tavily.
+- **Backend API & unit tests (`pytest`):** `76/76` tests pass across contracts, dynamic schema, deterministic CV, local SLM, Gemini, Gradium and Tavily.
 - **Mobile browser QA (`npm run test:mobile`):** `72/72` Playwright checks pass on `iPhone 15` WebKit, mobile Chromium, Android `Pixel 7` and desktop Chrome. They cover all routes (including `/pitch`), uploads, advisory warnings and offline mode.
 
 ---
