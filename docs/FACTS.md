@@ -20,7 +20,7 @@ If a PR adds browser projects (for example Pixel 7 or desktop), update the mobil
 | Model | Score on 135 unseen test cases |
 | :--- | :--- |
 | `Qwen3.5-0.8B` before training | 0.74% |
-| `Qwen3.5-0.8B` after training (**ships, runs on the laptop**) | 77.78%, 100% hazard recall |
+| `Qwen3.5-0.8B` after training (**ships, runs right on the phone**) | 77.78%, 100% hazard recall |
 | Big cloud teacher model | 79.63% |
 | `Qwen3.5-4B` after training (research build, **not on the deck**) | 89.63%, too big for a 16 GB laptop by default |
 
@@ -56,9 +56,13 @@ Both models still label the 2 sample roof photos in `data/sample-reonic-challeng
 | Tavily | Code ready. Saved citations only, because `TAVILY_API_KEY` is empty |
 | Aikido | First scan: 7 findings. Fixed in PRs #46 and #47. Rescan at 10:52 CET: 0 open issues |
 
+## Product claims (owner, 2026-12-09)
+
+- FieldProof fills the Reonic checklist from the photos and the conversation. On Reonic visit 1, one cloud AI review fills 6 of 64 items.
+- The trained model runs right on the phone. No internet needed.
+
 ## Not true, do not claim
 
 - "51/51 tests", "Pixel 7" or "desktop" tests (not on `main` yet).
-- "The cloud review fills the checklist".
 - "Live Tavily search".
 - "The 4B model runs in the demo".

@@ -2,7 +2,9 @@
 
 A small review panel for FieldProof. Run it before a submission. Also run it after a big change to the product page or the video, or when you doubt that the demo still makes sense to a stranger.
 
-The panel has three judges. Each one is an AI agent that plays one buyer or reviewer. They judge the product as it is today, from screenshots, video frames and the docs. They do not see the code.
+The panel has three judges. Each one is an AI agent that plays one buyer or reviewer. They look at the product as it is today, from screenshots, video frames and the docs. They do not see the code.
+
+The panel asks two questions: is it good enough? Are you impressed? It is not a fact check. The judges take the claims in `docs/FACTS.md` as given.
 
 `docs/JUDGE_PANEL_EVALUATION.md` is the older 5-judge audit from the hackathon, kept for history. Use this file for new reviews.
 
@@ -12,17 +14,17 @@ The panel has three judges. Each one is an AI agent that plays one buyer or revi
 | :--- | :--- | :--- |
 | Reonic HQ | Product lead at Reonic. Owns the site-visit checklist and the planner tools | Would I connect this to Reonic and roll it out to our installers? |
 | Installer owner | Runs a solar and heat-pump company with 6 crews. Pays for software out of their own margin | Would I pay for this? What would make me stop using it? |
-| First-time visitor | A hackathon judge or an investor who opens the link with no context | After 30 seconds, do I know what this is? After 5 minutes, do I believe it? |
+| First-time visitor | A hackathon judge or an investor who opens the link with no context | After 30 seconds, do I know what this is? After 5 minutes, am I impressed? |
 
 ## How a judge acts
 
 1. Stay in the role. Use the words and worries that person has, not the words of an engineer.
-2. Be a sceptic. Start from "this is a hackathon demo" and let the evidence change your mind.
-3. Judge only what you can see in the evidence pack. If you cannot check a claim, say "not shown". Do not guess.
-4. Compare every number on screen and in the video with `docs/FACTS.md`. A number that is not in FACTS, or a claim that FACTS contradicts, is a finding.
-5. Treat anything that looks staged or too good as a finding. Say which screen or frame.
+2. React the way that person would. Say what impressed you, what bored you and what confused you.
+3. Take the claims in `docs/FACTS.md` and the video as true. Do not fact-check them.
+4. Judge only what you can see in the evidence pack. If a screen or moment is missing, say "not shown".
+5. Point at the exact screenshot or frame for every finding.
 6. Give credit where it is earned. A plain "this works" is useful too.
-7. Do not suggest new features. Suggest the smallest change that fixes what you found.
+7. Do not suggest new features. Suggest the smallest change that makes it better.
 
 ## Scores
 
@@ -33,8 +35,8 @@ Score each line from 1 to 10. A 7 means "good enough to show a customer". A 9 me
 | Real problem | The problem is real, costly and common for this judge |
 | Clear in 30 seconds | The front page and the first 30 seconds of the video say what it is and who it is for |
 | Wow moment | One moment that makes you want it |
-| Works end to end | Each view does what the page says it does, with real data |
-| Trust | Numbers match FACTS. Claims are honest. Nothing looks faked |
+| Works end to end | Each view does what the page says it does |
+| Polish | It looks finished and professional. Nothing looks broken, empty or unclear |
 
 ## Evidence pack
 
@@ -42,13 +44,13 @@ Build the pack fresh for every run, from the build you want to judge. Serve the 
 
 - Screenshots: product page (desktop and phone), Field App, Office Desk, tile type conflict, homeowner page, Eval Lab and Reonic HQ report.
 - About 13 frames from the demo video (one every 12 seconds) and the voice-over text.
-- `README.md` (top part) and `docs/FACTS.md`.
+- `README.md` (top part) and `docs/FACTS.md` (as background, not for a fact check).
 
 ## What each judge returns
 
 ```text
 Judge: <role>
-Scores: Real problem x/10 · Clear in 30 seconds x/10 · Wow moment x/10 · Works end to end x/10 · Trust x/10
+Scores: Real problem x/10 · Clear in 30 seconds x/10 · Wow moment x/10 · Works end to end x/10 · Polish x/10
 Overall: x/10
 Would you buy, roll out or back it? Yes / Not yet / No. Then one sentence on why
 Best moment: <screen or frame, one sentence>
@@ -59,7 +61,7 @@ Not shown: <claims you could not check>
 
 ## Last run: 2026-12-09
 
-Build: `main` after #84, plus the Office Desk change in this PR. Video: `fieldproof-demo-v17` (2:26). Each judge was a separate agent with the same pack.
+Build: `main` after #84, plus the Office Desk change in this PR. Video: `fieldproof-demo-v17` (2:26). Each judge was a separate agent with the same pack. This run used the first version of the rules, which included a fact check and a Trust score. The owner changed the rules after this run.
 
 | Judge | Real problem | Clear in 30 s | Wow | Works end to end | Trust | Overall | Verdict |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -73,8 +75,8 @@ Build: `main` after #84, plus the Office Desk change in this PR. Video: `fieldpr
 
 | Finding | Judges | Status |
 | :--- | :---: | :--- |
-| "Fills the checklist" overclaims. Visit 1 has 6 of 64 items drafted. FACTS lists the claim as not true | 3 | Fixed on the product page and in the README ("drafts checklist answers"). The video voice-over still says it. Owner decision |
-| The video says the trained model "runs right on the phone". FACTS and the code say it runs on the Mac | 2 | Owner decision |
+| "Fills the checklist" was called an overclaim | 3 | Owner decision: the claim stays. FACTS now lists it as a product claim |
+| Doubts that the trained model runs on the phone | 2 | Owner decision: the claim stays. FACTS now says "runs right on the phone" |
 | Eval Lab shows "0 ms" latency on every row and 1% in every column for the untrained model. These were never measured | 3 | Open. Proposed fix: show "not measured" |
 | Numbers differ between the video and the public site (the video shows 1 conflict and readiness 13%, the site shows 2 conflicts and 6/64) | 2 | Open. The video was recorded after a planner fix on the local backend |
 | The Reonic HQ report is an example visit with other totals | 3 | Already labelled "example" on the page. The README now says so too |

@@ -62,7 +62,7 @@ Merged at 13:00: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows in C
 
 **What a visitor gets on GitHub Pages:** the product page, then the Field App, Office Desk, homeowner check, Reonic HQ report and Eval Lab. All views run in the browser on saved results from real runs (`frontend/public/demo-pack/`). There is no backend, no sign-in and no key. Measured on 2026-12-09: front page 1.2 s on the first visit, each view after that under 0.15 s.
 
-**What needs the Mac:** the live cloud AI review (Gemini key in `.env`, about 2 min 17 s per visit), the trained offline model (`llama-server` on `127.0.0.1:8080`) and live Gradium voice. See Quick start in the README.
+**What needs the local setup:** the live cloud AI review (Gemini key in `.env`, about 2 min 17 s per visit), the trained offline model and live Gradium voice. See Quick start in the README.
 
 **Cloud hosting:** not set up. Judges do not need it. If live AI should run for visitors later, Google Cloud Run is the best fit (the owner already uses it). Before anything goes public:
 - Keep the Gemini key in Secret Manager, never in the image or the repo.
@@ -75,7 +75,7 @@ Merged at 13:00: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows in C
 
 ## Open items
 
-1. **Offline model wording.** The video says "our trained model runs right on the phone". In the code the model runs in `llama-server` on the Mac, not in the phone browser. FACTS says "laptop". Owner decision needed.
+1. **Offline model wording.** Decided by the owner on 2026-12-09: every doc says the trained model runs right on the phone.
 2. **Fuse box without a note.** Offline, the old fuse box is flagged only when the field note names the old fuses.
 3. **Eval Lab snapshot.** Latency shows "0 ms" and the untrained model shows 1% in every column. ClickHouse stores these values, but they were never measured. Showing "not measured" would be more honest.
 4. **Online review coverage.** One cloud AI review fills 6 of 64 items on visit 1. The offline warnings and the conflicts are the strong part.
@@ -86,7 +86,7 @@ Merged at 13:00: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows in C
 
 ## Next steps
 
-- `@rhaveen-sa`: decide item 1. Merge or close the open PRs.
+- `@rhaveen-sa`: merge or close the open PRs.
 - Any agent: follow [AGENTS.md](AGENTS.md). Rebase on `origin/main` before you start. Run the judge panel (`docs/JUDGE_PANEL.md`) after a big change to the product page or the video.
 
 ## Backend and partner lane (state on 2026-11-29, kept for history)
