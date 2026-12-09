@@ -1,0 +1,86 @@
+# Judge panel
+
+A small review panel for FieldProof. Run it before a submission. Also run it after a big change to the product page or the video, or when you doubt that the demo still makes sense to a stranger.
+
+The panel has three judges. Each one is an AI agent that plays one buyer or reviewer. They look at the product as it is today, from screenshots, video frames and the docs. They do not see the code.
+
+Each judge sits on the other side of the table, like an evaluator on a pitch panel. Their job is to say what impresses them and to give the feedback that makes FieldProof the best it can be. It is not a fact check. The judges take the claims in `docs/FACTS.md` and the video as given.
+
+`docs/JUDGE_PANEL_EVALUATION.md` is the older 5-judge audit from the hackathon, kept for history. Use this file for new reviews.
+
+## The judges
+
+| Judge | Who they are | The question they answer |
+| :--- | :--- | :--- |
+| Reonic HQ | Product lead at Reonic. Owns the site-visit checklist and the planner tools | Would I connect this to Reonic and roll it out to our installers? |
+| Installer owner | Runs a solar and heat-pump company with 6 crews. Pays for software out of their own margin | Would I pay for this? What would make me stop using it? |
+| First-time visitor | A hackathon judge or an investor who opens the link with no context | After 30 seconds, do I know what this is? After 5 minutes, am I impressed? |
+
+## How a judge acts
+
+1. Stay in the role. Use the words and worries that person has, not the words of an engineer.
+2. React the way that person would. Say what impressed you, what bored you and what confused you.
+3. Take the claims in `docs/FACTS.md` and the video as true. Do not fact-check them. Do not mark a claim down as doubtful.
+4. Judge only what you can see in the evidence pack. If a screen or moment is missing, say "not shown".
+5. Point at the exact screenshot or frame for every finding.
+6. Give credit where it is earned. A plain "this works" is useful too.
+7. Give feedback that makes it better. Start with the change that would impress you most, then the smaller ones. Say what would make it a 10.
+
+## Scores
+
+Score each line from 1 to 10. A 7 means "good enough to show a customer". A 9 means "I would remember this one".
+
+| Criterion | What it means |
+| :--- | :--- |
+| Real problem | The problem is real, costly and common for this judge |
+| Clear in 30 seconds | The front page and the first 30 seconds of the video say what it is and who it is for |
+| Wow moment | One moment that makes you want it |
+| Works end to end | Each view does what the page says it does |
+| Polish | It looks finished and professional. Nothing looks broken, empty or unclear |
+
+## Evidence pack
+
+Build the pack fresh for every run, from the build you want to judge. Serve the build on the Mac's network address, not on `localhost`, so the app uses the saved public data the way GitHub Pages does.
+
+- Screenshots: product page (desktop and phone), Field App, Office Desk, tile type conflict, homeowner page, Eval Lab and Reonic HQ report.
+- About 13 frames from the demo video (one every 12 seconds) and the voice-over text.
+- `README.md` (top part) and `docs/FACTS.md` (as background, not for a fact check).
+
+## What each judge returns
+
+```text
+Judge: <role>
+Scores: Real problem x/10 · Clear in 30 seconds x/10 · Wow moment x/10 · Works end to end x/10 · Polish x/10
+Overall: x/10
+Would you buy, roll out or back it? Yes / Not yet / No. Then one sentence on why
+Best moment: <screen or frame, one sentence>
+What impressed me: <one to three points, with the screenshot or frame>
+Feedback to make it the best (biggest effect first, at most 5):
+1. <what you saw> · <where: file name of the screenshot or frame> · <why it matters to you> · <the change>
+What would make it a 10: <one sentence>
+Not shown: <screens or moments you wanted to see>
+```
+
+## Last run: 2026-12-09
+
+Build: `main` after #84, plus the Office Desk change in this PR. Video: `fieldproof-demo-v17` (2:26). Each judge was a separate agent with the same pack. This run used the first version of the rules, which included a fact check and a Trust score. The owner changed the rules after this run.
+
+| Judge | Real problem | Clear in 30 s | Wow | Works end to end | Trust | Overall | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Reonic HQ | 8 | 8 | 8 | 6 | 5 | 6 | Not yet |
+| Installer owner | 9 | 8 | 8 | 6 | 6 | 7 | Not yet |
+| First-time visitor | 7 | 8 | 7 | 6 | 6 | 7 | Not yet |
+
+**What all three liked:** the homeowner says "beaver tails" and the photo shows fibre cement roof panels. All three picked it as the best moment. All three also understood the product within 30 seconds.
+
+**What the judges flagged and what happened:**
+
+| Finding | Judges | Status |
+| :--- | :---: | :--- |
+| "Fills the checklist" was called an overclaim | 3 | Owner decision: the claim stays. FACTS now lists it as a product claim |
+| Doubts that the trained model runs on the phone | 2 | Owner decision: the claim stays. FACTS now says "runs right on the phone" |
+| Eval Lab shows "0 ms" latency on every row and 1% in every column for the untrained model. These were never measured | 3 | Open. Proposed fix: show "not measured" |
+| Numbers differ between the video and the public site (the video shows 1 conflict and readiness 13%, the site shows 2 conflicts and 6/64) | 2 | Open. The video was recorded after a planner fix on the local backend |
+| The Reonic HQ report is an example visit with other totals | 3 | Already labelled "example" on the page. The README now says so too |
+| No price, no pilot offer and no line on how a report reaches Reonic | 2 | Open. Owner decision |
+| The video chart shows the 4B research model as the winner. FACTS says the 4B model does not ship | 1 | Owner chose this on 2026-12-09. The chart footnote names the shipped 0.8B |

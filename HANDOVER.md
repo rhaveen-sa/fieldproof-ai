@@ -1,9 +1,9 @@
 # HANDOVER: FieldProof AI
 
-**Last updated:** 2026-11-29, 12:30 CET (demo freeze removed)
-**Deadline:** Sunday, Nov 29, 2026 at 12:00 CET (submission). Pitching from 14:30 CET.
+**Last updated:** 2026-12-09
+**Status:** the hackathon is over (submitted 2026-11-29). The product page and the demo video are live. Work now is polish and honesty fixes.
 **Repo:** https://github.com/rhaveen-sa/fieldproof-ai
-**Live app:** https://rhaveen-sa.github.io/fieldproof-ai/ | **Deck:** https://rhaveen-sa.github.io/fieldproof-ai/pitch.html
+**Product page:** https://rhaveen-sa.github.io/fieldproof-ai/ (video first, then one link per view) | **Demo video:** release `demo-video-2026-12-09` | **Deck:** https://rhaveen-sa.github.io/fieldproof-ai/pitch.html
 **People:** `@rhaveen-sa` (engineering, owner), `@simonlampertcreativellc` (design)
 
 Rules for agents: [AGENTS.md](AGENTS.md). Verified numbers: [docs/FACTS.md](docs/FACTS.md).
@@ -13,7 +13,7 @@ Older history is in `git log`. This file shows only the current state.
 
 FieldProof AI helps a solar or heat-pump consultant during a site visit.
 1. **On site, offline:** a quick photo check, then a small trained AI on the device. It warns about costly problems (for example an old fuse box, EUR 2,500) and says which photo is still missing.
-2. **After the visit, online:** one online review (Google Gemini today) drafts the Reonic checklist and finds where the owner said something different from the photos.
+2. **After the visit, online:** one cloud AI review (Google Gemini today) drafts the Reonic checklist and finds where the owner said something different from the photos.
 3. **Office and customer:** the planner sees proof per answer. The report can always be sent. The customer signs later by link.
 
 ## Merged on 2026-11-29 (morning)
@@ -53,28 +53,43 @@ FieldProof AI helps a solar or heat-pump consultant during a site visit.
 | #80 | claude-code | Merged. Plain photo names on screen: the planner, checklist and Eval Lab show "Site photo", not raw image file names. Eval Lab shows "Signature" for signature data |
 | #81 | claude-code | Merged. Reonic visit 1 photo fix: the tile conflict photo showed a tiled roof behind a tree, not fibre cement. Visit 1 now names its own photo set (`REONIC_VISIT_PHOTOS` in `visit_store.py`) with a real corrugated fibre cement roof photo. Live online review rerun on 2026-12-05 (about 2 min 17 s): 6 risks worth EUR 8,550 (new: no internet for the control box, 450), 6 of 64 items filled. Saved result in `backend/data/reonic_cache/` (git-ignored, on the demo Mac only) and in `frontend/public/demo-pack/reonic-1.json`. Every doc, both deck copies and FACTS.md updated. Backend tests 74/74. Homeowner page: the photo card shows "Your photo", not the image file name (new browser test, 4 devices) |
 | #83 | claude-code | Merged. Product page at the site root: what FieldProof is in two lines, the demo video (2:26, `frontend/public/media/`), three facts from visit 1 and one link per view. The Field App moved from `/` to `/worker` (PWA start URL too). The public Eval Lab snapshot (no backend) now shows real ClickHouse rows that match FACTS.md, not made-up numbers. README links the new video (release `demo-video-2026-12-09`). Browser tests 72/72 |
-| new | claude-code | Public site fix: the fibre cement roof photo of Reonic visit 1 (the asbestos conflict) was not in `frontend/public/demo-pack/images/`, so the Office Desk showed a grey placeholder with an image file name. Added a compressed copy and listed it in `DEMO_PACK_IMAGES` (`api.ts`). New `backend/tests/test_demo_pack_images.py` fails if a saved visit names a photo the site does not ship. Backend tests 76/76 |
+| #84 | claude-code | Merged. Public site fix: the fibre cement roof photo of Reonic visit 1 (the asbestos conflict) was not in `frontend/public/demo-pack/images/`, so the Office Desk showed a grey placeholder with an image file name. Added a compressed copy and listed it in `DEMO_PACK_IMAGES` (`api.ts`). New `backend/tests/test_demo_pack_images.py` fails if a saved visit names a photo the site does not ship. Backend tests 76/76 |
+| new | claude-code | Office Desk opens with what the visit found: risk found (EUR 8,550), conflicts, items filled (6/64), items to check and signatures. The old first number was "Readiness 0%", which looked like a failure. New `docs/JUDGE_PANEL.md`: how to run the 3-judge review and the latest result. HANDOVER and README updated for the state after the hackathon |
 
 Merged at 13:00: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows in Cloud), #64 (backend writes new rows to Cloud). Merged later: #65, #62.
 
-## Open risks before the pitch
+## Public site, live AI and hosting
 
-0. **Worker to planner gap.** Opening `visit_01` in the planner reloads the demo visit. New worker photos do not show in the planner yet. "Send Report to Reonic HQ" shows the report but does not post it anywhere. Demo the planner with Reonic visits 1 to 3.
-0. **`uv sync` removes the photo model.** Always run `uv sync --extra vision`.
-1. The demo freeze is lifted (owner, 12:30 CET). A backend restart is safe. Reonic visits 1 to 3 reload from the disk cache. See [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md).
-2. The demo videos in `../demo-videos/` show the old button names. Record a new video from `../VIDEO_SCRIPT_2MIN.md`, or say the video shows an earlier build.
-3. Tavily has no key. It uses saved citations.
-4. Aikido is clean: 0 open issues after the rescan (see docs/AIKIDO_SCAN.md).
-5. The online review (Gemini) fills only about 1 in 10 items. The offline warnings are the strong part. Say this honestly.
-6. The worker has no one-tap demo photo buttons and no shorthand chips since #62. Pick the sample photos from `data/sample-reonic-challenge/images/`. The old fuse box risk shows only when the field note names the old fuses (for example `Old fuse box, screw fuses on a wooden board`). The click steps are in [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md).
+**What a visitor gets on GitHub Pages:** the product page, then the Field App, Office Desk, homeowner check, Reonic HQ report and Eval Lab. All views run in the browser on saved results from real runs (`frontend/public/demo-pack/`). There is no backend, no sign-in and no key. Measured on 2026-12-09: front page 1.2 s on the first visit, each view after that under 0.15 s.
+
+**What needs the local setup:** the live cloud AI review (Gemini key in `.env`, about 2 min 17 s per visit), the trained offline model and live Gradium voice. See Quick start in the README.
+
+**Cloud hosting:** not set up. Judges do not need it. If live AI should run for visitors later, Google Cloud Run is the best fit (the owner already uses it). Before anything goes public:
+- Keep the Gemini key in Secret Manager, never in the image or the repo.
+- Add a Gemini budget cap and a per-day request limit. Every visitor run costs money.
+- Put a demo token or sign-in in front of the review endpoint.
+- Add the Pages address to CORS. Today the backend only accepts `localhost` and `127.0.0.1`.
+- Do not log transcripts or photos.
+
+**Security check (2026-12-09):** no API keys or key names in the built public site, in tracked files or in git history. No `.env` file is tracked. The backend CORS allows only local addresses. GitHub Pages serves HTTPS with HSTS. `npm audit` reports one advisory in `react-router` (open redirect through a crafted link). The site builds its links itself, so the risk is low. The fix is a major upgrade to v7.
+
+## Open items
+
+1. **Offline model wording.** Decided by the owner on 2026-12-09: every doc says the trained model runs right on the phone.
+2. **Fuse box without a note.** Offline, the old fuse box is flagged only when the field note names the old fuses.
+3. **Eval Lab snapshot.** Latency shows "0 ms" and the untrained model shows 1% in every column. ClickHouse stores these values, but they were never measured. Showing "not measured" would be more honest.
+4. **Online review coverage.** One cloud AI review fills 6 of 64 items on visit 1. The offline warnings and the conflicts are the strong part.
+5. **Worker to planner gap.** New worker photos do not reach the planner yet. "Send Report to Reonic HQ" shows the report but does not post it anywhere.
+6. **`uv sync` removes the photo model.** Always run `uv sync --extra vision`.
+7. **Local backend key.** The backend on the Mac was restarted without the Gemini key for the recordings. Restart it with the key from `.env` before a live demo.
+8. **Old PRs.** #55 and #58 wait for the owner (close or rebase).
 
 ## Next steps
 
-- `@rhaveen-sa`: submit on the hackathon dashboard before 12:00 (repo, live app, deck, video).
-- `@simonlampertcreativellc`: review #35.
-- Any agent: follow [AGENTS.md](AGENTS.md). Rebase on `origin/main` before you start.
+- `@rhaveen-sa`: merge or close the open PRs.
+- Any agent: follow [AGENTS.md](AGENTS.md). Rebase on `origin/main` before you start. Run the judge panel (`docs/JUDGE_PANEL.md`) after a big change to the product page or the video.
 
-## Backend and partner lane (handover, 11:10 CET)
+## Backend and partner lane (state on 2026-11-29, kept for history)
 
 This lane is finished. No more development work is planned before the pitch.
 

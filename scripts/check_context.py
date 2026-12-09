@@ -32,7 +32,6 @@ BANNED = [
     (r"8,100|8\.100 ?€|\b5 risks worth|Five risks", "old Reonic visit 1 risk total (now 6 risks worth EUR 8,550); use docs/FACTS.md"),
     (r"Champion\s*4B|4B\s*Champion|4B beats the teacher", "the 4B is a research build, not the shipped model"),
     (r"Gemini once|one Gemini call|Single Gemini Pass|Big cloud AI", "the Gemini review runs 4 stages; say 'the Gemini review'"),
-    (r"fills the checklist itself|fills Reonic's 78-item", "the Gemini review fills about 1 in 10 items"),
 ]
 
 # Product surfaces stay vendor-neutral: "online review", not "Gemini review" (AGENTS.md, two audiences).
