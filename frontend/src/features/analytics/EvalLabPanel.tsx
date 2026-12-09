@@ -80,8 +80,8 @@ export function EvalLabPanel() {
           <h3 className="text-sm font-semibold text-ink">Model Benchmark Comparison</h3>
         </div>
         <p className="text-sm leading-relaxed text-ink">
-          Training took the small model from <strong>0.7%</strong> to <strong>77.8%</strong> right answers on 135
-          unseen cases. The big cloud teacher scores 79.6%. The trained model runs right on the phone.
+          Training took Qwen3.5 from <strong>0.7%</strong> to <strong>89.6%</strong> right answers on 135 unseen
+          cases. That beats the big cloud teacher (79.6%). The 0.8B build runs right on the phone.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
