@@ -6,6 +6,8 @@ export interface StartInspectionProps {
   embedded?: boolean;
   starting?: boolean;
   onStart: (withRecording: boolean) => void;
+  /** Starts a visit with our sample fuse box photo, so a judge sees a warning without a real site. */
+  onTrySample?: () => void;
 }
 
 const STEPS = ["Answer and take photos", "Check flagged points", "Send to the office"];
@@ -15,6 +17,7 @@ export function StartInspection({
   embedded = false,
   starting = false,
   onStart,
+  onTrySample,
 }: StartInspectionProps) {
   const consentId = useId();
   const [consent, setConsent] = useState(false);
@@ -83,6 +86,18 @@ export function StartInspection({
         >
           Continue without recording
         </button>
+
+        {onTrySample && (
+          <button
+            type="button"
+            disabled={starting}
+            onClick={onTrySample}
+            data-testid="try-sample-photo"
+            className="fp-action block min-h-[48px] w-full border border-ink py-2 text-center font-semibold text-ink hover:bg-surface-elevated"
+          >
+            No site nearby? Try a sample photo
+          </button>
+        )}
       </div>
     </div>
   );

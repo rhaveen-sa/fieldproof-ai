@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { SurfaceShell } from "@/design-system";
+import { PhoneQrCard } from "@/features/shared/PhoneQrCode";
 
 /**
  * The public front page: what FieldProof is in one line, the demo video, then the live views.
@@ -119,6 +120,7 @@ export function LandingView() {
             </Link>
           ))}
         </div>
+        <PhoneQrCard className="mt-6 hidden max-w-md lg:flex" />
       </section>
 
       <footer className="mt-14 border-t border-border pt-6 text-sm text-ink-muted">
