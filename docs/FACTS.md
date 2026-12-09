@@ -26,6 +26,16 @@ If a PR adds browser projects (for example Pixel 7 or desktop), update the mobil
 
 Live speed: about 1.3 to 1.5 s per photo on the M4 laptop (`Q6_K`, `llama-server`).
 
+Measured on 2026-12-09 on the 135-case held-out exam, with the app's own settings (temperature 0, 256 tokens, thinking off), on the M4 Mac with `llama-server`:
+
+| Model | Speed per answer (mean) | Valid JSON | Hazards found | Conflicts found |
+| :--- | :--- | :--- | :--- | :--- |
+| `Qwen3.5-0.8B` after training (`Q6_K`) | 1.4 s | 99.3% | 96.5% | 96% |
+| `Qwen3.5-4B` after training (`Q4_K_M`, 20 GPU layers) | 6.7 s | 99.3% | 96.5% | 100% |
+| `Qwen3.5-0.8B` before training (`Q8_0`) | 2.7 s | 10.4% | 1.7% | 8% |
+
+The Eval Lab uses these for speed and for the untrained row. The other trained-model scores in the Eval Lab come from the ClickHouse eval runs. The teacher runs in the Distil Labs cloud and has no local speed.
+
 ## Photo model (CLIP, offline)
 
 Measured 2026-11-29 on 40 Reonic photos that a person labelled by hand (8 photos with no matching slot left out):

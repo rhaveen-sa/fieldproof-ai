@@ -61,7 +61,31 @@ What would make it a 10: <one sentence>
 Not shown: <screens or moments you wanted to see>
 ```
 
-## Last run: 2026-12-09
+## Last run: 2026-12-09, second run (new rules)
+
+Build: `main` after #85, plus the measured Eval Lab (#86). Video: `fieldproof-demo-v17`. Rules: pitch panel evaluators, no fact check, Polish instead of Trust.
+
+| Judge | Real problem | Clear in 30 s | Wow | Works end to end | Polish | Overall | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Reonic HQ | 8 | 8 | 8 | 6 | 7 | 7 | Not yet: wants to see the hand-off into Reonic |
+| Installer owner | 9 | 8 | 8 | 7 | 7 | 8 | Not yet: would pilot one crew, wants a price |
+| First-time visitor | 8 | 9 | 8 | 7 | 8 | 8 | Yes, would back it |
+
+**Best moment (all three):** the homeowner says "beaver tails" and the photo shows fibre cement, with the asbestos risk at EUR 3,500.
+
+**Feedback, most votes first:**
+
+| Feedback | Judges |
+| :--- | :---: |
+| The Office Desk still shows "58 open points" next to EUR 8,550. Lead with the risks. Split the open points into "needs a photo", "needs the owner" and "not visible in a photo" | 3 |
+| The video and the site show different Office Desk numbers (video: 13% readiness and 1 conflict; site: 6/64 and 2 conflicts) | 3 |
+| The video chart and the Eval Lab put the 4B research model first. Make the shipped 0.8B the hero ("matches the cloud model, runs on the phone") | 3 |
+| The Field App opens on an empty start screen. Open it with a sample photo and the fuse box warning, or add a "see a warning" button | 2 |
+| Show how a report gets into Reonic. Add a price or a one-crew pilot offer | 2 |
+| Build the Reonic HQ report from visit 1, so the totals match | 1 |
+| Give the Eval Lab one headline line: "0.7% before training, 77.8% after" | 1 |
+
+## First run: 2026-12-09 (first rules, with a fact check)
 
 Build: `main` after #84, plus the Office Desk change in this PR. Video: `fieldproof-demo-v17` (2:26). Each judge was a separate agent with the same pack. This run used the first version of the rules, which included a fact check and a Trust score. The owner changed the rules after this run.
 

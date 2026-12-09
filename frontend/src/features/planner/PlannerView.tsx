@@ -378,6 +378,8 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
               reportFilename={`reonic-hq-${visit.visit_id}.json`}
               buildReportPayload={buildReonicHqPayload}
               compact
+              riskCount={visit.flags.length}
+              riskEur={totalRiskEur}
               optionalFollowUpAction={
                 <button
                   type="button"

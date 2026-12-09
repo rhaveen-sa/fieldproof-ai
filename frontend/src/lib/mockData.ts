@@ -370,10 +370,10 @@ export function getMockCustomerLink(visit: VisitAuditResult, token = "demo"): Cu
 export const MOCK_EVAL_SUMMARY: EvalSummaryResponse = {
   engine: "clickhouse-snapshot",
   by_model: [
-    { model_name: "Qwen3.5-4B (after training, research build)", model_variant: "distilled", runs: 1, avg_slot_accuracy: 0.896, avg_hazard_recall: 1.0, avg_conflict_recall: 1.0, avg_json_valid_rate: 1.0, avg_latency_ms: 0 },
-    { model_name: "Qwen3.5-0.8B (after training, runs on the phone)", model_variant: "distilled", runs: 1, avg_slot_accuracy: 0.778, avg_hazard_recall: 1.0, avg_conflict_recall: 0.92, avg_json_valid_rate: 1.0, avg_latency_ms: 0 },
+    { model_name: "Qwen3.5-4B (after training, best score)", model_variant: "distilled", runs: 1, avg_slot_accuracy: 0.896, avg_hazard_recall: 1.0, avg_conflict_recall: 1.0, avg_json_valid_rate: 1.0, avg_latency_ms: 6670 },
+    { model_name: "Qwen3.5-0.8B (after training, ships, runs on the phone)", model_variant: "distilled", runs: 1, avg_slot_accuracy: 0.778, avg_hazard_recall: 1.0, avg_conflict_recall: 0.92, avg_json_valid_rate: 1.0, avg_latency_ms: 1432 },
     { model_name: "Big cloud teacher model", model_variant: "base", runs: 1, avg_slot_accuracy: 0.796, avg_hazard_recall: 0.996, avg_conflict_recall: 1.0, avg_json_valid_rate: 1.0, avg_latency_ms: 0 },
-    { model_name: "Qwen3.5-0.8B (before training)", model_variant: "base", runs: 1, avg_slot_accuracy: 0.007, avg_hazard_recall: 0.007, avg_conflict_recall: 0.007, avg_json_valid_rate: 0.007, avg_latency_ms: 0 },
+    { model_name: "Qwen3.5-0.8B (before training)", model_variant: "base", runs: 1, avg_slot_accuracy: 0.007, avg_hazard_recall: 0.017, avg_conflict_recall: 0.08, avg_json_valid_rate: 0.104, avg_latency_ms: 2675 },
   ],
   recent_runs: [],
   total_override_diffs: 1,
