@@ -88,7 +88,10 @@ export function LandingView() {
             aria-label="FieldProof demo: a real Reonic site visit, from the basement with no signal to the risks found before install day"
           />
           <p className="fp-micro mt-2 text-ink-muted">
-            A real Reonic site visit, start to finish. Real app screens; outdoor and people shots are AI-generated.
+            A real Reonic site visit, start to finish. Real app screens; outdoor and people shots are AI-generated.{" "}
+            <a href="https://youtu.be/dPfNbo41Crw" className="text-accent-text" target="_blank" rel="noreferrer">
+              Watch on YouTube
+            </a>
           </p>
         </div>
       </section>
