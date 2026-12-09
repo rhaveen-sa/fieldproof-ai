@@ -56,6 +56,7 @@ FieldProof AI helps a solar or heat-pump consultant during a site visit.
 | #84 | claude-code | Merged. Public site fix: the fibre cement roof photo of Reonic visit 1 (the asbestos conflict) was not in `frontend/public/demo-pack/images/`, so the Office Desk showed a grey placeholder with an image file name. Added a compressed copy and listed it in `DEMO_PACK_IMAGES` (`api.ts`). New `backend/tests/test_demo_pack_images.py` fails if a saved visit names a photo the site does not ship. Backend tests 76/76 |
 | #88 | claude-code | Field App start screen: "No site nearby? Try a sample photo" loads the old fuse box photo of Reonic visit 1 and shows the EUR 2,500 warning at once. QR code for the public site (inline SVG, `PhoneQrCode.tsx`) on the product page, the stage view and the last pitch slide (both copies). Replaces #58 |
 | hand-off | claude-code | Field App to Office Desk hand-off: "Send" in the Field App saves the visit in the browser (`lib/fieldAppHandoff.ts`). The Office Desk shows "New visit from the Field App" with photos, items filled and risks. Same device only (the public site has no server). Live in the stage view, where both sit side by side |
+| router v7 | claude-code | `react-router-dom` 6.30 to 7.18.7 (fixes the router security advisories). No code change needed. 3 new browser tests: product page links open every view and unknown paths go home with no router warnings, sample photo to Office Desk hand-off, phone QR code. Browser tests 84/84 on 4 devices |
 | new | claude-code | Office Desk opens with what the visit found: risk found (EUR 8,550), conflicts, items filled (6/64), items to check and signatures. The old first number was "Readiness 0%", which looked like a failure. New `docs/JUDGE_PANEL.md`: how to run the 3-judge review and the latest result. HANDOVER and README updated for the state after the hackathon |
 
 Merged at 13:00: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows in Cloud), #64 (backend writes new rows to Cloud). Merged later: #65, #62.
@@ -73,7 +74,7 @@ Merged at 13:00: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows in C
 - Add the Pages address to CORS. Today the backend only accepts `localhost` and `127.0.0.1`.
 - Do not log transcripts or photos.
 
-**Security check (2026-12-09):** no API keys or key names in the built public site, in tracked files or in git history. No `.env` file is tracked. The backend CORS allows only local addresses. GitHub Pages serves HTTPS with HSTS. `npm audit` reports one advisory in `react-router` (open redirect through a crafted link). The site builds its links itself, so the risk is low. The fix is a major upgrade to v7.
+**Security check (2026-12-09):** no API keys or key names in the built public site, in tracked files or in git history. No `.env` file is tracked. The backend CORS allows only local addresses. GitHub Pages serves HTTPS with HSTS. `npm audit` showed advisories in `react-router` 6 (open redirect through a crafted link, a slow pattern match). Fixed on 2026-12-10 by the upgrade to `react-router-dom` 7.18.7. The remaining `npm audit` items are build and test tools (`tar`, `cross-spawn`, `glob`), not shipped to the site.
 
 ## Open items
 

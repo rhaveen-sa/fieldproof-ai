@@ -11,7 +11,7 @@ One **FastAPI + embedded ClickHouse (`chdb`)** backend serves online reconciliat
 | :--- | :--- |
 | UI | React 18 + TypeScript (`^18.3.1`), built with Vite (`^6.1.0`) |
 | Styling | Tailwind CSS + Industrial Swiss design tokens (`DESIGN.md`, `frontend/src/design-system/tokens.css`) |
-| Routing | `react-router-dom` (`^6.29.0`) across `/`, `/worker`, `/planner`, `/stage`, `/checklist-preview`, `/verify/:token`, `/pitch`, `/design-preview` |
+| Routing | `react-router-dom` (`^7.18.7`) across `/`, `/worker`, `/planner`, `/stage`, `/checklist-preview`, `/verify/:token`, `/pitch`, `/design-preview` |
 | Native shell (iOS / Android) | Capacitor (`^8.6.3`, `webDir: dist`) with `@capgo/capacitor-speech-recognition` (`^8.6.0`) |
 | Pixel QA (Tier 0) | `frontend/src/lib/canvasQuality.ts` + `backend/app/services/vision_tagger.py` (`320x240` blur, glare, dark, 4-corner obstruction, `24x24` text acutance in `4` to `18 ms`) |
 | Local vision tagger (Tier 1a) | Offline `openai/clip-vit-base-patch32` on Apple MPS (`~30 ms/photo`, `14` labels) with deterministic `_heuristic_visual_tag` fallback |
