@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FieldAppInbox } from "./FieldAppInbox";
 import { Link, useSearchParams } from "react-router-dom";
 import { BarChart3, Check, Copy, ExternalLink, Link2, Upload } from "lucide-react";
 import { SurfaceShell } from "@/design-system";
@@ -327,6 +328,7 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
 
   const body = (
     <div className="min-w-0 max-w-full space-y-8 overflow-x-hidden">
+      <FieldAppInbox />
       {!embedded && (
         <header className={ROW}>
           <div className={`space-y-3 ${COL_AB}`}>

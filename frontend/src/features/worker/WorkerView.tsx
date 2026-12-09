@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Camera } from "lucide-react";
 import { SurfaceShell } from "@/design-system";
+import { saveSubmission } from "@/lib/fieldAppHandoff";
 import { isStandaloneMobileMode, postOfflineAuditPhoto, transcribeVoiceNote } from "@/lib/api";
 import { analyzePhotoQualityInBrowser, type CanvasQualityResult } from "@/lib/canvasQuality";
 import { MOCK_SCHEMA } from "@/lib/mockSchema";
@@ -66,7 +67,6 @@ const SCHEMA_IMAGE_IDS = new Set(
 );
 
 /** Where the submitted checklist waits for the planner page. */
-const SUBMISSION_STORAGE_KEY = "fieldproof_last_submission_v1";
 
 export interface WorkerViewProps {
   embedded?: boolean;
@@ -814,14 +814,7 @@ export function WorkerView({ embedded = false }: WorkerViewProps) {
         embedded={embedded}
         onBack={() => setPhase("inspecting")}
         onSent={() => {
-          try {
-            window.localStorage.setItem(
-              SUBMISSION_STORAGE_KEY,
-              JSON.stringify({ visit_id: visitId, ...buildOnSiteReonicPayload() })
-            );
-          } catch {
-            // Storage can be full or blocked. The send screen still shows.
-          }
+          saveSubmission({ visit_id: visitId, ...buildOnSiteReonicPayload() });
         }}
       />
     );
