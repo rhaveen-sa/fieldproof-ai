@@ -623,4 +623,80 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     expect(telemetry.failedStaticRequests).toEqual([]);
     expect(telemetry.badStaticResponses).toEqual([]);
   });
+
+  test("router: product page links open every view, unknown paths go home, no router warnings", async ({
+    page,
+  }) => {
+    const telemetry = attachTelemetry(page);
+    const routerWarnings: string[] = [];
+    page.on("console", (msg) => {
+      if (/react router/i.test(msg.text())) routerWarnings.push(msg.text());
+    });
+
+    const views: Array<{ path: RegExp; text: RegExp }> = [
+      { path: /\/worker$/, text: /Start\s*inspection/i },
+      { path: /\/planner\?visit=reonic_1$/, text: /6 risks found/i },
+      { path: /\/verify\/demo$/, text: /Homeowner Check Pass|Markus Weber/i },
+      { path: /\/analytics$/, text: /89\.6%/ },
+    ];
+    await page.goto("./", { waitUntil: "networkidle" });
+    for (const [i, view] of views.entries()) {
+      await page.getByTestId("landing-view-link").nth(i).click();
+      await expect(page).toHaveURL(view.path);
+      await expect(page.locator("body")).toContainText(view.text);
+      await page.goBack();
+      await expect(page.getByRole("heading", { name: /Know before install day/i })).toBeVisible();
+    }
+
+    await page.goto("./no-such-page", { waitUntil: "networkidle" });
+    await expect(page).toHaveURL(/\/fieldproof-ai\/$/);
+    await expect(page.getByRole("heading", { name: /Know before install day/i })).toBeVisible();
+
+    expect(routerWarnings).toEqual([]);
+    expect(telemetry.pageErrors).toEqual([]);
+    expect(telemetry.consoleErrors.filter((e) => !/status of 404/.test(e))).toEqual([]);
+  });
+
+  test("sample photo shows the fuse box warning and the Office Desk receives the sent visit", async ({
+    page,
+  }) => {
+    const telemetry = attachTelemetry(page);
+    await page.goto("./worker", { waitUntil: "networkidle" });
+    await page.getByTestId("try-sample-photo").click();
+    await expect(page.getByText("Old fuse box must be replaced").first()).toBeVisible();
+    await expect(page.getByText(/about €2,500/).first()).toBeVisible();
+
+    await page.getByRole("button", { name: /Check flagged points/i }).click();
+    await page.getByRole("button", { name: /Confirm & send|Send anyway/ }).click();
+    await expect(page.getByText(/sent to/i).first()).toBeVisible();
+
+    await page.goto("./planner?visit=reonic_1", { waitUntil: "networkidle" });
+    const inbox = page.getByTestId("field-app-inbox");
+    await expect(inbox).toContainText(/New visit from the Field App/i);
+    await expect(inbox).toContainText("Old fuse box must be replaced");
+    await expect(inbox).toContainText("€2,500");
+    await inbox.getByRole("button", { name: "Clear" }).click();
+    await expect(inbox).toHaveCount(0);
+
+    expect(telemetry.pageErrors).toEqual([]);
+    expect(telemetry.consoleErrors).toEqual([]);
+  });
+
+  test("phone QR code shows on large screens only and points at the public site", async ({ page }) => {
+    const telemetry = attachTelemetry(page);
+    await page.goto("./", { waitUntil: "networkidle" });
+    const qr = page.getByTestId("phone-qr");
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+    if (wide) {
+      await expect(qr).toBeVisible();
+      await expect(qr.getByRole("img")).toHaveAttribute("aria-label", /rhaveen-sa\.github\.io\/fieldproof-ai/);
+    } else {
+      await expect(qr).toBeHidden();
+    }
+    await page.goto("./pitch.html", { waitUntil: "networkidle" });
+    await expect(page.locator('[data-qr="phone"] svg')).toHaveCount(1);
+
+    expect(telemetry.pageErrors).toEqual([]);
+    expect(telemetry.consoleErrors).toEqual([]);
+  });
 });
