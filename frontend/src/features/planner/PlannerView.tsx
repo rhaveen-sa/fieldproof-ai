@@ -286,19 +286,21 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
 
   const stats = visit
     ? [
-        { label: "Readiness", value: `${visit.readiness_score}%`, tone: "text-ink" },
+        // Lead with what the visit already found. A low readiness percentage reads as
+        // failure to a first-time viewer, so the filled count says the same thing plainly.
+        {
+          label: "Risk found",
+          value: totalRiskEur > 0 ? `€${totalRiskEur.toLocaleString("en-US")}` : "€0",
+          tone: "text-ink",
+        },
         {
           label: "Conflicts",
           value: String(visit.conflict_count),
           tone: visit.conflict_count > 0 ? "text-status-conflict" : "text-ink",
         },
-        { label: "Missing", value: String(visit.missing_count), tone: "text-ink" },
+        { label: "Filled", value: `${visit.filled_count}/${visit.total_active_items}`, tone: "text-ink" },
+        { label: "To check", value: String(visit.missing_count), tone: "text-ink" },
         { label: "Signatures", value: String(signaturePendingCount), tone: "text-ink" },
-        {
-          label: "Risk",
-          value: totalRiskEur > 0 ? `€${totalRiskEur.toLocaleString("en-US")}` : "€0",
-          tone: "text-ink",
-        },
       ]
     : [];
 
