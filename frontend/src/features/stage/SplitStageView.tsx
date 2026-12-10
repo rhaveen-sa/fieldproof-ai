@@ -13,10 +13,10 @@ export function SplitStageView() {
   return (
     <SurfaceShell
       mode="stage"
-      title="1-Click Split Stage — Field to Office Sync"
-      subtitle="Run basement offline photo capture on the left and reconcile in the 3-pane Office Planner Cockpit on the right."
+      title="Field App and Office Desk, side by side"
+      subtitle='Tap "Try a sample photo" on the left, press Send, and watch the Office Desk get it on the right.'
       status="live"
-      statusLabel="Dual Surface"
+      statusLabel="Live demo"
     >
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -39,7 +39,7 @@ export function SplitStageView() {
               }`}
             >
               <Smartphone className="h-3.5 w-3.5" />
-              <span>Worker</span>
+              <span>Field App</span>
             </button>
             <button
               type="button"
@@ -49,7 +49,7 @@ export function SplitStageView() {
               }`}
             >
               <ClipboardCheck className="h-3.5 w-3.5" />
-              <span>Planner</span>
+              <span>Office Desk</span>
             </button>
           </div>
           <PhoneQrCard size={120} className="hidden p-3 xl:flex" />
@@ -71,7 +71,7 @@ export function SplitStageView() {
                 <div className="flex min-w-0 items-center gap-2">
                   <Smartphone className="h-4 w-4 shrink-0 text-ink-muted" />
                   <span className="truncate text-xs font-semibold uppercase tracking-wide">
-                    Worker Mobile
+                    Field App
                   </span>
                 </div>
                 <StatusBadge status="offline" label="Works offline" />
@@ -91,10 +91,9 @@ export function SplitStageView() {
                 <div className="flex min-w-0 items-center gap-2">
                   <ClipboardCheck className="h-4 w-4 shrink-0 text-status-live" />
                   <span className="truncate text-xs font-semibold uppercase tracking-wide">
-                    Office Planner Cockpit
+                    Office Desk
                   </span>
                 </div>
-                <StatusBadge status="live" label="4-Stage Reconcile" />
               </div>
               <PlannerView embedded />
             </div>

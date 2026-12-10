@@ -59,6 +59,7 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 | #89 | Hand-off: "Send" in the Field App saves the visit in the browser (`lib/fieldAppHandoff.ts`). The Office Desk shows "New visit from the Field App" with photos, items filled and risks. Same device only (no server on the public site). Best seen in the stage view |
 | #90 | GitHub Pages serves `/worker`, `/planner`, `/analytics`, `/checklist-preview`, `/stage` and `/verify/demo` with HTTP 200 (copies of `index.html`), not through the 404 fallback |
 | #91 | `react-router-dom` 6.30 to 7.18.7 (router security fix, no app code change). 3 new browser tests. Browser tests 84/84 on 4 devices |
+| #93 | Judge quick wins: the stage view uses plain words ("Field App and Office Desk, side by side" and one line on what to press). The office card shows the same open count as the Field App (for example 18 open points, with the breakdown). The two "Step 1 - Grid operator registration" sections show "(PV system)" and "(Heat pump)" (`lib/blockTitles.ts`, schema data unchanged). The sent card says "Your test visit". Browser tests 88/88 on 4 devices |
 
 **Judge panel, third run (2026-12-10, live site after #91):** Reonic HQ 7, Installer owner 8, First-time visitor 8 (Yes). Details and feedback in `docs/JUDGE_PANEL.md`.
 
