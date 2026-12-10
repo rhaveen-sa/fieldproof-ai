@@ -447,10 +447,10 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
 
   test("front page has a link preview: title, description and a 1200x630 image that the site ships", async ({ page, request }) => {
     await page.goto("./", { waitUntil: "networkidle" });
-    await expect(page).toHaveTitle("FieldProof AI: know before install day");
+    await expect(page).toHaveTitle("FieldProof: know before install day");
     const meta = (selector: string) => page.locator(selector).getAttribute("content");
     expect(await meta('meta[name="description"]')).toMatch(/site visit/);
-    expect(await meta('meta[property="og:title"]')).toBe("FieldProof AI: know before install day");
+    expect(await meta('meta[property="og:title"]')).toBe("FieldProof: know before install day");
     expect(await meta('meta[property="og:description"]')).toMatch(/8,550/);
     expect(await meta('meta[name="twitter:card"]')).toBe("summary_large_image");
     const image = await meta('meta[property="og:image"]');

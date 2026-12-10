@@ -61,6 +61,7 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 | #91 | `react-router-dom` 6.30 to 7.18.7 (router security fix, no app code change). 3 new browser tests. Browser tests 84/84 on 4 devices |
 | #93 | Judge quick wins: the stage view uses plain words ("Field App and Office Desk, side by side" and one line on what to press). The office card shows the same open count as the Field App (for example 18 open points, with the breakdown). The two "Step 1 - Grid operator registration" sections show "(PV system)" and "(Heat pump)" (`lib/blockTitles.ts`, schema data unchanged). The sent card says "Your test visit". Browser tests 88/88 on 4 devices |
 | #94 | "Send Report to Reonic HQ" now shows "What Reonic HQ receives": the visit, the same checklist and risk totals as the Office Desk, each risk with EUR, the answers with their proof, and what is still open (`features/shared/ReonicReceipt.tsx`). The raw JSON is behind "Show the data (JSON)", with Copy and Export. It says a live upload needs Reonic API access. Browser tests 92/92 on 4 devices |
+| #97 | Link preview for shared links: title "FieldProof: know before install day", a description and a 1200x630 card with EUR 8,550 and the beaver tails conflict (`frontend/scripts/og-card.html`, `node scripts/make-og-image.mjs`). Product page copy from the judge panel: the hero starts with the EUR 2,500 fuse box and names the Reonic checklist, the Field App card points at "Try a sample photo", a new "What Reonic receives" card, the Eval Lab card leads with the phone model. Judge panel fourth run: all three judges approve the page (page and link 8, 9 and 9) |
 
 **Judge panel, third run (2026-12-10, live site after #91):** Reonic HQ 7, Installer owner 8, First-time visitor 8 (Yes). Details and feedback in `docs/JUDGE_PANEL.md`.
 
@@ -92,10 +93,13 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 7. **`npm audit` dev tools.** `tar`, `cross-spawn` and `glob` advisories are in build and test tools only (`@capacitor/cli`, `vite-plugin-pwa`). `npm audit --omit=dev` shows 0.
 8. **`uv sync` removes the photo model.** Always run `uv sync --extra vision`.
 9. **Local backend key.** Restart the backend with the Gemini key from `.env` before a live demo.
+10. **Eval Lab headline.** The product page card leads with the phone model (0.7% to 77.8%). The Eval Lab page and the video still lead with the 4B research model (0.7% to 89.6%). 4 judges flagged the mismatch. Owner decision.
+11. **Judge feedback outside the product page.** "Re-Send to Reonic HQ (58 warnings)" wording, the "Checklist Review" page title, German screens. See `docs/JUDGE_PANEL.md`, fourth run.
+12. **Returning visitors see the old page once.** The offline cache (PWA, `autoUpdate`) loads a new deploy in the background. The visitor sees it on the next visit.
 
 ## Next steps
 
-- `@rhaveen-sa`: decide items 5 and 6.
+- `@rhaveen-sa`: decide items 5, 6 and 10.
 - Any agent: follow [AGENTS.md](AGENTS.md). Branch from `origin/main`. Keep both deck copies identical. Run the judge panel (`docs/JUDGE_PANEL.md`) after a big change to the product page or the video.
 
 ## Backend and partner lane (state on 2026-11-29, kept for history)

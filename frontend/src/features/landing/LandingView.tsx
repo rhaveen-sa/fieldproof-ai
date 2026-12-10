@@ -48,7 +48,7 @@ const VIEWS: Array<{ to: string; who: string; title: string; does: string; tryIt
 
 const FACTS: Array<[string, string]> = [
   ["6 risks", "found on one real Reonic site visit"],
-  ["€8,550", "of extra cost found at the visit, not on the roof"],
+  ["€8,550", "of extra cost found at the visit, not on install day"],
   ["Possible asbestos", "The owner said clay tiles. The roof photo shows fibre cement."],
 ];
 
@@ -70,10 +70,8 @@ export function LandingView() {
           <p className="fp-label text-accent-text">Site-visit copilot for solar and heat-pump installers</p>
           <h1 className="fp-display mt-3 text-[3rem] leading-[1.02] text-ink sm:text-[4rem]">Know before install day.</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
-            One missed fuse box photo in a basement can cost about €2,500 on install day. FieldProof checks each
-            photo on the spot, even with no signal. After the visit, it fills the Reonic site-visit checklist from the
-            photos and the conversation, with the proof for every answer. You see the costly risks before you book a
-            crew.
+            One missed fuse box photo can cost about €2,500 on install day. FieldProof checks each photo on the spot,
+            even with no signal. Then it fills the Reonic site-visit checklist, with the proof for every answer.
           </p>
           <div className="mt-6 flex flex-wrap gap-3" data-testid="landing-actions">
             <a href="#demo" className="bg-accent px-5 py-3 font-semibold text-accent-foreground no-underline">
