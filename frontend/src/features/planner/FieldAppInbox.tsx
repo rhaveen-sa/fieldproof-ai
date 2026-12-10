@@ -8,6 +8,31 @@ import {
   type FieldAppSubmission,
 } from "@/lib/fieldAppHandoff";
 
+/** Same order and words as the Field App review list. */
+const KIND_ORDER = ["hazard", "conflict", "missing", "quality", "signature", "unanswered"];
+const KIND_WORDS: Record<string, [string, string]> = {
+  hazard: ["risk", "risks"],
+  conflict: ["said vs. shows", "said vs. shows"],
+  missing: ["missing", "missing"],
+  quality: ["photo quality warning", "photo quality warnings"],
+  signature: ["signature pending", "signatures pending"],
+  unanswered: ["not answered", "not answered"],
+};
+
+function openPointsLine(points: Array<{ kind: string }>): string {
+  const counts = new Map<string, number>();
+  points.forEach((p) => counts.set(p.kind, (counts.get(p.kind) ?? 0) + 1));
+  const rank = (k: string) => (KIND_ORDER.includes(k) ? KIND_ORDER.indexOf(k) : KIND_ORDER.length);
+  const kinds = [...counts.keys()].sort((a, b) => rank(a) - rank(b));
+  return kinds
+    .map((k) => {
+      const n = counts.get(k) ?? 0;
+      const [one, many] = KIND_WORDS[k] ?? [k, k];
+      return `${n} ${n === 1 ? one : many}`;
+    })
+    .join(" · ");
+}
+
 /** Shows the visit the Field App sent last (same device). Updates live, also in the stage view. */
 export function FieldAppInbox() {
   const [sub, setSub] = useState<FieldAppSubmission | null>(() => readSubmission());
@@ -40,6 +65,7 @@ export function FieldAppInbox() {
   const flags = sub.compliance_flags ?? [];
   const riskEur = sub.total_compliance_risk_eur ?? flags.reduce((s, f) => s + (f.risk_eur ?? 0), 0);
   const open = sub.open_warnings ?? [];
+  const points = sub.open_points;
 
   return (
     <section
@@ -49,7 +75,7 @@ export function FieldAppInbox() {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="fp-label text-accent-text">
-          New visit from the Field App{sentAt ? ` · sent ${sentAt}` : ""}
+          Your test visit · from the Field App{sentAt ? ` · sent ${sentAt}` : ""}
         </p>
         <button
           type="button"
@@ -59,6 +85,9 @@ export function FieldAppInbox() {
           Clear
         </button>
       </div>
+      <p className="mt-1 text-xs text-ink-muted">
+        Sent from this browser. It is separate from the visit below.
+      </p>
       <dl className="mt-3 grid grid-cols-3 gap-3 border-t border-border-subtle pt-3">
         <div>
           <dt className="fp-micro text-ink-muted">Photos</dt>
@@ -88,7 +117,18 @@ export function FieldAppInbox() {
           ))}
         </ul>
       )}
-      {open.length > 0 && <p className="mt-3 text-sm text-ink-muted">Open: {open.join(" · ")}</p>}
+      {points ? (
+        points.length > 0 && (
+          <p data-testid="field-app-inbox-open" className="mt-3 text-sm text-ink-muted">
+            <span className="font-semibold text-ink">
+              {points.length} open point{points.length === 1 ? "" : "s"}
+            </span>
+            : {openPointsLine(points)}
+          </p>
+        )
+      ) : (
+        open.length > 0 && <p className="mt-3 text-sm text-ink-muted">Open: {open.join(" · ")}</p>
+      )}
     </section>
   );
 }

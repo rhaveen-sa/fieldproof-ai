@@ -68,7 +68,7 @@ const ROUTES: RouteCheck[] = [
   {
     slug: "stage",
     route: "./stage",
-    expectedText: /1-Click Split Stage|Worker Mobile/i,
+    expectedText: /Field App and Office Desk, side by side/i,
     enforceStrictOverflow: true,
   },
   {
@@ -612,7 +612,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     await expect(page.getByRole("heading", { name: /Filled checklist preview/i })).toBeVisible();
 
     await spaNavigate(page, "stage");
-    await expect(page.getByRole("heading", { name: /1-Click Split Stage/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Field App and Office Desk, side by side/i })).toBeVisible();
 
     await saveIphoneScreenshot(page, testInfo.project.name, "iphone15_offline_airplane_stage.png");
 
@@ -669,14 +669,39 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     await page.getByRole("button", { name: /Check flagged points/i }).click();
     await page.getByRole("button", { name: /Confirm & send|Send anyway/ }).click();
     await expect(page.getByText(/sent to/i).first()).toBeVisible();
+    const sentLine = await page.getByText(/open points? go(es)? with it/).first().innerText();
+    const fieldAppOpen = Number(/(\d+) open point/.exec(sentLine)?.[1]);
+    expect(fieldAppOpen).toBeGreaterThan(0);
 
     await page.goto("./planner?visit=reonic_1", { waitUntil: "networkidle" });
     const inbox = page.getByTestId("field-app-inbox");
-    await expect(inbox).toContainText(/New visit from the Field App/i);
+    await expect(inbox).toContainText(/Your test visit · from the Field App/i);
+    // Same open count on both sides (judge feedback: the numbers disagreed).
+    await expect(inbox.getByTestId("field-app-inbox-open")).toContainText(
+      new RegExp(`^${fieldAppOpen} open points?:`)
+    );
     await expect(inbox).toContainText("Old fuse box must be replaced");
     await expect(inbox).toContainText("€2,500");
     await inbox.getByRole("button", { name: "Clear" }).click();
     await expect(inbox).toHaveCount(0);
+
+    expect(telemetry.pageErrors).toEqual([]);
+    expect(telemetry.consoleErrors).toEqual([]);
+  });
+
+  test("plain words: stage view has no engineer labels and the two Step 1 sections are told apart", async ({
+    page,
+  }) => {
+    const telemetry = attachTelemetry(page);
+    await page.goto("./stage", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { name: /Field App and Office Desk, side by side/i })).toBeVisible();
+    await expect(page.locator("body")).toContainText(/Try a sample photo/);
+    await expect(page.locator("body")).not.toContainText(/1-Click|Dual Surface|Reconcile|Cockpit/i);
+
+    await page.goto("./checklist-preview", { waitUntil: "networkidle" });
+    const body = page.locator("body");
+    await expect(body).toContainText("Step 1 - Grid operator registration (PV system)");
+    await expect(body).toContainText("Step 1 - Grid operator registration (Heat pump)");
 
     expect(telemetry.pageErrors).toEqual([]);
     expect(telemetry.consoleErrors).toEqual([]);

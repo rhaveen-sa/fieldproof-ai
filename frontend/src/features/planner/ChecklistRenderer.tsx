@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Lock, Upload } from "lucide-react";
 import { resolveImageUrl } from "@/lib/api";
+import { uniqueBlockTitles } from "@/lib/blockTitles";
 import { evaluateShowIf } from "@/lib/mockSchema";
 import { getTradeMeta } from "@/lib/tradeHazardMeta";
 import type {
@@ -60,7 +61,9 @@ export function getVisibleBlocks(schema: ChecklistSchema, visit: VisitAuditResul
   const show = (cond: Parameters<typeof evaluateShowIf>[0]) =>
     evaluateShowIf(cond, visit.trades_in_scope, valueMap);
 
-  return schema.blocks.filter((b) => show(b.show_if)).map((block) => {
+  const titles = uniqueBlockTitles(schema.blocks);
+  return schema.blocks.filter((b) => show(b.show_if)).map((rawBlock) => {
+    const block = { ...rawBlock, title: titles.get(rawBlock.id) ?? rawBlock.title };
     let answered = 0;
     let total = 0;
     const segments = block.segments

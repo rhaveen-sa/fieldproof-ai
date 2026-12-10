@@ -1,3 +1,4 @@
+import { uniqueBlockTitles } from "@/lib/blockTitles";
 import { evaluateShowIf, MOCK_SCHEMA } from "@/lib/mockSchema";
 import type { CanvasQualityResult } from "@/lib/canvasQuality";
 import type { OfflineAuditEnvelope, TradeType } from "@/lib/types";
@@ -171,6 +172,7 @@ export function computeLiveChecklistValues(params: {
   let filled = 0;
   let total = 0;
 
+  const titles = uniqueBlockTitles(MOCK_SCHEMA.blocks);
   for (const block of MOCK_SCHEMA.blocks) {
     if (!evaluateShowIf(block.show_if, params.trades, rawValues)) continue;
     const blockItems: typeof sections[number]["items"] = [];
@@ -201,7 +203,7 @@ export function computeLiveChecklistValues(params: {
       }
     }
     if (blockItems.length > 0) {
-      sections.push({ blockTitle: block.title, items: blockItems });
+      sections.push({ blockTitle: titles.get(block.id) ?? block.title, items: blockItems });
     }
   }
 

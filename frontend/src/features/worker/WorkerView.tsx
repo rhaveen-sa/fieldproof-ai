@@ -814,7 +814,11 @@ export function WorkerView({ embedded = false }: WorkerViewProps) {
         embedded={embedded}
         onBack={() => setPhase("inspecting")}
         onSent={() => {
-          saveSubmission({ visit_id: visitId, ...buildOnSiteReonicPayload() });
+          saveSubmission({
+            visit_id: visitId,
+            ...buildOnSiteReonicPayload(),
+            open_points: reviewIssues.map((i) => ({ kind: i.kind, title: i.title })),
+          });
         }}
       />
     );

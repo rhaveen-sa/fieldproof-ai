@@ -7,6 +7,8 @@ export interface FieldAppSubmission {
   exported_at?: string;
   total_photos_captured?: number;
   open_warnings?: string[];
+  /** The same open points the Field App shows after Send, so both sides show one number. */
+  open_points?: Array<{ kind: string; title: string }>;
   checklist_answers?: Array<{ item_id: string; status: string }>;
   question_answers?: Array<{ item_id: string; status: string; value: unknown }>;
   compliance_flags?: Array<{ code: string; rule?: string; risk_eur?: number; reason?: string }>;

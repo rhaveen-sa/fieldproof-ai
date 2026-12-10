@@ -22,10 +22,16 @@ import type {
   ImageItem,
   RadioItem,
 } from "../../../../data/reonic-challenge/checklist/checklist.types";
+import { uniqueBlockTitles } from "@/lib/blockTitles";
 import { MOCK_ANSWERS, MOCK_VISIT, type AnswerSource, type MockAnswer } from "./mockAnswers";
 import { mockPhotoSrc, signaturePath } from "./mockMedia";
 
 const checklist = checklistJson as unknown as Checklist;
+/* Two blocks share the title "Step 1 - Grid operator registration" (PV and heat pump). Show them apart. */
+const blockTitles = uniqueBlockTitles(
+  checklist.blocks.map((b, i) => ({ id: String(i), title: b.name, segments: b.segments.map((s) => ({ title: s.name })) }))
+);
+const blockTitle = (bi: number) => blockTitles.get(String(bi)) ?? checklist.blocks[bi].name;
 
 // ---------------------------------------------------------------- progress
 
@@ -451,7 +457,7 @@ export function ChecklistPreview() {
               <div key={bi}>
                 <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-ink">
                   <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: block.backgroundColor }} />
-                  {block.name}
+                  {blockTitle(bi)}
                 </div>
                 <ul className="space-y-0.5">
                   {block.segments.map((seg, si) => {
@@ -485,7 +491,7 @@ export function ChecklistPreview() {
                 className="rounded-fp px-4 py-2 text-base font-semibold"
                 style={{ backgroundColor: block.backgroundColor, color: block.textColor }}
               >
-                {block.name}
+                {blockTitle(bi)}
               </h2>
               {block.segments.map((seg, si) => {
                 const p = segmentProgress(seg);
