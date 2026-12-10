@@ -61,7 +61,35 @@ What would make it a 10: <one sentence>
 Not shown: <screens or moments you wanted to see>
 ```
 
-## Last run: 2026-12-09, second run (new rules)
+## Last run: 2026-12-10, third run
+
+Build: live site on `main` after #91 (sample photo, hand-off, QR code, router v7). Pack taken from https://rhaveen-sa.github.io/fieldproof-ai/ : 16 screenshots (new: stage view before and after Send, sample photo warning on a phone, last pitch slide with QR). Video: `fieldproof-demo-v17` (unchanged). Each judge was a separate agent with the same pack.
+
+| Judge | Real problem | Clear in 30 s | Wow | Works end to end | Polish | Overall | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Reonic HQ | 9 | 8 | 8 | 6 | 6 | 7 | Not yet: would pilot, wants to see what lands in Reonic and how much the AI fills |
+| Installer owner | 9 | 8 | 8 | 7 | 7 | 8 | Not yet: would pilot one crew, wants a price and planner time saved |
+| First-time visitor | 8 | 8 | 8 | 8 | 7 | 8 | Yes: saw a phone flag EUR 2,500 and the office get the visit |
+
+**Best moment (all three):** the homeowner says "beaver tails" and the photo shows fibre cement (Office Desk tile type conflict).
+
+**What changed since the second run:** the first-time visitor moved from 7 to 8 on "Works end to end" and named the sample photo and the hand-off as proof that it works. Both buyers praised the on-site EUR 2,500 warning on the phone.
+
+**Feedback, most votes first:**
+
+| Feedback | Judges |
+| :--- | :---: |
+| Counts do not agree across views: Field App 2/19 and "18 open points", office card "6 missing items · 1 signature", Office Desk 6/64 and 49 to check, HQ report 71 tasks, video 13%. Use one count, lead with risks and EUR | 3 |
+| The stage view uses engineer words ("1-Click Split Stage", "Dual surface", "4-stage reconcile", "3-pane cockpit"). Use plain words and one line that says what to press | 3 |
+| Show what arrives in Reonic after "Send Report to Reonic HQ"; the HQ report is another family (Pfeiffer), not visit 1 | 3 |
+| One house through every view: the homeowner page (Weber) and the HQ report (Pfeiffer) are other visits | 3 |
+| "Step 1 - Grid operator registration" shows twice in the Office Desk sections. Add PV and heat pump | 3 |
+| No price, payback or planner time saved | 2 |
+| Keep red for money risks only ("12 critical" are 1 risk and 11 missing photos; "Competing offer" has a red bar) | 2 |
+| The sent visit card sits on top of visit 1. Label it as a test visit or open it as its own checklist | 2 |
+| The video shows no product in the first 36 s; the video chart puts the 4B model first | 1 |
+
+## Second run: 2026-12-09 (new rules)
 
 Build: `main` after #85, plus the measured Eval Lab (#86). Video: `fieldproof-demo-v17`. Rules: pitch panel evaluators, no fact check, Polish instead of Trust.
 
