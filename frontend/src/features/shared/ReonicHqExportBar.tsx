@@ -7,6 +7,7 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
+import { ReonicReceipt } from "./ReonicReceipt";
 
 export interface ReonicHqExportBarProps {
   /** Kept for callers. The step pills were removed (the app nav already shows the step). */
@@ -21,6 +22,9 @@ export interface ReonicHqExportBarProps {
   /** When given, the panel leads with what the visit found. Open points follow as a to-do list. */
   riskCount?: number;
   riskEur?: number;
+  /** The Office Desk checklist totals, shown again in the Reonic view so both agree. */
+  answeredCount?: number;
+  totalCount?: number;
 }
 
 export function ReonicHqExportBar({
@@ -33,11 +37,14 @@ export function ReonicHqExportBar({
   optionalFollowUpAction,
   riskCount,
   riskEur,
+  answeredCount,
+  totalCount,
 }: ReonicHqExportBarProps) {
   const [sentAt, setSentAt] = useState<string | null>(null);
   const [sentWithWarnings, setSentWithWarnings] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [showJson, setShowJson] = useState(false);
 
   const openWarnings = useMemo(() => {
     const list: string[] = [];
@@ -68,18 +75,15 @@ export function ReonicHqExportBar({
     };
   };
 
-  const jsonText = useMemo(() => {
-    if (!showPreview && !sentAt) return "";
-    return JSON.stringify(
-      {
-        ...buildReportPayload(),
-        submission_mode: isComplete ? "complete" : "submitted_with_warnings",
-        open_warnings: openWarnings,
-      },
-      null,
-      2
-    );
+  const sentPayload = useMemo<Record<string, unknown> | null>(() => {
+    if (!showPreview && !sentAt) return null;
+    return {
+      ...buildReportPayload(),
+      submission_mode: isComplete ? "complete" : "submitted_with_warnings",
+      open_warnings: openWarnings,
+    };
   }, [showPreview, sentAt, buildReportPayload, isComplete, openWarnings]);
+  const jsonText = useMemo(() => (sentPayload ? JSON.stringify(sentPayload, null, 2) : ""), [sentPayload]);
 
   const handleSendToHq = () => {
     setSentAt(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
@@ -186,12 +190,29 @@ export function ReonicHqExportBar({
         </div>
       </div>
 
+      {showPreview && sentPayload && (
+        <ReonicReceipt
+          payload={sentPayload}
+          builtAt={sentAt}
+          answeredCount={answeredCount}
+          totalCount={totalCount}
+          riskCount={riskCount}
+          riskEur={riskEur}
+          todoList={todoList}
+        />
+      )}
+
       {showPreview && (
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="fp-micro text-ink-muted">
-              Reonic HQ payload · {isComplete ? "complete" : "submitted_with_warnings"}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <button
+              type="button"
+              onClick={() => setShowJson((v) => !v)}
+              aria-expanded={showJson}
+              className="inline-flex min-h-[44px] items-center text-xs font-medium text-ink-muted underline underline-offset-4 hover:text-ink"
+            >
+              {showJson ? "Hide the data (JSON)" : "Show the data (JSON)"}
+            </button>
             <div className="flex items-center gap-4">
               <button
                 type="button"
@@ -211,9 +232,16 @@ export function ReonicHqExportBar({
               </button>
             </div>
           </div>
-          <pre className="max-h-64 overflow-auto bg-surface-muted p-3 font-mono text-[11px] leading-relaxed text-ink">
-            {jsonText}
-          </pre>
+          {showJson && (
+            <>
+              <p className="fp-micro text-ink-muted">
+                Reonic HQ payload · {isComplete ? "complete" : "submitted_with_warnings"}
+              </p>
+              <pre className="max-h-64 overflow-auto bg-surface-muted p-3 font-mono text-[11px] leading-relaxed text-ink">
+                {jsonText}
+              </pre>
+            </>
+          )}
         </div>
       )}
     </section>

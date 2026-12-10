@@ -60,6 +60,7 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 | #90 | GitHub Pages serves `/worker`, `/planner`, `/analytics`, `/checklist-preview`, `/stage` and `/verify/demo` with HTTP 200 (copies of `index.html`), not through the 404 fallback |
 | #91 | `react-router-dom` 6.30 to 7.18.7 (router security fix, no app code change). 3 new browser tests. Browser tests 84/84 on 4 devices |
 | #93 | Judge quick wins: the stage view uses plain words ("Field App and Office Desk, side by side" and one line on what to press). The office card shows the same open count as the Field App (for example 18 open points, with the breakdown). The two "Step 1 - Grid operator registration" sections show "(PV system)" and "(Heat pump)" (`lib/blockTitles.ts`, schema data unchanged). The sent card says "Your test visit". Browser tests 88/88 on 4 devices |
+| #94 | "Send Report to Reonic HQ" now shows "What Reonic HQ receives": the visit, the same checklist and risk totals as the Office Desk, each risk with EUR, the answers with their proof, and what is still open (`features/shared/ReonicReceipt.tsx`). The raw JSON is behind "Show the data (JSON)", with Copy and Export. It says a live upload needs Reonic API access. Browser tests 92/92 on 4 devices |
 
 **Judge panel, third run (2026-12-10, live site after #91):** Reonic HQ 7, Installer owner 8, First-time visitor 8 (Yes). Details and feedback in `docs/JUDGE_PANEL.md`.
 
@@ -86,7 +87,7 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 2. **Fuse box without a note.** Offline, the old fuse box is flagged only when the field note names the old fuses. "Try a sample photo" sends that note.
 3. **Online review coverage.** One cloud AI review fills 6 of 64 items on visit 1. The offline warnings and the conflicts are the strong part.
 4. **Hand-off limits.** The Field App to Office Desk hand-off works on one device only. "Send Report to Reonic HQ" builds the report in Reonic's format. A direct upload into Reonic needs Reonic API access.
-5. **Video vs site numbers.** The video shows 1 conflict and readiness 13%; the site shows 2 conflicts and 6/64. Accepted by the owner (no re-record). `docs/DEMO_SCRIPT.md` keeps "72/72 tests" because it matches the video. Everywhere else says 84/84.
+5. **Video vs site numbers.** The video shows 1 conflict and readiness 13%; the site shows 2 conflicts and 6/64. Accepted by the owner (no re-record). `docs/DEMO_SCRIPT.md` keeps "72/72 tests" because it matches the video. Everywhere else says 92/92.
 6. **Price or pilot offer.** Judges asked for one. Owner decision.
 7. **`npm audit` dev tools.** `tar`, `cross-spawn` and `glob` advisories are in build and test tools only (`@capacitor/cli`, `vite-plugin-pwa`). `npm audit --omit=dev` shows 0.
 8. **`uv sync` removes the photo model.** Always run `uv sync --extra vision`.
