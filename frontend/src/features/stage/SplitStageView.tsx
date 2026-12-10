@@ -14,7 +14,7 @@ export function SplitStageView() {
     <SurfaceShell
       mode="stage"
       title="Field App and Office Desk, side by side"
-      subtitle='Tap "Try a sample photo" on the left, press Send, and watch the Office Desk get it on the right.'
+      subtitle='Tap "Try a sample photo" in the Field App, press Send, and watch the Office Desk get it.'
       status="live"
       statusLabel="Live demo"
     >
