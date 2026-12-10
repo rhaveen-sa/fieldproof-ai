@@ -61,7 +61,41 @@ What would make it a 10: <one sentence>
 Not shown: <screens or moments you wanted to see>
 ```
 
-## Last run: 2026-12-10, third run
+## Last run: 2026-12-10, fourth run (product page and link preview, #97)
+
+Build: `main` after #94 plus #97 (link preview tags, a purpose-made preview card, new product page copy, a "What Reonic receives" card). Two panels ran on the same rules. Panel A (live site before #97) and panel B (the #97 build, rounds 1 to 3) each had three separate judge agents. Each judge also scored "Product page and link preview only". The pitch writer and the humanizer reviewed the page copy before the judges.
+
+| Judge | Real problem | Clear in 30 s | Wow | Works end to end | Polish | Overall | Page and link | Page approved |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Reonic HQ, live site | 9 | 8 | 8 | 6 | 7 | 7 | 5 | Not yet |
+| Installer owner, live site | 9 | 8 | 8 | 7 | 7 | 7 | 6 | Not yet |
+| First-time visitor, live site | 8 | 8 | 8 | 7 | 7 | 7 | 5 | Not yet |
+| Reonic HQ, #97 round 2 | 9 | 9 | 8 | 7 | 7 | 8 | 8 | Yes |
+| Installer owner, #97 round 2 | 9 | 9 | 8 | 7 | 7 | 8 | 9 | Yes |
+| First-time visitor, #97 round 2 | 9 | 9 | 9 | 8 | 7 | 8 | 9 | Yes |
+| All three judges, #97 round 3 (page and link only) | | | | | | | 9, 9, 9 | Yes |
+
+**Best moment (all judges):** the owner says "They're beaver tails, I think." and the photo shows fibre cement. Since #97 the link preview card shows this moment.
+
+**Copy score (pitch writer, 16 criteria):** about 81/100 before, about 88/100 after.
+
+**Fixed in #97:** link preview title, description and a 1200x630 card (`frontend/scripts/og-card.html`). Page title without the dash and the old "Audit Agent" wording. The hero starts with the EUR 2,500 fuse box and names the Reonic site-visit checklist. The Field App card points at "Try a sample photo". New "What Reonic receives" card, honest that a live upload needs Reonic API access. Office Desk card tag "Planner · office". The asbestos fact tells the beaver tails story. The Eval Lab card leads with the phone model (0.7% to 77.8%). "Watch the demo (2:25)". One currency sign (€).
+
+**Round 3 (final check of the link card and the page, after the round 2 fixes):** product page and link preview 9/10 from all three judges. All three approve the page. Round 2 fixes: shorter hero, "of extra cost found at the visit, not on install day", one brand name "FieldProof" in the link title. Two optional notes from round 3 were applied without another round: the hero says "from the photos and the conversation" again, and the Reonic card starts with what you get today. Partly open: the link title does not name the audience or the Reonic checklist. The description and the image carry both.
+
+**Still open, outside the product page (most votes first):**
+
+| Feedback | Judges |
+| :--- | :---: |
+| "Re-Send to Reonic HQ (58 warnings)" and "Sent w/ Warnings" read as 58 problems. Use the same counts as the Office Desk (2 conflicts, 49 open, 7 signatures) | 6 |
+| No price, pilot offer, planner time saved or contact (owner decision) | 5 |
+| Homeowner page and stage view show another family (handled in #95) | 5 |
+| The Eval Lab page and the video lead with the 4B research model (0.7% to 89.6%). The product page card now leads with the phone model (77.8%). Owner decision from 2026-12-09 | 4 |
+| No German screens for installers and homeowners | 3 |
+| The Office Desk page is titled "Checklist Review". The proof line "Photo fact disagrees with homeowner statement; human planner confirmation required." reads like a log | 2 |
+| Video poster still says "known before install day"; trade words "HAK" and "PAS" and an em dash on the homeowner page | 2 |
+
+## Third run: 2026-12-10
 
 Build: live site on `main` after #91 (sample photo, hand-off, QR code, router v7). Pack taken from https://rhaveen-sa.github.io/fieldproof-ai/ : 16 screenshots (new: stage view before and after Send, sample photo warning on a phone, last pitch slide with QR). Video: `fieldproof-demo-v17` (unchanged). Each judge was a separate agent with the same pack.
 

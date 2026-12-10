@@ -13,15 +13,22 @@ const VIEWS: Array<{ to: string; who: string; title: string; does: string; tryIt
     to: "/worker",
     who: "Consultant · phone",
     title: "Field App",
-    does: "Checks each photo on the spot, also in a basement with no signal. Flags risks like an old fuse box.",
-    tryIt: "Tap “Continue without recording”, then add a photo.",
+    does: "Checks each photo on the spot, even with no signal. It warns about a costly risk at once.",
+    tryIt: "Tap “No site nearby? Try a sample photo” to see the €2,500 fuse box warning.",
   },
   {
     to: "/planner?visit=reonic_1",
-    who: "Planner · Reonic HQ",
+    who: "Planner · office",
     title: "Office Desk",
-    does: "A real Reonic site visit: every answer with its photo or quote, the owner-vs-photo conflicts and the risks.",
+    does: "A real Reonic site visit. Each answer shows its photo or quote. Risks and conflicts come first.",
     tryIt: "Open the “Tile type” conflict and press “Use Photo”.",
+  },
+  {
+    to: "/planner?visit=reonic_1",
+    who: "Reonic HQ · report",
+    title: "What Reonic receives",
+    does: "You get the same visit in Reonic’s checklist format: the answers with their proof, the 6 risks with euros and the open points. A live upload into Reonic needs Reonic API access.",
+    tryIt: "Press “Send Report to Reonic HQ”.",
   },
   {
     to: "/verify/demo",
@@ -34,15 +41,15 @@ const VIEWS: Array<{ to: string; who: string; title: string; does: string; tryIt
     to: "/analytics",
     who: "Team · results",
     title: "Eval Lab",
-    does: "Model results on 135 unseen test cases, and every fix a planner makes, ready for the next training run.",
+    does: "The model on the phone scored 0.7% before training and 77.8% after, on 135 test cases it never saw.",
     tryIt: "Compare the trained models.",
   },
 ];
 
 const FACTS: Array<[string, string]> = [
-  ["6 risks", "found on one real Reonic visit"],
-  ["€8,550", "known before install day"],
-  ["Asbestos", "suspected from one roof photo, against what the owner said"],
+  ["6 risks", "found on one real Reonic site visit"],
+  ["€8,550", "of extra cost found at the visit, not on install day"],
+  ["Possible asbestos", "The owner said clay tiles. The roof photo shows fibre cement."],
 ];
 
 export function LandingView() {
@@ -63,13 +70,13 @@ export function LandingView() {
           <p className="fp-label text-accent-text">Site-visit copilot for solar and heat-pump installers</p>
           <h1 className="fp-display mt-3 text-[3rem] leading-[1.02] text-ink sm:text-[4rem]">Know before install day.</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
-            FieldProof checks every photo during the site visit, even in a basement with no signal. It fills the
-            checklist from the photos and the conversation, shows the proof for every answer and flags costly risks
-            before a crew is booked.
+            One missed fuse box photo can cost about €2,500 on install day. FieldProof checks each photo on the spot,
+            even with no signal. Then it fills the Reonic site-visit checklist from the photos and the conversation,
+            with the proof for every answer.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3" data-testid="landing-actions">
             <a href="#demo" className="bg-accent px-5 py-3 font-semibold text-accent-foreground no-underline">
-              Watch the demo (2 min)
+              Watch the demo (2:25)
             </a>
             <a href="#try" className="border border-ink px-5 py-3 font-semibold text-ink no-underline">
               Try the app
@@ -107,11 +114,11 @@ export function LandingView() {
 
       <section id="try" className="mt-12 scroll-mt-24">
         <h2 className="fp-display text-[2rem] text-ink">Try it yourself</h2>
-        <p className="mt-2 text-ink-muted">Each view runs in your browser on saved results. No account needed.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-2 text-ink-muted">Each view runs in your browser on saved results from real runs. You do not need an account.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {VIEWS.map((v) => (
             <Link
-              key={v.to}
+              key={v.title}
               to={v.to}
               data-testid="landing-view-link"
               className="group flex flex-col border border-border bg-surface-elevated p-5 text-ink no-underline transition hover:border-ink"
@@ -122,12 +129,12 @@ export function LandingView() {
               <span className="mt-auto pt-4 text-sm text-accent-text">{v.tryIt}</span>
             </Link>
           ))}
+          <PhoneQrCard className="hidden lg:flex" />
         </div>
-        <PhoneQrCard className="mt-6 hidden max-w-md lg:flex" />
       </section>
 
       <footer className="mt-14 border-t border-border pt-6 text-sm text-ink-muted">
-        Built for the Reonic Site Visit Copilot challenge.{" "}
+        Built on Reonic’s real site-visit checklist, for the Reonic Site Visit Copilot challenge.{" "}
         <a href="https://github.com/rhaveen-sa/fieldproof-ai" className="text-ink">Code and docs on GitHub</a>.
       </footer>
     </SurfaceShell>
