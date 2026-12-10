@@ -382,6 +382,8 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
               compact
               riskCount={visit.flags.length}
               riskEur={totalRiskEur}
+              answeredCount={checklistTotals.answered}
+              totalCount={checklistTotals.total}
               optionalFollowUpAction={
                 <button
                   type="button"

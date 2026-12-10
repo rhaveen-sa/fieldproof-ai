@@ -366,6 +366,8 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     await expect(plannerSendBtn).toBeEnabled();
     await plannerSendBtn.click();
     await expect(page.locator("#root")).toContainText(/Sent w\/ Warnings/i);
+    await expect(page.getByTestId("reonic-receipt")).toContainText(/What Reonic HQ receives/i);
+    await page.getByRole("button", { name: /Show the data \(JSON\)/i }).click();
     await expect(page.locator("pre")).toContainText(/"submission_mode":\s*"submitted_with_warnings"/);
 
     // 3. Customer check pass (/verify/demo): submit is never locked even if questions/signature are skipped
@@ -702,6 +704,30 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     const body = page.locator("body");
     await expect(body).toContainText("Step 1 - Grid operator registration (PV system)");
     await expect(body).toContainText("Step 1 - Grid operator registration (Heat pump)");
+
+    expect(telemetry.pageErrors).toEqual([]);
+    expect(telemetry.consoleErrors).toEqual([]);
+  });
+
+  test("Send Report to Reonic HQ shows what Reonic receives, with the same numbers as the Office Desk", async ({
+    page,
+  }) => {
+    const telemetry = attachTelemetry(page);
+    await page.goto("./planner?visit=reonic_1", { waitUntil: "networkidle" });
+    const header = await page.getByText(/\d+ risks found, €[\d,]+/).first().innerText();
+    const [, risks, eur] = /(\d+) risks found, €(\d[\d,]*\d)/.exec(header) ?? [];
+    await page.getByRole("button", { name: /Send Report to Reonic HQ/i }).first().click();
+
+    const receipt = page.getByTestId("reonic-receipt");
+    await expect(receipt).toContainText(/What Reonic HQ receives/i);
+    await expect(receipt).toContainText(/A live upload needs Reonic API access/);
+    await expect(receipt).toContainText(new RegExp(`Risks\\s*${risks}\\s*·\\s*€${eur}`));
+    await expect(receipt).toContainText("Old fuse box must be replaced");
+    await expect(receipt).toContainText(/Checklist answered\s*\d+\/64/i);
+    await expect(page.locator("pre")).toHaveCount(0);
+
+    await page.getByRole("button", { name: /Show the data \(JSON\)/i }).click();
+    await expect(page.locator("pre")).toContainText('"format": "reonic-h360-site-visit-report-v1"');
 
     expect(telemetry.pageErrors).toEqual([]);
     expect(telemetry.consoleErrors).toEqual([]);
