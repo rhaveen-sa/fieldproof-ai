@@ -733,6 +733,26 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     expect(telemetry.consoleErrors).toEqual([]);
   });
 
+  test("one family: the HQ report, the homeowner page and the sample visit all show the Weber house", async ({
+    page,
+  }) => {
+    const telemetry = attachTelemetry(page);
+    await page.goto("./checklist-preview", { waitUntil: "networkidle" });
+    const report = page.locator("body");
+    await expect(report).toContainText("Weber family (Markus Weber)");
+    await expect(report).toContainText("Lindenstrasse 14, 86150 Augsburg");
+    await expect(report).not.toContainText(/Pfeiffer|Freiburg|Jonas Weber/);
+
+    await page.goto("./verify/demo", { waitUntil: "networkidle" });
+    await expect(page.locator("body")).toContainText("Markus Weber");
+
+    await page.goto("./planner", { waitUntil: "networkidle" });
+    await expect(page.locator("body")).toContainText("Weber family");
+
+    expect(telemetry.pageErrors).toEqual([]);
+    expect(telemetry.consoleErrors.filter((e) => !/status of 404/.test(e))).toEqual([]);
+  });
+
   test("phone QR code shows on large screens only and points at the public site", async ({ page }) => {
     const telemetry = attachTelemetry(page);
     await page.goto("./", { waitUntil: "networkidle" });
