@@ -63,7 +63,7 @@ Not shown: <screens or moments you wanted to see>
 
 ## Last run: 2026-12-10, fourth run (product page and link preview, #97)
 
-Build: `main` after #94 plus #97 (link preview tags, a purpose-made preview card, new product page copy, a "What Reonic receives" card). Two panels ran on the same rules. Panel A (live site before #97) and panel B (the #97 build, rounds 1 and 2) each had three separate judge agents. Each judge also scored "Product page and link preview only". The pitch writer and the humanizer reviewed the page copy before the judges.
+Build: `main` after #94 plus #97 (link preview tags, a purpose-made preview card, new product page copy, a "What Reonic receives" card). Two panels ran on the same rules. Panel A (live site before #97) and panel B (the #97 build, rounds 1 to 3) each had three separate judge agents. Each judge also scored "Product page and link preview only". The pitch writer and the humanizer reviewed the page copy before the judges.
 
 | Judge | Real problem | Clear in 30 s | Wow | Works end to end | Polish | Overall | Page and link | Page approved |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -73,6 +73,7 @@ Build: `main` after #94 plus #97 (link preview tags, a purpose-made preview card
 | Reonic HQ, #97 round 2 | 9 | 9 | 8 | 7 | 7 | 8 | 8 | Yes |
 | Installer owner, #97 round 2 | 9 | 9 | 8 | 7 | 7 | 8 | 9 | Yes |
 | First-time visitor, #97 round 2 | 9 | 9 | 9 | 8 | 7 | 8 | 9 | Yes |
+| All three judges, #97 round 3 (page and link only) | | | | | | | 9, 9, 9 | Yes |
 
 **Best moment (all judges):** the owner says "They're beaver tails, I think." and the photo shows fibre cement. Since #97 the link preview card shows this moment.
 
@@ -80,7 +81,7 @@ Build: `main` after #94 plus #97 (link preview tags, a purpose-made preview card
 
 **Fixed in #97:** link preview title, description and a 1200x630 card (`frontend/scripts/og-card.html`). Page title without the dash and the old "Audit Agent" wording. The hero starts with the EUR 2,500 fuse box and names the Reonic site-visit checklist. The Field App card points at "Try a sample photo". New "What Reonic receives" card, honest that a live upload needs Reonic API access. Office Desk card tag "Planner · office". The asbestos fact tells the beaver tails story. The Eval Lab card leads with the phone model (0.7% to 77.8%). "Watch the demo (2:25)". One currency sign (€).
 
-**Last tweaks after round 2 (judges' own words, not judged again):** shorter hero, "of extra cost found at the visit, not on install day", one brand name "FieldProof" in the link title.
+**Round 3 (final check of the link card and the page, after the round 2 fixes):** product page and link preview 9/10 from all three judges. All three approve the page. Round 2 fixes: shorter hero, "of extra cost found at the visit, not on install day", one brand name "FieldProof" in the link title. Two optional notes from round 3 were applied without another round: the hero says "from the photos and the conversation" again, and the Reonic card starts with what you get today. Partly open: the link title does not name the audience or the Reonic checklist. The description and the image carry both.
 
 **Still open, outside the product page (most votes first):**
 

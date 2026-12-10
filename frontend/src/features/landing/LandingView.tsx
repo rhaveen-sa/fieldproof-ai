@@ -27,7 +27,7 @@ const VIEWS: Array<{ to: string; who: string; title: string; does: string; tryIt
     to: "/planner?visit=reonic_1",
     who: "Reonic HQ · report",
     title: "What Reonic receives",
-    does: "The same visit in Reonic’s checklist format: the answers with their proof, the 6 risks with euros and the open points. A live upload needs Reonic API access.",
+    does: "You get the same visit in Reonic’s checklist format: the answers with their proof, the 6 risks with euros and the open points. A live upload into Reonic needs Reonic API access.",
     tryIt: "Press “Send Report to Reonic HQ”.",
   },
   {
@@ -71,7 +71,8 @@ export function LandingView() {
           <h1 className="fp-display mt-3 text-[3rem] leading-[1.02] text-ink sm:text-[4rem]">Know before install day.</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
             One missed fuse box photo can cost about €2,500 on install day. FieldProof checks each photo on the spot,
-            even with no signal. Then it fills the Reonic site-visit checklist, with the proof for every answer.
+            even with no signal. Then it fills the Reonic site-visit checklist from the photos and the conversation,
+            with the proof for every answer.
           </p>
           <div className="mt-6 flex flex-wrap gap-3" data-testid="landing-actions">
             <a href="#demo" className="bg-accent px-5 py-3 font-semibold text-accent-foreground no-underline">
