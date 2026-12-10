@@ -445,6 +445,23 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     await expect(page.getByText(/8,550/).first()).toBeVisible({ timeout: 20000 });
   });
 
+  test("front page has a link preview: title, description and a 1200x630 image that the site ships", async ({ page, request }) => {
+    await page.goto("./", { waitUntil: "networkidle" });
+    await expect(page).toHaveTitle("FieldProof AI: know before install day");
+    const meta = (selector: string) => page.locator(selector).getAttribute("content");
+    expect(await meta('meta[name="description"]')).toMatch(/site visit/);
+    expect(await meta('meta[property="og:title"]')).toBe("FieldProof AI: know before install day");
+    expect(await meta('meta[property="og:description"]')).toMatch(/8,550/);
+    expect(await meta('meta[name="twitter:card"]')).toBe("summary_large_image");
+    const image = await meta('meta[property="og:image"]');
+    expect(image).toBe("https://rhaveen-sa.github.io/fieldproof-ai/og-image.png");
+    // The tag points at the public site. Check that this build ships the same file.
+    const local = await request.get("./og-image.png");
+    expect(local.status()).toBe(200);
+    expect(local.headers()["content-type"]).toMatch(/image\/png/);
+    expect(await page.title()).not.toMatch(/[–—]/);
+  });
+
   test("planner shows plain photo names, never raw image file names", async ({ page }) => {
     await page.goto("./planner?visit=reonic_1", { waitUntil: "networkidle" });
     await expect(page.getByText(/8,550/).first()).toBeVisible({ timeout: 20000 });

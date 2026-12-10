@@ -67,7 +67,7 @@ export function LandingView() {
             checklist from the photos and the conversation, shows the proof for every answer and flags costly risks
             before a crew is booked.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3" data-testid="landing-actions">
             <a href="#demo" className="bg-accent px-5 py-3 font-semibold text-accent-foreground no-underline">
               Watch the demo (2 min)
             </a>
