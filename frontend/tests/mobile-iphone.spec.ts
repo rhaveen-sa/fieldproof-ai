@@ -440,7 +440,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     await expect(video).toBeAttached();
     expect(await video.getAttribute("src")).toMatch(/media\/fieldproof-demo\.mp4$/);
     const links = page.getByTestId("landing-view-link");
-    await expect(links).toHaveCount(4);
+    await expect(links).toHaveCount(5);
     await links.filter({ hasText: "Office Desk" }).click();
     await expect(page.getByText(/8,550/).first()).toBeVisible({ timeout: 20000 });
   });
@@ -655,6 +655,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     const views: Array<{ path: RegExp; text: RegExp }> = [
       { path: /\/worker$/, text: /Start\s*inspection/i },
       { path: /\/planner\?visit=reonic_1$/, text: /6 risks found/i },
+      { path: /\/planner\?visit=reonic_1$/, text: /Send Report to Reonic HQ/i },
       { path: /\/verify\/demo$/, text: /Homeowner Check Pass|Markus Weber/i },
       { path: /\/analytics$/, text: /89\.6%/ },
     ];

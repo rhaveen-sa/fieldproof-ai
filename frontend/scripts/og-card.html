@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Link preview card (1200x630). scripts/make-og-image.mjs renders it to public/og-image.png. -->
+<!-- Text and numbers: docs/FACTS.md, Reonic visit 1. The roof photo is the visit 1 site photo. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #ffffff; }
+  body {
+    display: grid; grid-template-columns: 600px 600px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0a0a0a;
+  }
+  .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, monospace; }
+  .left { padding: 52px 44px 44px 60px; display: flex; flex-direction: column; border-right: 2px solid #0a0a0a; }
+  .brand { font-weight: 800; font-size: 26px; letter-spacing: -0.01em; }
+  .kicker { margin-top: 34px; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; color: #c73e00; line-height: 1.4; }
+  h1 { margin-top: 12px; font-size: 74px; line-height: 0.98; font-weight: 800; letter-spacing: -0.035em; }
+  .stat { margin-top: auto; display: flex; align-items: baseline; gap: 18px; }
+  .big { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .small { font-size: 24px; line-height: 1.25; }
+  .right { position: relative; background: #111 url("../public/demo-pack/images/Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg") center / cover no-repeat; }
+  .said, .shows { position: absolute; left: 36px; right: 36px; padding: 18px 22px; }
+  .said { top: 40px; background: #ffffff; border: 2px solid #0a0a0a; }
+  .shows { bottom: 40px; background: #d7141a; color: #ffffff; }
+  .label { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .said .label { color: #5c5c5c; }
+  .quote { margin-top: 6px; font-size: 32px; font-weight: 700; line-height: 1.15; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">FIELDPROOF</div>
+    <div class="kicker mono">For solar and heat-pump installers</div>
+    <h1>Know before install day.</h1>
+    <div class="stat">
+      <div class="big">€8,550</div>
+      <div class="small">6 risks found on one real Reonic site visit</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="said">
+      <div class="label mono">The owner said</div>
+      <div class="quote">“They’re beaver tails, I think.”</div>
+    </div>
+    <div class="shows">
+      <div class="label mono">The photo shows</div>
+      <div class="quote">Fibre cement. Possible asbestos.</div>
+    </div>
+  </div>
+</body>
+</html>
