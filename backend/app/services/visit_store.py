@@ -52,17 +52,16 @@ DEMO_VISITS_DIR = REPO_ROOT / "evals" / "synthetic_visits"
 REAL_REONIC_DIR = REPO_ROOT / "data" / "reonic-challenge"
 REONIC_CACHE_DIR = REPO_ROOT / "backend" / "data" / "reonic_cache"
 
-# Photo set per real Reonic visit. Reonic's photos are not linked to the transcripts,
-# so each visit names a set that fits its conversation. Visit 1: the homeowner says
-# clay tiles, and Gemini_Generated_Image_j2dsl7... shows a corrugated fibre cement roof.
+# Photo set per Reonic visit. Reonic's challenge photos are AI-generated and not linked to the
+# transcripts, so we pair them. Each photo below fits a line of the visit 1 conversation.
 REONIC_VISIT_PHOTOS: dict[int, list[str]] = {
     1: [
-        "Gemini_Generated_Image_1l7ird1l7ird1l7i.jpeg",
-        "Gemini_Generated_Image_1q04fs1q04fs1q04.jpeg",
-        "Gemini_Generated_Image_299wuk299wuk299w.jpeg",
-        "Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg",
-        "Gemini_Generated_Image_2lwd9u2lwd9u2lwd.jpeg",
-        "Gemini_Generated_Image_3pcwxa3pcwxa3pcw.jpeg",
+        "Gemini_Generated_Image_jjtt1yjjtt1yjjtt.jpeg",  # 147-156: old cabinet, old fuses, two active meters
+        "Gemini_Generated_Image_xue694xue694xue6.jpeg",  # 112-115: gas boiler from 2004 and a hot water tank
+        "Gemini_Generated_Image_ud0zlwud0zlwud0z.jpeg",  # 213: concrete Frankfurt pan tiles
+        "Gemini_Generated_Image_6rqpx36rqpx36rqp.jpeg",  # 202, 229: skylight, no solar on this roof yet
+        "Gemini_Generated_Image_3pcwxa3pcwxa3pcw.jpeg",  # 101, 127: low basement room for the indoor unit
+        "Gemini_Generated_Image_5cq8xi5cq8xi5cq8.jpeg",  # 129-130: garden side, spot for the outdoor unit
     ],
 }
 

@@ -17,10 +17,11 @@ import {
   uploadVisitPhoto,
 } from "@/lib/api";
 import { MOCK_SCHEMA } from "@/lib/mockSchema";
-import { getHazardMeta, getTradeMeta } from "@/lib/tradeHazardMeta";
+import { getHazardMeta, getTradeMeta, priceSource } from "@/lib/tradeHazardMeta";
 import type {
   ChecklistSchema,
   CustomerCheckLinkResponse,
+  EvidenceRef,
   FilledChecklistItem,
   ItemPatchRequest,
   VisitAuditResult,
@@ -38,6 +39,14 @@ function displayAddress(address: string): string {
 export interface PlannerViewProps {
   embedded?: boolean;
 }
+
+const EVIDENCE_LABEL: Record<EvidenceRef["type"], string> = {
+  photo: "Photo",
+  transcript: "Said at the visit",
+  voice_note: "Voice note",
+  customer_check: "From the homeowner",
+  human_edit: "Changed by hand",
+};
 
 export function PlannerView({ embedded = false }: PlannerViewProps) {
   const [searchParams] = useSearchParams();
@@ -99,7 +108,7 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
     [schema, visit]
   );
 
-  /* Visit photos first, then the uploaded site photo set. One entry per file name, 10 at most. */
+  /* Visit photos first. A recorded visit shows only its own photos; made-up visits also show the sample set. */
   const galleryPhotos = useMemo<GalleryPhoto[]>(() => {
     const site = SITE_PHOTO_FILES.map((name) => ({ name, src: resolveImageUrl(name) }));
     if (!visit) return site;
@@ -112,6 +121,7 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
     };
     visit.photo_analyses.forEach((p) => add(p.filename));
     Object.values(visit.items).forEach((it) => it.evidence.forEach((e) => e.type === "photo" && add(e.file)));
+    if (isRealReonic && own.length > 0) return own;
     return [...own, ...site.filter((p) => !names.has(p.name))].slice(0, 10);
   }, [visit, isRealReonic]);
 
@@ -327,7 +337,7 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
   const HEAD = "fp-micro flex min-h-[24px] items-end justify-between gap-3 border-b border-border-subtle pb-2 text-ink-muted";
 
   const body = (
-    <div className="min-w-0 max-w-full space-y-8 overflow-x-hidden">
+    <div className="min-w-0 max-w-full space-y-8 overflow-x-clip">
       <FieldAppInbox />
       {!embedded && (
         <header className={ROW}>
@@ -517,7 +527,7 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
                           <div className="space-y-1.5">
                             <div className="fp-micro text-ink-muted">
                               Homeowner Said
-                              {transcriptEv?.segment ? ` · seg ${transcriptEv.segment}` : ""}
+                              {transcriptEv?.segment ? ` · line ${transcriptEv.segment}` : ""}
                             </div>
                             <p className="line-clamp-6 text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">{said}</p>
                           </div>
@@ -644,9 +654,8 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
                             )}
                             <div className="min-w-0 space-y-1">
                               <div className="fp-micro truncate text-ink-muted">
-                                {ev.type === "photo" ? "Photo" : "Transcript"}
-                                {ev.segment ? ` · seg ${ev.segment}` : ""}
-                                
+                                {EVIDENCE_LABEL[ev.type]}
+                                {ev.segment ? ` · line ${ev.segment}` : ""}
                               </div>
                               <p className="text-xs leading-relaxed text-ink [overflow-wrap:anywhere]">
                                 {ev.quote ? `“${ev.quote}”` : plainPhotoText(ev.detail ?? "Recorded evidence")}
@@ -694,6 +703,9 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
                             </span>
                           </div>
                           <p className="text-xs leading-relaxed text-ink-muted">{meta.meaning}</p>
+                          {flag.risk_eur > 0 && (
+                            <p className="text-xs leading-relaxed text-ink" data-testid="price-source">{priceSource(flag)}</p>
+                          )}
                           <details className="group text-xs">
                             <summary className="cursor-pointer list-none text-ink-muted hover:text-ink">
                               <span className="group-open:hidden">Show rule and source</span>

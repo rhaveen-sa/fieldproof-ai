@@ -61,6 +61,20 @@ What would make it a 10: <one sentence>
 Not shown: <screens or moments you wanted to see>
 ```
 
+## 30-second test with people who know nothing: 2026-12-13 (#97)
+
+One fresh agent per round played an office worker with no background. Each saw three pictures only: the link card, the first phone screen and the first laptop screen. Pass bar, fixed before the rerun: what, who, problem and how are all clear, and at least 8/10.
+
+| Round | Card | Phone | Laptop | Overall | Result |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| 1, old page | 3 | 5 | 6 | 5 | Fail. EUR 8,550 was not explained. "Beaver tails", "copilot" and "Reonic" meant nothing |
+| 2, corrected visit 1 | 8 | 7 | 7 | 7 | Fail. What, who and how were clear. The problem was a guess |
+| 3, problem first | 7 | 8 | 8 | 8 | **Pass.** All four points clear |
+
+Rounds 2 and 3 used the cover of the new video cut (v18). After round 3, two small wording changes went in without another round: "records the talk with the owner" and "the installer's words". Still open: "[FP-01]" in the header means nothing to visitors, and the phone screen does not say which two costs make EUR 4,215. These are agents, not real people.
+
+The results below are older. They describe the old visit 1 story (roof tiles, EUR 8,550), which was wrong and is gone since #97.
+
 ## Last run: 2026-12-10, fourth run (product page and link preview, #97)
 
 Build: `main` after #94 plus #97 (link preview tags, a purpose-made preview card, new product page copy, a "What Reonic receives" card). Two panels ran on the same rules. Panel A (live site before #97) and panel B (the #97 build, rounds 1 to 3) each had three separate judge agents. Each judge also scored "Product page and link preview only". The pitch writer and the humanizer reviewed the page copy before the judges.

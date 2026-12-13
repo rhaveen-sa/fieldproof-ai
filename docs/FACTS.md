@@ -3,14 +3,14 @@
 Use only these numbers in the deck, scripts, README, video and submission text.
 If you measure a new number, change it here first, in the same PR.
 
-**Last verified:** 2026-12-10, browser tests rerun after the one-family change (116/116). Backend tests 76/76 (2026-12-09).
+**Last verified:** 2026-12-13. Browser tests 120/120, backend tests 84/84, new online review of Reonic visit 1.
 
 ## Tests
 
 | Check | Result | How to rerun |
 | :--- | :--- | :--- |
-| Backend tests | 76/76 pass on `main` | `uv run pytest -q` |
-| Mobile browser tests | 116/116 pass on 4 device profiles: iPhone 15 WebKit, mobile Chromium, Android Pixel 7 and desktop Chrome | `cd frontend && npx playwright test` |
+| Backend tests | 84/84 pass | `uv run pytest -q` |
+| Mobile browser tests | 120/120 pass on 4 device profiles: iPhone 15 WebKit, mobile Chromium, Android Pixel 7 and desktop Chrome | `cd frontend && npx playwright test` |
 | Synthetic visits | 10/10 pass: 100% hazard recall, 100% conflict recall, 100% valid JSON | `uv run python evals/run_evals.py` |
 
 If a PR adds browser projects (for example Pixel 7 or desktop), update the mobile test row here.
@@ -49,10 +49,13 @@ Both models still label the 2 sample roof photos in `data/sample-reonic-challeng
 
 ## Gemini review (online, after the visit)
 
-- Real Reonic visits 1 to 3, cached from live runs: filled 6, 9 and 6 of 64 items. Say "about 1 in 10 items".
-- A cold run takes about 2 to 3 minutes.
-- Reonic visit 1 found 6 risks worth EUR 8,550: possible asbestos 3,500, old fuse box 2,500, wall drilling 1,200, existing solar 900, no internet for the control box 450 and one owner-vs-photo mismatch (0). Live run 2026-12-05, about 2 min 17 s.
-- Visit 1 mismatch: the owner said clay beaver-tail tiles. The site photo shows a corrugated fibre cement roof (possible asbestos). Since 2026-12-05, visit 1 uses its own photo set (`REONIC_VISIT_PHOTOS` in `visit_store.py`), so this photo really shows fibre cement. Before, the photo showed a tiled roof behind a tree.
+- Reonic visit 1, live run 2026-12-13, every step live: 23 of 64 items filled, 0 conflicts, about 2 minutes (119 s). Each filled answer names its photo or its transcript line. We checked all 23 by hand against the transcript.
+- Reonic visits 2 and 3 still show the older runs (9 and 6 of 64 items), with typical prices and photos that were not matched to the conversation. Do not use them in a pitch before a new run.
+- Reonic visit 1 found 2 extra costs, EUR 4,215 in total. The consultant said both prices at the visit:
+  - New meter cabinet: EUR 3,500 (transcript lines 157 and 159: "this whole cabinet has to go", "Thirty-five hundred").
+  - Special low tank, because the basement ceiling is 2.02 m: EUR 715 (lines 106 and 108).
+- A price in the Office Desk is marked "Price said at the visit" or "Typical price, not a quote". The phone warning (about EUR 2,500 for an old fuse box) is a typical price.
+- The conversation is a recorded Reonic transcript. The 48 challenge photos are AI-generated and not linked to it. We pair them (`REONIC_VISIT_PHOTOS` in `visit_store.py`), and each visit 1 photo fits a line of the conversation.
 
 ## Partners
 
@@ -60,7 +63,7 @@ Both models still label the 2 sample roof photos in `data/sample-reonic-challeng
 | :--- | :--- |
 | Reonic | Real `schema.json`, 78 items, 3 real transcripts |
 | Distil Labs | Live, offline |
-| Google DeepMind (Gemini) | Live, partial: step 3/4 can drop and fall back |
+| Google DeepMind (Gemini) | Live. The long steps now stream, because the server closed silent calls after 60 s. All steps were live in the 2026-12-13 run |
 | Gradium | Live speech out and speech in |
 | ClickHouse | Live. Embedded `chdb` on the laptop, mirrored to ClickHouse Cloud (GCP europe-west4). Cloud holds 81 eval runs and 75 planner corrections (synced 2026-11-29). New rows go to Cloud in the background |
 | Tavily | Code ready. Saved citations only, because `TAVILY_API_KEY` is empty |
@@ -68,11 +71,13 @@ Both models still label the 2 sample roof photos in `data/sample-reonic-challeng
 
 ## Product claims (owner, 2026-12-09)
 
-- FieldProof fills the Reonic checklist from the photos and the conversation. On Reonic visit 1, one cloud AI review fills 6 of 64 items.
+- FieldProof fills the Reonic checklist from the photos and the conversation. On Reonic visit 1, one cloud AI review fills 23 of 64 items.
 - The trained model runs right on the phone. No internet needed.
 
 ## Not true, do not claim
 
+- "6 risks worth EUR 8,550", "possible asbestos" or "beaver tails vs fibre cement" for visit 1. The consultant corrected the owner: concrete Frankfurt pan tiles. The old photo set did not fit the house.
+- "Real site photos". The photos are AI-generated Reonic sample photos.
 - "51/51 tests", "Pixel 7" or "desktop" tests (not on `main` yet).
 - "Live Tavily search".
 - "The 4B model runs in the demo".

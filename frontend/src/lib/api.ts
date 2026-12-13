@@ -128,7 +128,7 @@ function buildInlineDemoThumb(label: string, accent = "#ff5500"): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-/** Compressed copies of the real Reonic photos used by the saved visits in demo-pack/. */
+/** Compressed copies of Reonic's AI-generated challenge photos used by the saved visits in demo-pack/. */
 const DEMO_PACK_IMAGES = new Set([
   "Gemini_Generated_Image_1l7ird1l7ird1l7i.jpeg",
   "Gemini_Generated_Image_1q04fs1q04fs1q04.jpeg",
@@ -136,7 +136,10 @@ const DEMO_PACK_IMAGES = new Set([
   "Gemini_Generated_Image_2ev91n2ev91n2ev9.jpeg",
   "Gemini_Generated_Image_2lwd9u2lwd9u2lwd.jpeg",
   "Gemini_Generated_Image_3pcwxa3pcwxa3pcw.jpeg",
+  "Gemini_Generated_Image_5cq8xi5cq8xi5cq8.jpeg",
+  "Gemini_Generated_Image_6rqpx36rqpx36rqp.jpeg",
   "Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg",
+  "Gemini_Generated_Image_jjtt1yjjtt1yjjtt.jpeg",
 ]);
 
 /** Site photos bundled with the app (frontend/public/demo-pack/gallery). */

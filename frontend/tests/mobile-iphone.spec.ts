@@ -446,16 +446,16 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     const links = page.getByTestId("landing-view-link");
     await expect(links).toHaveCount(5);
     await links.filter({ hasText: "Office Desk" }).click();
-    await expect(page.getByText(/8,550/).first()).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText(/4,215/).first()).toBeVisible({ timeout: 20000 });
   });
 
   test("front page has a link preview: title, description and a 1200x630 image that the site ships", async ({ page, request }) => {
     await page.goto("./", { waitUntil: "networkidle" });
     await expect(page).toHaveTitle("FieldProof: know before install day");
     const meta = (selector: string) => page.locator(selector).getAttribute("content");
-    expect(await meta('meta[name="description"]')).toMatch(/site visit/);
+    expect(await meta('meta[name="description"]')).toMatch(/house visit/);
     expect(await meta('meta[property="og:title"]')).toBe("FieldProof: know before install day");
-    expect(await meta('meta[property="og:description"]')).toMatch(/8,550/);
+    expect(await meta('meta[property="og:description"]')).toMatch(/4,215/);
     expect(await meta('meta[name="twitter:card"]')).toBe("summary_large_image");
     const image = await meta('meta[property="og:image"]');
     expect(image).toBe("https://rhaveen-sa.github.io/fieldproof-ai/og-image.png");
@@ -468,10 +468,23 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
 
   test("planner shows plain photo names, never raw image file names", async ({ page }) => {
     await page.goto("./planner?visit=reonic_1", { waitUntil: "networkidle" });
-    await expect(page.getByText(/8,550/).first()).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText(/4,215/).first()).toBeVisible({ timeout: 20000 });
     await page.getByText(/Tile type/).first().click();
     const text = await page.locator("#root").innerText();
     expect(text).not.toMatch(/Gemini_Generated_Image|\.jpe?g\b/i);
+  });
+
+  test("planner proof stays next to the clicked answer, and a manual edit is not shown as a quote", async ({ page }) => {
+    await page.goto("./planner?visit=reonic_1", { waitUntil: "networkidle" });
+    await expect(page.getByText(/4,215/).first()).toBeVisible({ timeout: 20000 });
+    await page.getByText("Meter cabinet replacement", { exact: true }).first().click();
+    const proof = page.getByText(/this whole cabinet has to go/).first();
+    await expect(proof).toBeVisible();
+    if ((page.viewportSize()?.width ?? 0) >= 1024) await expect(proof).toBeInViewport();
+
+    const listed = page.locator("li").filter({ hasText: /^Is the building listed/ }).first();
+    await listed.getByRole("button", { name: "No", exact: true }).click();
+    await expect(page.getByText("Changed by hand").first()).toBeVisible();
   });
 
   test("smart auto-file flags slot mismatch and supports 1-tap override without blocking", async ({
@@ -658,7 +671,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
 
     const views: Array<{ path: RegExp; text: RegExp }> = [
       { path: /\/worker$/, text: /Start\s*inspection/i },
-      { path: /\/planner\?visit=reonic_1$/, text: /6 risks found/i },
+      { path: /\/planner\?visit=reonic_1$/, text: /2 risks found/i },
       { path: /\/planner\?visit=reonic_1$/, text: /Send Report to Reonic HQ/i },
       { path: /\/verify\/demo$/, text: /Homeowner Check Pass|Markus Weber/i },
       { path: /\/analytics$/, text: /89\.6%/ },

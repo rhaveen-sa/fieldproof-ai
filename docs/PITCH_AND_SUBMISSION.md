@@ -29,7 +29,7 @@ FieldProof AI turns basement surveys into verified Reonic checklists without slo
 
 On site, the offline PWA inspects pixels before invoking AI. Deterministic math checks blur, glare, dark frames, corner fingers and 24x24 nameplate sharpness in under 18 ms with zero tokens. Clean shots generate visual tags for our fine-tuned Qwen3.5 edge model on llama-server. After training, the small local model scores 77.78% on 135 unseen test cases, close to the 79.63% of the big cloud teacher model, and it runs with no internet. Consultants record voice notes through Gradium STT. They hear spoken warnings for Diazed panels (VDE-AR-N-4100), Eternit asbestos (TRGS-519), R290 heat pumps (TA-LAERM), Weisse Wanne conduits (DIN-18015), Steuerbox dead zones (ENWG-14A) and existing PV (VDE-AR-N-4105). Reports submit with advisory warnings anytime. The submit button never locks.
 
-Back online, one Gemini review reads all photos and notes. It drafts Reonic's 78-item checklist (about 1 in 10 items today on real visits), finds where the owner said something different from the photos and creates an optional signature link for the customer. Test results are stored in embedded ClickHouse.
+Back online, one Gemini review reads all photos and notes. It drafts Reonic's 78-item checklist (23 of 64 items on recorded visit 1), finds where the owner said something different from the photos and creates an optional signature link for the customer. Test results are stored in embedded ClickHouse.
 
 Explore the code: https://github.com/rhaveen-sa/fieldproof-ai
 Try the PWA: https://rhaveen-sa.github.io/fieldproof-ai/
@@ -62,7 +62,7 @@ Note: In `/stage`, the worker is the **left pane** and the planner is the **righ
 | `0:00-0:20` | Hook & Problem | Slide 1 -> `/stage` | "A solar consultant drives 40 kilometres to a house and goes into the basement. There is no signal. One blurry photo or one missed old fuse box means €2,500 extra on install day, or a second drive. FieldProof catches that while the consultant is still in the basement." |
 | `0:20-0:55` | Offline check | `/stage` left pane (`Worker`), Wi-Fi OFF. Tap `Continue without recording`. Type `Old fuse box, screw fuses on a wooden board` in `Field notes`. On `Photos of Meter Cabinet`, pick `03_meter_cabinet_blurry.jpg`, tap `Keep photo anyway`, then pick `01_meter_cabinet_old_diazed.jpg`. Tap `Check flagged points` | "We are offline now. First a simple check: this photo is blurry, so the app asks for a new one. The worker can still keep it. Now the old fuse box. A small AI that we trained runs right here on the laptop, with no internet. It says: this fuse box must be replaced, about €2,500 extra if missed. One tap shows the critical points first and what can follow later." |
 | `0:55-1:35` | Office view and open items | Wi-Fi ON -> `/stage` right pane (`Planner`), click `Reonic #1` (cached), then `Visit 01`, `Use Photo (...)` and `Send Report to Reonic HQ (N warnings)` | "Back online, one Gemini review drafts the Reonic checklist and links each answer to its photo. Here the homeowner said they have small electric heaters, but the photo shows a gas tank. The office fixes that in one click. The report can always be sent, with the open items listed, so nobody gets stuck." |
-| `1:35-1:55` | Proof & Close | Click `ClickHouse Eval Lab` tab | "Does it work? Before training, the small model got 0.7% of our 135 test cases right. After training: 77.8%, and it caught every hazard. 72 backend tests and 56 browser tests on 4 devices pass. The Gemini review is still early: on real Reonic visits it filled about 1 in 10 items. The offline warnings are what we are proud of." |
+| `1:35-1:55` | Proof & Close | Click `ClickHouse Eval Lab` tab | "Does it work? Before training, the small model got 0.7% of our 135 test cases right. After training: 77.8%, and it caught every hazard. 84 backend tests and 120 browser tests on 4 devices pass. The Gemini review is still early: on recorded visit 1 it filled 23 of 64 items. The offline warnings are what we are proud of." |
 
 ---
 
@@ -101,11 +101,11 @@ Open the live web deck at https://rhaveen-sa.github.io/fieldproof-ai/pitch.html 
 3. **Advisory, never blocking:** The app warns. The worker decides. Send Report is always unlocked.
 4. **How it works:** Instant photo check, offline AI (Distil Labs, Gradium), then the Gemini review after the visit.
 5. **Results:** Local model `0.74% -> 77.78%` on 135 unseen test cases. Big cloud model `79.63%`.
-6. **Built to hold up:** Aikido scan, `76/76` backend tests, `116/116` browser checks, `10/10` synthetic visits, about 1.5 s per photo.
-7. **A real Reonic visit:** The owner said clay beaver-tail tiles. The photos show fibre cement panels.
-8. **On one real visit:** 6 risks worth EUR 8,550.
+6. **Built to hold up:** Aikido scan, `84/84` backend tests, `120/120` browser checks, `10/10` synthetic visits, about 1.5 s per photo.
+7. **One recorded visit:** The consultant said "this whole cabinet has to go". FieldProof saved the line, the photo and the price.
+8. **On one recorded visit:** 2 extra costs, EUR 4,215.
 9. **Who it helps:** Consultant, office planner, homeowner and HQ.
-10. **Honest limits:** Closed cabinets, the Gemini review fills about 1 in 10 items, shiny labels, human signatures.
+10. **Honest limits:** Closed cabinets, the Gemini review filled 23 of 64 items, shiny labels, human signatures.
 11. **Live demo:** The split stage at `/stage`.
 
 ---

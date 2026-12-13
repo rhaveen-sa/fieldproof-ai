@@ -18,4 +18,6 @@ def test_visit_1_uses_its_named_photo_set(monkeypatch, tmp_path) -> None:
     except RuntimeError:
         pass
     assert captured["photos"] == vs.REONIC_VISIT_PHOTOS[1]
-    assert "Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg" in captured["photos"]
+    # These photos show a fibre cement roof, a solar roof and an oil boiler. The visit 1 house has none of them.
+    for wrong in ("j2dsl7j2dsl7j2ds", "1q04fs1q04fs1q04", "2lwd9u2lwd9u2lwd"):
+        assert not any(wrong in name for name in captured["photos"])

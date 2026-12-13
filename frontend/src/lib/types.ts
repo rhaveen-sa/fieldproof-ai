@@ -187,6 +187,9 @@ export interface VisitFlag {
   code: string;
   rule: string;
   risk_eur: number;
+  /** "quoted": the consultant said this price at the visit. "typical": a usual price, not a quote. */
+  risk_basis?: "typical" | "quoted";
+  risk_evidence?: { segment?: number | null; quote?: string | null } | null;
   text: string;
   citations: ComplianceCitation[];
 }
