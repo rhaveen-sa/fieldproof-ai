@@ -89,7 +89,7 @@ Build: live site on `main` after #91 (sample photo, hand-off, QR code, router v7
 | The sent visit card sits on top of visit 1. Label it as a test visit or open it as its own checklist | 2 |
 | The video shows no product in the first 36 s; the video chart puts the 4B model first | 1 |
 
-**Fixed after this run (#93):** plain words in the stage view, the same open count in the Field App and the office card, "(PV system)" and "(Heat pump)" on the two Step 1 sections, and "Your test visit" on the sent card. Fixed in #94: what arrives in Reonic after Send. Still open: the other counts (Office Desk 6/64, HQ report 71 tasks, video 13%), one house through every view, price or payback, red for money risks only, and the first 36 s of the video.
+**Fixed after this run (#93):** plain words in the stage view, the same open count in the Field App and the office card, "(PV system)" and "(Heat pump)" on the two Step 1 sections, and "Your test visit" on the sent card. Fixed in #94: what arrives in Reonic after Send. Fixed in #95: one family (Weber) in every made-up view; visit 1 stays the real Reonic data. Still open: the other counts (Office Desk 6/64, HQ report 71 tasks, video 13%), price or payback, red for money risks only, and the first 36 s of the video.
 
 ## Second run: 2026-12-09 (new rules)
 
