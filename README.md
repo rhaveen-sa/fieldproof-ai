@@ -29,7 +29,7 @@ Real Reonic visit 1 is already filled in, with its photos and conversation. Open
 | 1 | [Field App](https://rhaveen-sa.github.io/fieldproof-ai/worker) | Consultant on site | Start the visit, take photos, see the instant warnings |
 | 2 | [Office Desk](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) | Planner | The filled checklist, the proof for every answer, the tile-vs-asbestos conflict and 6 risks worth EUR 8,550 |
 | 3 | [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) | Reonic HQ | What a fully filled Reonic checklist looks like, segment by segment. This one is an example visit, not visit 1 |
-| 4 | [Homeowner check](https://rhaveen-sa.github.io/fieldproof-ai/verify/visit_01) | Homeowner | Add a missing photo and sign |
+| 4 | [Homeowner check](https://rhaveen-sa.github.io/fieldproof-ai/verify/demo) | Homeowner | Add a missing photo and sign |
 | 5 | [Side by side](https://rhaveen-sa.github.io/fieldproof-ai/stage?visit=reonic_1) | Everyone | Field App and Office Desk on one screen |
 
 The public site has no server. Every view runs in your browser on saved results from real runs, so it needs no account and no key. The live cloud AI review, the trained offline model and live voice run on the local setup (see [Quick start](#quick-start)).
@@ -236,7 +236,7 @@ We tested every model on a held-out **135-row exam** scored by `zai.glm-5.3-low-
 Additional verification suites:
 - **End-to-end evals (`evals/run_evals.py`):** `10/10` synthetic ground-truth visits pass `100.00%` of slot, hazard, conflict and schema checks.
 - **Backend API & unit tests (`pytest`):** `76/76` tests pass across contracts, dynamic schema, deterministic CV, local SLM, Gemini, Gradium and Tavily.
-- **Mobile browser QA (`npm run test:mobile`):** `92/92` Playwright checks pass on `iPhone 15` WebKit, mobile Chromium, Android `Pixel 7` and desktop Chrome. They cover all routes (including `/pitch`), uploads, advisory warnings and offline mode.
+- **Mobile browser QA (`npm run test:mobile`):** `100/100` Playwright checks pass on `iPhone 15` WebKit, mobile Chromium, Android `Pixel 7` and desktop Chrome. They cover all routes (including `/pitch`), uploads, advisory warnings and offline mode.
 
 ---
 
