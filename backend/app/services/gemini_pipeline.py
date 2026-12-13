@@ -1528,7 +1528,7 @@ def stage4_assemble_checklist(
                 target.conflict_homeowner_claim = info["homeowner_claim"]
                 target.conflict_photo_fact = info["photo_fact"]
                 target.customer_question = info["question"]
-                target.note = "Photo fact disagrees with homeowner statement; human planner confirmation required."
+                target.note = "The photo and the homeowner disagree. A planner must decide."
                 hc: TranscriptClaim = info["claim"]
                 target.evidence = [
                     EvidenceRef(type="photo", file=info["photo_file"], detail=info["photo_fact"]),

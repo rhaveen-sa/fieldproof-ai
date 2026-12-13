@@ -6,6 +6,7 @@ import { AnalyticsView } from "@/features/analytics/AnalyticsView";
 import { PlannerView } from "@/features/planner/PlannerView";
 import { SplitStageView } from "@/features/stage/SplitStageView";
 import { VerifyView } from "@/features/verify/VerifyView";
+import { SUBMISSION_STORAGE_KEY } from "@/lib/fieldAppHandoff";
 import { WorkerView } from "@/features/worker/WorkerView";
 import { DesignPreview } from "@/routes/DesignPreview";
 
@@ -41,6 +42,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   private handleReset = () => {
     try {
       window.localStorage.removeItem("fieldproof_offline_queue_v1");
+      window.localStorage.removeItem(SUBMISSION_STORAGE_KEY);
     } catch {
       // Ignore storage access failures on restricted browsers
     }

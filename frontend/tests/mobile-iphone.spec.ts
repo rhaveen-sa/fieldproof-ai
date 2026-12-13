@@ -48,7 +48,7 @@ const ROUTES: RouteCheck[] = [
   {
     slug: "planner",
     route: "./planner",
-    expectedText: /Checklist Review|Reonic HQ/i,
+    expectedText: /Office Desk|Reonic HQ/i,
     enforceStrictOverflow: true,
   },
   {
@@ -365,17 +365,21 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     const plannerSendBtn = page.getByRole("button", { name: /Send Report to Reonic HQ/i });
     await expect(plannerSendBtn).toBeEnabled();
     await plannerSendBtn.click();
-    await expect(page.locator("#root")).toContainText(/Sent w\/ Warnings/i);
+    await expect(page.locator("#root")).toContainText(/Sent at .*open points included/i);
     await expect(page.getByTestId("reonic-receipt")).toContainText(/What Reonic HQ receives/i);
     await page.getByRole("button", { name: /Show the data \(JSON\)/i }).click();
     await expect(page.locator("pre")).toContainText(/"submission_mode":\s*"submitted_with_warnings"/);
 
     // 3. Customer check pass (/verify/demo): submit is never locked even if questions/signature are skipped
     await page.goto("./verify/demo", { waitUntil: "networkidle" });
-    const submitPassBtn = page.getByRole("button", { name: /Submit Answers Now|Confirm & Submit/i });
+    const submitPassBtn = page.getByRole("button", { name: /Send my answers/i });
     await expect(submitPassBtn).toBeEnabled();
     await submitPassBtn.click();
-    await expect(page.locator("#root")).toContainText(/Submitted|Thank you|Confirmation|Check Pass/i);
+    await expect(page.locator("#root")).toContainText(/Thank you/i);
+    // Nothing was signed and questions were skipped, so the page must not claim the opposite.
+    await expect(page.locator("#root")).toContainText(/Not signed yet/i);
+    await expect(page.getByTestId("verify-still-open")).toContainText(/your signature/i);
+    await expect(page.locator("#root")).not.toContainText(/100%|Verified/i);
 
     expect(telemetry.pageErrors).toEqual([]);
     expect(telemetry.consoleErrors).toEqual([]);
@@ -397,9 +401,9 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
       sentAnswers = (route.request().postDataJSON() as { answers?: Record<string, unknown> }).answers ?? {};
       await route.fulfill({ json: { visit_id: "v1", items: {} } });
     });
-    await page.goto("./verify/t1?api=http://fieldproof-test-backend.invalid", { waitUntil: "networkidle" });
+    await page.goto("./verify/t1?api=http://fieldproof-backend.test", { waitUntil: "networkidle" });
     await expect(page.getByText("Draft item")).toBeVisible();
-    await page.getByRole("button", { name: /Submit Answers Now|Confirm & Submit/i }).click();
+    await page.getByRole("button", { name: /Send my answers/i }).click();
     await expect.poll(() => sentAnswers).not.toBeNull();
     // The draft "Yes" was shown but not chosen by the homeowner, so it must not be sent.
     expect(sentAnswers).toEqual({});
@@ -423,7 +427,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
         },
       })
     );
-    await page.goto("./verify/t1?api=http://fieldproof-test-backend.invalid", { waitUntil: "networkidle" });
+    await page.goto("./verify/t1?api=http://fieldproof-backend.test", { waitUntil: "networkidle" });
     await page.locator('input[type="file"]').first().setInputFiles({
       name: "Gemini_Generated_Image_test1234.jpeg",
       mimeType: "image/png",
@@ -625,7 +629,7 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
     // 4. Client-side SPA navigation across Planner, Checklist, and Stage works offline without crashes
     //    (mode tab bar is hidden on phones, so drive react-router history directly)
     await spaNavigate(page, "planner");
-    await expect(page.getByRole("heading", { name: /Checklist Review/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Office Desk/i })).toBeVisible();
 
     await spaNavigate(page, "checklist-preview");
     await expect(page.getByRole("heading", { name: /Filled checklist preview/i })).toBeVisible();
@@ -787,5 +791,66 @@ test.describe("FieldProof AI — iPhone 15 & Mobile Browser Simulation", () => {
 
     expect(telemetry.pageErrors).toEqual([]);
     expect(telemetry.consoleErrors).toEqual([]);
+  });
+
+  test("homeowner page never claims success when a real link cannot send", async ({ page }) => {
+    await page.route(/\/api\/verify\/[^/]+$/, (route) =>
+      route.fulfill({ json: { token: "t1", visit_id: "v1", customer_name: "Test Owner", address: "Test street", pending_items: [], requires_signature: true, signed: false } })
+    );
+    await page.route(/\/api\/verify\/[^/]+\/submit/, (route) => route.abort());
+    await page.goto("./verify/t1?api=http://fieldproof-backend.test", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /Send my answers/i }).click();
+    await expect(page.getByRole("alert")).toContainText(/could not send/i);
+    await expect(page.locator("#root")).not.toContainText(/Thank you/i);
+
+    await page.unroute(/\/api\/verify\/[^/]+$/);
+    await page.route(/\/api\/verify\/[^/]+$/, (route) => route.abort());
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.getByRole("alert")).toContainText(/could not open this link/i);
+    await expect(page.locator("#root")).not.toContainText(/Weber/);
+  });
+
+  test("a link cannot point the app at an unknown server without a yes", async ({ page }) => {
+    const calls: string[] = [];
+    page.on("request", (r) => { if (new URL(r.url()).hostname === "stranger.example") calls.push(r.url()); });
+    let asked = "";
+    page.on("dialog", (d) => { asked = d.message(); void d.dismiss(); });
+    await page.goto("./verify/demo?api=https://stranger.example", { waitUntil: "networkidle" });
+    await expect(page.locator("body")).toContainText("Markus Weber");
+    expect(asked).toContain("stranger.example");
+    expect(calls).toEqual([]);
+  });
+
+  test("damaged saved data does not crash the Office Desk", async ({ page }) => {
+    const telemetry = attachTelemetry(page);
+    await page.addInitScript(() =>
+      localStorage.setItem("fieldproof_last_submission_v1", '{"open_warnings":"1 missing","compliance_flags":"x","open_points":[null],"exported_at":"bad"}')
+    );
+    await page.goto("./planner", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("field-app-inbox")).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("FieldProof Recovery");
+    expect(telemetry.pageErrors).toEqual([]);
+  });
+
+  test("Send finishes while the voice recording still runs", async ({ page }) => {
+    // A silent fake microphone, so every browser can record without a permission prompt.
+    await page.addInitScript(() => {
+      const fake = async () => {
+        const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        return new Ctx().createMediaStreamDestination().stream;
+      };
+      if (!navigator.mediaDevices) Object.defineProperty(navigator, "mediaDevices", { value: {} });
+      Object.defineProperty(navigator.mediaDevices, "getUserMedia", { value: fake, configurable: true });
+    });
+    await page.goto("./worker", { waitUntil: "networkidle" });
+    await page.getByRole("checkbox").first().check();
+    await page.getByRole("button", { name: /^Start recording/i }).click();
+    await expect(page.getByText(/Recording ·/)).toBeVisible();
+    await page.getByRole("button", { name: /Check flagged points/i }).click();
+    await page.getByRole("button", { name: /Confirm & send|Send anyway/ }).click();
+    await expect(page.getByTestId("visit-review-sending")).toBeHidden({ timeout: 8000 });
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("fieldproof_last_submission_v1")))
+      .not.toBeNull();
   });
 });

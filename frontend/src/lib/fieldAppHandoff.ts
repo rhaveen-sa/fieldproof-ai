@@ -25,10 +25,30 @@ export function saveSubmission(payload: FieldAppSubmission): void {
   window.dispatchEvent(new Event(SUBMISSION_EVENT));
 }
 
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** Old or damaged saved data must never crash the Office Desk. Fields of the wrong type are dropped. */
+function cleanSubmission(value: unknown): FieldAppSubmission | null {
+  if (!isRecord(value)) return null;
+  const out: Record<string, unknown> = { ...value };
+  for (const key of ["open_points", "checklist_answers", "question_answers", "compliance_flags"]) {
+    if (Array.isArray(out[key])) out[key] = (out[key] as unknown[]).filter(isRecord);
+    else delete out[key];
+  }
+  if (Array.isArray(out.open_warnings)) out.open_warnings = out.open_warnings.filter((w) => typeof w === "string");
+  else delete out.open_warnings;
+  for (const key of ["total_photos_captured", "total_compliance_risk_eur"]) {
+    if (typeof out[key] !== "number") delete out[key];
+  }
+  if (!isRecord(out.customer_signature)) delete out.customer_signature;
+  if (typeof out.exported_at !== "string" || Number.isNaN(Date.parse(out.exported_at))) delete out.exported_at;
+  return out as FieldAppSubmission;
+}
+
 export function readSubmission(): FieldAppSubmission | null {
   try {
     const raw = window.localStorage.getItem(SUBMISSION_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as FieldAppSubmission) : null;
+    return raw ? cleanSubmission(JSON.parse(raw)) : null;
   } catch {
     return null;
   }

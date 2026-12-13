@@ -6,7 +6,7 @@
 [![Pitch deck](https://img.shields.io/badge/Pitch_deck-open-111111)](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
 [![Demo video](https://img.shields.io/badge/Demo_video-YouTube_2_min_26-ff0000)](https://youtu.be/dPfNbo41Crw)
 ![Backend tests](https://img.shields.io/badge/backend_tests-76%2F76-2ea44f)
-![Browser tests](https://img.shields.io/badge/browser_tests-84%2F84_on_4_devices-2ea44f)
+![Browser tests](https://img.shields.io/badge/browser_tests-116%2F116_on_4_devices-2ea44f)
 [![Aikido](https://img.shields.io/badge/Aikido-0_open_issues-2ea44f)](docs/AIKIDO_SCAN.md)
 ![Trained model](https://img.shields.io/badge/trained_model-0.7%25_%E2%86%92_89.6%25-ff5500)
 
@@ -118,7 +118,7 @@ All screens talk to one server: the FastAPI backend on the laptop (`127.0.0.1:80
 
 1. **Consultant takes a photo.** The phone checks it offline. Then it sends the photo and the note to the backend, on visit `visit_01`.
 2. **Consultant taps "Check flagged points", then "Confirm & send" (or "Send anyway").** The phone saves the checklist for the office. The online review (`POST /api/visits/{visit_id}/reconcile`) runs after the visit. The worker screen has no button for it today.
-3. **Planner opens `/planner`.** The planner shows answers, photos as proof and owner-vs-photo mismatches. Each planner fix is saved to ClickHouse (laptop and Cloud). Open `/planner?visit=visit_01` to see the photos the consultant just took. Add `&reset=true` to start the visit fresh.
+3. **Planner opens `/planner`.** The planner shows answers, photos as proof and owner-vs-photo mismatches. Each planner fix is saved to ClickHouse (laptop and Cloud). Open `/planner?visit=visit_01` to see the photos the consultant just took.
 4. **"Send Report to Reonic HQ"** shows the report that Reonic HQ gets: the filled checklist as Reonic JSON. You can see it, copy it or download it. Today the button does not post to a Reonic server. It connects to the Reonic API with one call when HQ opens an intake endpoint. `/checklist-preview` shows the filled checklist the way Reonic HQ sees it.
 
 **Check it yourself:** open [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) and run `GET /api/visits` to see every visit the backend holds.
@@ -198,8 +198,8 @@ If any check fails, [local_slm.py](backend/app/services/local_slm.py) stops in `
 
 ### 2. Local edge SLM and Gradium voice (`/`, `/worker`)
 - **Distil Labs `Qwen3.5` on Apple Metal (`127.0.0.1:8080`):** Visual taggers (`CLIP` or fast pixel heuristics) pair photo tags with field notes for local `llama-server` inference (`serve_local_slm.sh`).
-- **Gradium voice pipeline:** [frontend/src/lib/voiceRecorder.ts](frontend/src/lib/voiceRecorder.ts) captures Chrome `.webm` and iOS Safari `.mp4` notes for [backend/app/services/gradium_voice.py](backend/app/services/gradium_voice.py) (`/api/voice/transcribe`), with Web Speech fallback. Hazard alerts speak via `/api/voice/speak` or browser speech.
-- **Offline IndexedDB queue ([offlineQueue.ts](frontend/src/lib/offlineQueue.ts)):** Basement captures queue locally in Airplane Mode and sync automatically when online.
+- **Gradium voice pipeline:** [useVoiceRecorder.ts](frontend/src/features/worker/useVoiceRecorder.ts) captures Chrome `.webm` and iOS Safari `.mp4` notes for [backend/app/services/gradium_voice.py](backend/app/services/gradium_voice.py) (`/api/voice/transcribe`), with Web Speech fallback. Hazard alerts speak via `/api/voice/speak` or browser speech.
+- **Offline IndexedDB queue ([offlineQueue.ts](frontend/src/lib/offlineQueue.ts)):** Photo checks made without a connection are saved on the phone. They do not sync to the office by themselves yet.
 - **One-view form (Step 1 of 2):** Every checklist question and required photo is one form. A **Next** control opens the next open photo or question. Reps can tap **Keep photo anyway** on photo-check alerts.
 - **Review and send (Step 2 of 2):** **Check flagged points** lists critical points first (risks, mismatches, missing photos) and then **Can follow later** (photo quality, signature). Each point links back to the row where it is fixed. **Confirm & send** (or **Send anyway** with open points) plays a 1 s send and ends on **Checklist sent to the office**. Nothing is locked.
 
@@ -236,7 +236,7 @@ We tested every model on a held-out **135-row exam** scored by `zai.glm-5.3-low-
 Additional verification suites:
 - **End-to-end evals (`evals/run_evals.py`):** `10/10` synthetic ground-truth visits pass `100.00%` of slot, hazard, conflict and schema checks.
 - **Backend API & unit tests (`pytest`):** `76/76` tests pass across contracts, dynamic schema, deterministic CV, local SLM, Gemini, Gradium and Tavily.
-- **Mobile browser QA (`npm run test:mobile`):** `100/100` Playwright checks pass on `iPhone 15` WebKit, mobile Chromium, Android `Pixel 7` and desktop Chrome. They cover all routes (including `/pitch`), uploads, advisory warnings and offline mode.
+- **Mobile browser QA (`npm run test:mobile`):** `116/116` Playwright checks pass on `iPhone 15` WebKit, mobile Chromium, Android `Pixel 7` and desktop Chrome. They cover all routes (including `/pitch`), uploads, advisory warnings and offline mode.
 
 ---
 
@@ -293,7 +293,8 @@ npm install
 npm run dev
 ```
 Routes:
-- `/` or `/worker`: On-Site Consultant Copilot (advisory progress, live mic, deterministic QA, local SLM audit, non-blocking HQ submit)
+- `/`: Product page
+- `/worker`: On-Site Consultant Copilot (advisory progress, live mic, deterministic QA, local SLM audit, non-blocking HQ submit)
 - `/planner`: Office planner. Opens a sample visit (hand-filled sample data with site photos). Pick a visit with `?visit=reonic_1` (to `reonic_3`) or `?visit=visit_01` (to `visit_05`)
 - `/analytics`: ClickHouse Eval Lab
 - `/stage`: 1-click split view (Worker Phone + Office Planner)
@@ -323,7 +324,7 @@ SLM_TIER=4b ./distil/scripts/serve_local_slm.sh # Opt-in 4B research build, Q4_K
 
 ## Synthetic and public image note
 
-- `data/reonic-challenge/` holds the official Big Berlin Hack Reonic challenge dataset (`schema.json`, `48` site photos, `3` call transcripts).
+- `data/reonic-challenge/` holds the official Big Berlin Hack Reonic challenge dataset (`schema.json`, `48` site photos, `3` call transcripts). The photo files are named `Gemini_Generated_Image_*` and carry an AI marker, so treat them as AI-generated. FieldProof pairs the photos with the transcripts; the dataset does not.
 - `data/sample-reonic-challenge/`, `evals/` and `distil/dataset-uploads/` contain synthetic diagnostic JPEGs, synthetic transcripts and synthetic JSON traces built for verification.
 - This repository stores zero real homeowner personal data.
 

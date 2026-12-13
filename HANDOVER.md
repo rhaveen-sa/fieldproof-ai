@@ -89,7 +89,7 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 2. **Fuse box without a note.** Offline, the old fuse box is flagged only when the field note names the old fuses. "Try a sample photo" sends that note.
 3. **Online review coverage.** One cloud AI review fills 6 of 64 items on visit 1. The offline warnings and the conflicts are the strong part.
 4. **Hand-off limits.** The Field App to Office Desk hand-off works on one device only. "Send Report to Reonic HQ" builds the report in Reonic's format. A direct upload into Reonic needs Reonic API access.
-5. **Video vs site numbers.** The video shows 1 conflict and readiness 13%; the site shows 2 conflicts and 6/64. Accepted by the owner (no re-record). `docs/DEMO_SCRIPT.md` keeps "72/72 tests" because it matches the video. Everywhere else says 100/100.
+5. **Video vs site numbers.** The video shows 1 conflict and readiness 13%; the site shows 2 conflicts and 6/64. Accepted by the owner (no re-record). `docs/DEMO_SCRIPT.md` keeps "72/72 tests" because it matches the video. Everywhere else says 116/116.
 6. **Price or pilot offer.** Judges asked for one. Owner decision.
 7. **`npm audit` dev tools.** `tar`, `cross-spawn` and `glob` advisories are in build and test tools only (`@capacitor/cli`, `vite-plugin-pwa`). `npm audit --omit=dev` shows 0.
 8. **`uv sync` removes the photo model.** Always run `uv sync --extra vision`.

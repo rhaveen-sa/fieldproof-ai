@@ -333,7 +333,7 @@ export function PlannerView({ embedded = false }: PlannerViewProps) {
         <header className={ROW}>
           <div className={`space-y-3 ${COL_AB}`}>
             <h1 className="text-4xl font-bold leading-none tracking-[-0.03em] text-ink lg:text-5xl">
-              Checklist Review
+              Office Desk
             </h1>
             <p className="max-w-[32rem] text-sm text-ink-muted">
               Check each answer against its photo or quote. Send the report to Reonic HQ at any time.

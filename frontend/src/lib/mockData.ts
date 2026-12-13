@@ -149,7 +149,7 @@ function makeBaseVisit(
       },
       photo_house_connection_box: {
         item_id: "photo_house_connection_box",
-        label: "Photo of House Connection Box (HAK)",
+        label: "Photo of the house connection box",
         type: "Image",
         block_id: "pv",
         segment_id: "pv_electrical",
@@ -157,12 +157,12 @@ function makeBaseVisit(
         status: "missing",
         confidence: null,
         evidence: [],
-        customer_question: "Please take one clear photo of the HAK main connection box.",
+        customer_question: "Please take one clear photo of the grey box where the power cable enters your house. Keep its cover closed.",
         human_locked: false,
       },
       photo_equipotential_bonding: {
         item_id: "photo_equipotential_bonding",
-        label: "Photo of Main Equipotential Bonding (PAS)",
+        label: "Photo of the grounding rail",
         type: "Image",
         block_id: "pv",
         segment_id: "pv_electrical",
@@ -170,7 +170,7 @@ function makeBaseVisit(
         status: "missing",
         confidence: null,
         evidence: [],
-        customer_question: "Please upload a clear photo of the main grounding rail (PAS).",
+        customer_question: "Please take one clear photo of the metal rail with the green and yellow cables. It is often on the basement wall.",
         human_locked: false,
       },
       hot_water_supply: {

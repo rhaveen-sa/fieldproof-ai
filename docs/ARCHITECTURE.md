@@ -14,12 +14,12 @@ Every tier protects the consultant from basement dead zones and rigid form locko
 flowchart TD
     W["Worker Mobile / PWA (/worker)"] --> T0["Tier 0: Deterministic Pixel QA (canvasQuality.ts + vision_tagger.py, 4 to 18 ms, 0 tokens)"]
     T0 -->|"blur, glare, dark, corner finger, or blurry plate"| GATE["0 ms Pre-SLM Short-Circuit -> RETAKE_PHOTO (or Keep photo anyway)"]
-    T0 -->|"Clean photo"| CLIP["Tier 1a: Local CLIP (openai/clip-vit-base-patch32, ~30 ms MPS) or Heuristic Tag"]
+    T0 -->|"Clean photo"| CLIP["Tier 1a: Local CLIP (openai/clip-vit-large-patch14, ~30 ms MPS) or Heuristic Tag"]
     VOICE["Gradium Live WS (/api/voice/stream) / Batch STT + Offline Dictation"] --> SLM
     CLIP -->|"14-label visual_tag + confidence"| SLM["Tier 1b: Local Distil Qwen3.5 GGUF on llama-server (127.0.0.1:8080) or Rule Fallback"]
     SLM -->|"6-key OfflineAuditOutput JSON + <18-word spoken_prompt"| TTS["Gradium TTS (/api/voice/speak) / Web Speech Alert"]
     SLM --> QUEUE["Offline Queue (offlineQueue.ts: IndexedDB + localStorage fallback)"]
-    QUEUE -->|"Online sync: POST /api/visits/{id}/photos?run_gemini=false"| STORE["FastAPI VisitStore + Reonic Schema Engine"]
+    QUEUE -.->|"Planned, not wired yet: POST /api/visits/{id}/photos?run_gemini=false"| STORE["FastAPI VisitStore + Reonic Schema Engine"]
     STORE -->|"End-of-visit 1-call trigger: POST /api/visits/{id}/reconcile"| GEM["Tier 2: Gemini 4-Stage Pipeline (gemini-4-neon, ThreadPoolExecutor Stage 1+2, Stage 3+4)"]
     GEM --> TAV["Tavily Compliance Citations (tavily_rules.py: 6 rules + offline fallback)"]
     GEM --> CH["Embedded ClickHouse chdb (clickhouse_store.py: eval_runs + override_diffs)"]
@@ -100,7 +100,7 @@ Running raw multi-megapixel images directly inside a local VLM blows through edg
 Instead, FieldProof AI uses a fast two-stage visual front end before the SLM runs:
 
 1. **Pixel CV (`analyze_image_quality` and `analyzePhotoQualityInBrowser`):** Checks `320x240` luma frames for blur, glare, dark basements and corner fingers (`44x56` patches). It also checks `24x24` inner nameplate sharpness in `4` to `18 ms`. Bad shots return `RETAKE_PHOTO` immediately without spending SLM tokens.
-2. **Offline CLIP (`openai/clip-vit-base-patch32`):** Runs on Apple MPS (`~30 ms` per photo) with cached text embeddings across `14` domain labels plus `_EXTRA_DOMAIN_PROMPTS` and `_EXTRA_UNRELATED_PROMPTS`. It maps raw pixels into one compact `visual_tag` (or falls back to `_heuristic_visual_tag` when `torch` is absent in slim CI).
+2. **Offline CLIP (`openai/clip-vit-large-patch14`):** Runs on Apple MPS (`~30 ms` per photo) with cached text embeddings across `14` domain labels plus `_EXTRA_DOMAIN_PROMPTS` and `_EXTRA_UNRELATED_PROMPTS`. It maps raw pixels into one compact `visual_tag` (or falls back to `_heuristic_visual_tag` when `torch` is absent in slim CI).
 
 This split keeps the SLM prompt compact (`2048` context tokens) and keeps `0.8B Q6_K` at `600.57 MiB` and `~1.47 s` average latency.
 

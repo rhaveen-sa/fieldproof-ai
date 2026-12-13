@@ -122,18 +122,14 @@ export function ReonicHqExportBar({
   const sendButtonLabel = leadWithRisks
     ? "Send Report to Reonic HQ"
     : sentAt
-    ? isComplete
-      ? "Re-Send Report to Reonic HQ"
-      : `Re-Send to Reonic HQ (${warningTotal} warning${warningTotal === 1 ? "" : "s"})`
-    : isComplete
-    ? "Send Report to Reonic HQ"
-    : `Send Report to Reonic HQ (${warningTotal} warning${warningTotal === 1 ? "" : "s"})`;
+    ? "Send again to Reonic HQ"
+    : "Send Report to Reonic HQ";
 
   const statusLine = leadWithRisks
     ? `${plural(riskCount ?? 0, "risk", "risks")} found${riskEur ? `, €${riskEur.toLocaleString("en-US")}` : ""}, before install day`
     : sentAt
     ? sentWithWarnings
-      ? `Sent w/ Warnings at ${sentAt}`
+      ? `Sent at ${sentAt}, open points included`
       : `Sent to Reonic HQ at ${sentAt}`
     : isComplete
     ? "Ready to send"
@@ -162,7 +158,7 @@ export function ReonicHqExportBar({
               ? "No missing items, no conflicts, signature captured."
               : leadWithRisks
               ? `To do: ${todoList}. You can send now. Open points travel with the report.`
-              : `${warningSummary}. You can send now and follow up later.`}
+              : `To do: ${todoList}. Open points travel with the report.`}
           </p>
         </div>
 

@@ -67,12 +67,12 @@ export function LandingView() {
     >
       <section className="grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:items-center" data-testid="landing-hero">
         <div>
-          <p className="fp-label text-accent-text">Site-visit copilot for solar and heat-pump installers</p>
+          <p className="fp-label text-accent-text">A phone app for solar and heat-pump installers</p>
           <h1 className="fp-display mt-3 text-[3rem] leading-[1.02] text-ink sm:text-[4rem]">Know before install day.</h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">
-            One missed fuse box photo can cost about €2,500 on install day. FieldProof checks each photo on the spot,
-            even with no signal. Then it fills the Reonic site-visit checklist from the photos and the conversation,
-            with the proof for every answer.
+            Before a job, an installer visits the house and takes photos. FieldProof checks them on the spot and
+            warns about costly surprises, like an old fuse box that costs about €2,500 to replace. It works with no
+            signal. It also fills in the job checklist, with a photo or a quote as proof.
           </p>
           <div className="mt-6 flex flex-wrap gap-3" data-testid="landing-actions">
             <a href="#demo" className="bg-accent px-5 py-3 font-semibold text-accent-foreground no-underline">
