@@ -25,7 +25,7 @@ const VIEWS: Array<{ to: string; who: string; title: string; does: string; tryIt
   },
   {
     to: "/planner?visit=reonic_1",
-    who: "Head office · report",
+    who: "Reonic · report",
     title: "The finished report",
     does: "Reonic makes planning software for installers. It gets the same visit as a report: the answers with their proof, the extra costs and the open points. A live upload needs access from Reonic.",
     tryIt: "Press “Send Report to Reonic HQ”.",
