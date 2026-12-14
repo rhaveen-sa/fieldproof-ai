@@ -82,7 +82,7 @@ export function LandingView() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3" data-testid="landing-actions">
             <a href="#demo" className="bg-accent px-5 py-3 font-semibold text-accent-foreground no-underline">
-              Watch the demo (2:25)
+              Watch the demo (2:26)
             </a>
             <a href="#try" className="border border-ink px-5 py-3 font-semibold text-ink no-underline">
               Try the app
