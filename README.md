@@ -4,32 +4,32 @@
 
 [![Product page](https://img.shields.io/badge/Product_page_%2B_demo-open-ff5500)](https://rhaveen-sa.github.io/fieldproof-ai/)
 [![Pitch deck](https://img.shields.io/badge/Pitch_deck-open-111111)](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
-[![Demo video](https://img.shields.io/badge/Demo_video-YouTube_2_min_26-ff0000)](https://youtu.be/dPfNbo41Crw)
-![Backend tests](https://img.shields.io/badge/backend_tests-76%2F76-2ea44f)
-![Browser tests](https://img.shields.io/badge/browser_tests-84%2F84_on_4_devices-2ea44f)
+[![Demo video](https://img.shields.io/badge/Demo_video-YouTube-ff0000)](https://youtu.be/3DTJL14hhFI)
+![Backend tests](https://img.shields.io/badge/backend_tests-84%2F84-2ea44f)
+![Browser tests](https://img.shields.io/badge/browser_tests-120%2F120_on_4_devices-2ea44f)
 [![Aikido](https://img.shields.io/badge/Aikido-0_open_issues-2ea44f)](docs/AIKIDO_SCAN.md)
 ![Trained model](https://img.shields.io/badge/trained_model-0.7%25_%E2%86%92_89.6%25-ff5500)
 
 > **Judges, start here.**
 > **Open:** [the product page](https://rhaveen-sa.github.io/fieldproof-ai/): what it is in two lines, the demo video, then one click into each view.
-> **Watch:** [2:26 demo video on YouTube](https://youtu.be/dPfNbo41Crw) (or [download the MP4](https://github.com/rhaveen-sa/fieldproof-ai/releases/download/demo-video-2026-12-09/fieldproof-demo.mp4))
-> **Try it:** [Field App (consultant)](https://rhaveen-sa.github.io/fieldproof-ai/worker) · [Office Desk (planner, real Reonic visit 1)](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) · [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) · [Homeowner Link](https://rhaveen-sa.github.io/fieldproof-ai/verify/demo) · [Stage view](https://rhaveen-sa.github.io/fieldproof-ai/stage?visit=reonic_1)
+> **Watch:** [the 2:26 demo video on YouTube](https://youtu.be/3DTJL14hhFI) (or [on the product page](https://rhaveen-sa.github.io/fieldproof-ai/#demo))
+> **Try it:** [Field App (consultant)](https://rhaveen-sa.github.io/fieldproof-ai/worker) · [Office Desk (planner, recorded visit 1)](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) · [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) · [Homeowner Link](https://rhaveen-sa.github.io/fieldproof-ai/verify/demo) · [Stage view](https://rhaveen-sa.github.io/fieldproof-ai/stage?visit=reonic_1)
 > **Proof:** [Partner proof](docs/PARTNER_PROOF.md) · [Judge panel](docs/JUDGE_PANEL.md) · [Aikido security scan](docs/AIKIDO_SCAN.md) · [Verified numbers](docs/FACTS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Pitch deck](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
 
 Built for the **Reonic: Site Visit Copilot** track at Big Berlin Hack 2026.
 
-## Product tour: one real visit, every view (2 minutes, nothing to install)
+## Product tour: one recorded visit, every view (2 minutes, nothing to install)
 
-**Watch first:** [2:26 demo video on YouTube](https://youtu.be/dPfNbo41Crw). A consultant photographs an old fuse box in a basement with no signal. FieldProof flags the EUR 2,500 risk on site and fills the Reonic checklist with proof for every answer. The planner then sees real Reonic visit 1: an asbestos roof the homeowner called clay tiles, and 6 risks worth EUR 8,550 found before install day.
+**Watch first:** [the demo video](https://youtu.be/3DTJL14hhFI). A consultant photographs an old fuse box in a basement with no signal. FieldProof warns on the spot. In the office it fills the Reonic checklist, with proof for every answer. In recorded visit 1 it found EUR 4,215 of extra cost before install day: a new meter cabinet (EUR 3,500) and a special tank for a low basement (EUR 715).
 
-Real Reonic visit 1 is already filled in, with its photos and conversation. Open the links in order:
+Recorded Reonic visit 1 is already filled in. The conversation is real. The photos are AI-generated samples from the Reonic challenge, and we matched them to the conversation. Open the links in order:
 
 | # | View | Who | What to look at |
 | :--- | :--- | :--- | :--- |
 | 1 | [Field App](https://rhaveen-sa.github.io/fieldproof-ai/worker) | Consultant on site | Start the visit, take photos, see the instant warnings |
-| 2 | [Office Desk](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) | Planner | The filled checklist, the proof for every answer, the tile-vs-asbestos conflict and 6 risks worth EUR 8,550 |
+| 2 | [Office Desk](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) | Planner | 23 of 64 checklist items filled, the proof for every answer and EUR 4,215 of extra cost, with the words that prove it |
 | 3 | [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) | Reonic HQ | What a fully filled Reonic checklist looks like, segment by segment. This one is an example visit, not visit 1 |
-| 4 | [Homeowner check](https://rhaveen-sa.github.io/fieldproof-ai/verify/visit_01) | Homeowner | Add a missing photo and sign |
+| 4 | [Homeowner check](https://rhaveen-sa.github.io/fieldproof-ai/verify/demo) | Homeowner | Add a missing photo and sign |
 | 5 | [Side by side](https://rhaveen-sa.github.io/fieldproof-ai/stage?visit=reonic_1) | Everyone | Field App and Office Desk on one screen |
 
 The public site has no server. Every view runs in your browser on saved results from real runs, so it needs no account and no key. The live cloud AI review, the trained offline model and live voice run on the local setup (see [Quick start](#quick-start)).
@@ -43,12 +43,12 @@ The public site has no server. Every view runs in your browser on saved results 
   </tr>
 </table>
 
-<p align="center"><img src="docs/assets/screenshots/planner.png" width="900" alt="Office Desk with real Reonic visit 1: site photos, 2 conflicts, 6 risks worth 8,550 euros and the proof for each answer"><br>
-<sub><b>4. Office Desk, real Reonic visit 1.</b> Site photos, the filled checklist and the proof for each answer. The owner said clay tiles. The photos show fibre cement panels (possible asbestos). 6 risks worth €8,550 on one visit.</sub></p>
+<p align="center"><img src="docs/assets/screenshots/planner.png" width="900" alt="Office Desk with recorded Reonic visit 1: photos, 23 of 64 items filled, 4,215 euros of extra cost and the proof for each answer"><br>
+<sub><b>4. Office Desk, recorded Reonic visit 1.</b> Photos, the filled checklist and the proof for each answer. The consultant said: “this whole cabinet has to go”. FieldProof saved the line, the photo and the price: €3,500.</sub></p>
 
 ## The problem
 
-After every site visit, someone fills out the Reonic checklist by hand. It is slow, and costly things get missed: an old meter cabinet, an asbestos roof, a photo nobody took. On real Reonic visit 1, FieldProof found 6 risks worth EUR 8,550 before install day.
+After every site visit, someone fills out the Reonic checklist by hand. It is slow, and costly things get missed: an old meter cabinet, an asbestos roof, a photo nobody took. In recorded Reonic visit 1, FieldProof found EUR 4,215 of extra cost before install day and filled 23 of 64 checklist items.
 
 ## What it does
 
@@ -56,7 +56,7 @@ After every site visit, someone fills out the Reonic checklist by hand. It is sl
 | :--- | :--- | :--- |
 | 1. A visit happens | Consultant, **Field App** | Takes photos and talks to the homeowner, as always. Each photo is checked at once for blur, glare or a finger on the lens. Works with no signal. |
 | 2. The checklist fills itself | Planner, **Office Desk** | The online review reads the photos and the conversation and fills the Reonic checklist. Every answer links to its photo or its line in the conversation. Photos go to the right slots. |
-| 3. Gaps and conflicts | Planner, **Office Desk** | Flags missing photos, missing answers and owner-vs-photo mismatches, for example "clay tiles" said but fibre cement seen. The planner fixes it in one click and the checklist updates. |
+| 3. Gaps and conflicts | Planner, **Office Desk** | Flags missing photos, missing answers and owner-vs-photo mismatches, for example "small electric heaters" said but a gas boiler with a tank seen. The planner fixes it in one click and the checklist updates. |
 | 4. Report and sign-off | Reonic HQ and homeowner | The planner exports the filled checklist for Reonic HQ. The homeowner sends a missing photo and signs by link. The AI never signs. |
 
 ```mermaid
@@ -90,7 +90,7 @@ FieldProof has three apps for three people. Each link opens one of them.
 
 | Screen | What you do there | Live app | On the laptop |
 | :--- | :--- | :--- | :--- |
-| Planner desk (real Reonic visit 1) | Site photos, the filled checklist, proof for each answer, the tile-vs-asbestos conflict and 6 risks worth EUR 8,550. Send the report to Reonic HQ | [Open](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) | [127.0.0.1:5173/planner?visit=reonic_1](http://127.0.0.1:5173/planner?visit=reonic_1) |
+| Planner desk (recorded Reonic visit 1) | Photos, the filled checklist, proof for each answer and EUR 4,215 of extra cost. Send the report to Reonic HQ | [Open](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) | [127.0.0.1:5173/planner?visit=reonic_1](http://127.0.0.1:5173/planner?visit=reonic_1) |
 | Reonic HQ report | See the filled Reonic checklist that HQ gets | [Open](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) | [127.0.0.1:5173/checklist-preview](http://127.0.0.1:5173/checklist-preview) |
 
 #### 3. Homeowner Link: for the customer (any phone, no login)
@@ -118,7 +118,7 @@ All screens talk to one server: the FastAPI backend on the laptop (`127.0.0.1:80
 
 1. **Consultant takes a photo.** The phone checks it offline. Then it sends the photo and the note to the backend, on visit `visit_01`.
 2. **Consultant taps "Check flagged points", then "Confirm & send" (or "Send anyway").** The phone saves the checklist for the office. The online review (`POST /api/visits/{visit_id}/reconcile`) runs after the visit. The worker screen has no button for it today.
-3. **Planner opens `/planner`.** The planner shows answers, photos as proof and owner-vs-photo mismatches. Each planner fix is saved to ClickHouse (laptop and Cloud). Open `/planner?visit=visit_01` to see the photos the consultant just took. Add `&reset=true` to start the visit fresh.
+3. **Planner opens `/planner`.** The planner shows answers, photos as proof and owner-vs-photo mismatches. Each planner fix is saved to ClickHouse (laptop and Cloud). Open `/planner?visit=visit_01` to see the photos the consultant just took.
 4. **"Send Report to Reonic HQ"** shows the report that Reonic HQ gets: the filled checklist as Reonic JSON. You can see it, copy it or download it. Today the button does not post to a Reonic server. It connects to the Reonic API with one call when HQ opens an intake endpoint. `/checklist-preview` shows the filled checklist the way Reonic HQ sees it.
 
 **Check it yourself:** open [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) and run `GET /api/visits` to see every visit the backend holds.
@@ -198,13 +198,13 @@ If any check fails, [local_slm.py](backend/app/services/local_slm.py) stops in `
 
 ### 2. Local edge SLM and Gradium voice (`/`, `/worker`)
 - **Distil Labs `Qwen3.5` on Apple Metal (`127.0.0.1:8080`):** Visual taggers (`CLIP` or fast pixel heuristics) pair photo tags with field notes for local `llama-server` inference (`serve_local_slm.sh`).
-- **Gradium voice pipeline:** [frontend/src/lib/voiceRecorder.ts](frontend/src/lib/voiceRecorder.ts) captures Chrome `.webm` and iOS Safari `.mp4` notes for [backend/app/services/gradium_voice.py](backend/app/services/gradium_voice.py) (`/api/voice/transcribe`), with Web Speech fallback. Hazard alerts speak via `/api/voice/speak` or browser speech.
-- **Offline IndexedDB queue ([offlineQueue.ts](frontend/src/lib/offlineQueue.ts)):** Basement captures queue locally in Airplane Mode and sync automatically when online.
+- **Gradium voice pipeline:** [useVoiceRecorder.ts](frontend/src/features/worker/useVoiceRecorder.ts) captures Chrome `.webm` and iOS Safari `.mp4` notes for [backend/app/services/gradium_voice.py](backend/app/services/gradium_voice.py) (`/api/voice/transcribe`), with Web Speech fallback. Hazard alerts speak via `/api/voice/speak` or browser speech.
+- **Offline IndexedDB queue ([offlineQueue.ts](frontend/src/lib/offlineQueue.ts)):** Photo checks made without a connection are saved on the phone. They do not sync to the office by themselves yet.
 - **One-view form (Step 1 of 2):** Every checklist question and required photo is one form. A **Next** control opens the next open photo or question. Reps can tap **Keep photo anyway** on photo-check alerts.
 - **Review and send (Step 2 of 2):** **Check flagged points** lists critical points first (risks, mismatches, missing photos) and then **Can follow later** (photo quality, signature). Each point links back to the row where it is fixed. **Confirm & send** (or **Send anyway** with open points) plays a 1 s send and ends on **Checklist sent to the office**. Nothing is locked.
 
 ### 3. End-of-visit online review and Office Planner (`/planner`)
-- Instead of calling cloud vision per shot, `POST /api/visits/{visit_id}/reconcile` runs **once** after the visit. The planner loads the result (real Reonic visits 1 to 3 come from the cache). The worker screen has no button for this step.
+- Instead of calling cloud vision per shot, `POST /api/visits/{visit_id}/reconcile` runs **once** after the visit. The planner loads the result (recorded Reonic visits 1 to 3 come from the cache). The worker screen has no button for this step.
 - **Model (Google Gemini `gemini-4-neon` today, see the partner table):** Concurrent Stage 1 and Stage 2 tasks extract evidence from all photos, transcripts and voice notes. Stage 3 surfaces `"Said != Shows"` conflicts. Stage 4 fills Reonic's dynamic `h360Offer` schema (`78` items, `18` `Image` slots, `48` photos, `3` transcripts).
 - **Human-only signatures:** `Signature` items always stay `needs_human`.
 - **Tavily & ClickHouse:** **Tavily** adds live compliance citations to hazards. Embedded **ClickHouse (`chdb`)** logs 5-visit evals, planner overrides and the 9-model Distil curve.
@@ -235,8 +235,8 @@ We tested every model on a held-out **135-row exam** scored by `zai.glm-5.3-low-
 
 Additional verification suites:
 - **End-to-end evals (`evals/run_evals.py`):** `10/10` synthetic ground-truth visits pass `100.00%` of slot, hazard, conflict and schema checks.
-- **Backend API & unit tests (`pytest`):** `76/76` tests pass across contracts, dynamic schema, deterministic CV, local SLM, Gemini, Gradium and Tavily.
-- **Mobile browser QA (`npm run test:mobile`):** `96/96` Playwright checks pass on `iPhone 15` WebKit, mobile Chromium, Android `Pixel 7` and desktop Chrome. They cover all routes (including `/pitch`), uploads, advisory warnings and offline mode.
+- **Backend API & unit tests (`pytest`):** `84/84` tests pass across contracts, dynamic schema, deterministic CV, local SLM, Gemini, Gradium and Tavily.
+- **Mobile browser QA (`npm run test:mobile`):** `120/120` Playwright checks pass on `iPhone 15` WebKit, mobile Chromium, Android `Pixel 7` and desktop Chrome. They cover all routes (including `/pitch`), uploads, advisory warnings and offline mode.
 
 ---
 
@@ -293,7 +293,8 @@ npm install
 npm run dev
 ```
 Routes:
-- `/` or `/worker`: On-Site Consultant Copilot (advisory progress, live mic, deterministic QA, local SLM audit, non-blocking HQ submit)
+- `/`: Product page
+- `/worker`: On-Site Consultant Copilot (advisory progress, live mic, deterministic QA, local SLM audit, non-blocking HQ submit)
 - `/planner`: Office planner. Opens a sample visit (hand-filled sample data with site photos). Pick a visit with `?visit=reonic_1` (to `reonic_3`) or `?visit=visit_01` (to `visit_05`)
 - `/analytics`: ClickHouse Eval Lab
 - `/stage`: 1-click split view (Worker Phone + Office Planner)
@@ -323,7 +324,7 @@ SLM_TIER=4b ./distil/scripts/serve_local_slm.sh # Opt-in 4B research build, Q4_K
 
 ## Synthetic and public image note
 
-- `data/reonic-challenge/` holds the official Big Berlin Hack Reonic challenge dataset (`schema.json`, `48` site photos, `3` call transcripts).
+- `data/reonic-challenge/` holds the official Big Berlin Hack Reonic challenge dataset (`schema.json`, `48` site photos, `3` call transcripts). The photo files are named `Gemini_Generated_Image_*` and carry an AI marker, so treat them as AI-generated. FieldProof pairs the photos with the transcripts; the dataset does not.
 - `data/sample-reonic-challenge/`, `evals/` and `distil/dataset-uploads/` contain synthetic diagnostic JPEGs, synthetic transcripts and synthetic JSON traces built for verification.
 - This repository stores zero real homeowner personal data.
 

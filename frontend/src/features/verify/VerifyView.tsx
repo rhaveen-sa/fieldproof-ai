@@ -13,7 +13,6 @@ import type {
   CustomerCheckItem,
   CustomerCheckLinkResponse,
   CustomerPhotoCheckResponse,
-  VisitAuditResult,
 } from "@/lib/types";
 
 interface PhotoCheckState {
@@ -42,17 +41,20 @@ export function VerifyView() {
   const [checkingSlot, setCheckingSlot] = useState<string | null>(null);
   const [signerName, setSignerName] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [submittedVisit, setSubmittedVisit] = useState<VisitAuditResult | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [submittedWithSignature, setSubmittedWithSignature] = useState(false);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setLoadError(false);
     void fetchCustomerCheck(token).then((res) => {
       if (!active) return;
       setLink(res.data);
       setSource(res.source);
-      setSignerName(res.data.customer_name);
       const initial: Record<string, unknown> = {};
       res.data.pending_items.forEach((item) => {
         if (item.current_value !== undefined && item.current_value !== null) {
@@ -61,11 +63,15 @@ export function VerifyView() {
       });
       setAnswers(initial);
       setLoading(false);
+    }).catch(() => {
+      if (!active) return;
+      setLoadError(true);
+      setLoading(false);
     });
     return () => {
       active = false;
     };
-  }, [token]);
+  }, [token, attempt]);
 
   const handlePhotoSelect = async (slotId: string, file: File) => {
     setCheckingSlot(slotId);
@@ -96,6 +102,7 @@ export function VerifyView() {
     const capturedHumanSig = hasDrawn || Boolean(cleanName);
 
     setSubmitting(true);
+    setSubmitError(false);
     try {
       const signatureDataUrl = hasDrawn
         ? sigRef.current?.toDataURL("image/png") ?? null
@@ -109,7 +116,10 @@ export function VerifyView() {
         signature_data_url: signatureDataUrl,
       });
       setSubmittedWithSignature(capturedHumanSig);
-      setSubmittedVisit(res.data);
+      setSource(res.source);
+      setSubmitted(true);
+    } catch {
+      setSubmitError(true);
     } finally {
       setSubmitting(false);
     }
@@ -271,28 +281,51 @@ export function VerifyView() {
       title="Homeowner check"
       subtitle="Answer the open questions, add a missing photo and sign. It takes about 2 minutes."
       status={source === "live" ? "live" : "offline"}
-      statusLabel={`${link?.pending_items?.length ?? 0} open`}
+      statusLabel={submitted ? "Sent" : `${link?.pending_items?.length ?? 0} open`}
     >
       <div className="mx-auto max-w-lg space-y-4">
-        {loading || !link ? (
-          <div className="rounded-fp-lg border border-border bg-surface-elevated p-6 text-center text-sm text-ink-muted">
-            Loading your check pass...
+        {loadError ? (
+          <div role="alert" className="space-y-3 rounded-fp-lg border border-border bg-surface-elevated p-6 text-center text-sm text-ink">
+            <p>We could not open this link. Check your connection, or ask your installer for a new link.</p>
+            <button
+              type="button"
+              onClick={() => setAttempt((n) => n + 1)}
+              className="min-h-[44px] rounded-fp border border-ink px-4 py-2 font-semibold text-ink"
+            >
+              Try again
+            </button>
           </div>
-        ) : submittedVisit ? (
+        ) : loading || !link ? (
+          <div className="rounded-fp-lg border border-border bg-surface-elevated p-6 text-center text-sm text-ink-muted">
+            Loading your questions...
+          </div>
+        ) : submitted ? (
           <section className="rounded-fp-lg border border-border bg-surface-elevated p-6 text-center space-y-3">
             <CheckCircle2 className="mx-auto h-10 w-10 text-status-ok" />
             <h2 className="text-lg font-semibold text-ink">
-              Thank you, {signerName.trim() || link.customer_name}!
+              Thank you, {signerName.trim() || link.customer_name}.
             </h2>
             <p className="text-sm text-ink-muted">
-              Your submitted answers
-              {submittedWithSignature ? " and human signature" : " (signature still pending)"} have
-              been recorded for <strong>{link.address}</strong>. Your planner&apos;s visit readiness
-              is now <strong>{submittedVisit.readiness_score}%</strong>.
+              {source === "live"
+                ? "Your installer has your answers for "
+                : "This is a sample page, so nothing was sent. On a real visit, your installer now has your answers for "}
+              <strong>{link.address}</strong>.
             </p>
+            {(skippedCount > 0 || (link.requires_signature && !submittedWithSignature)) && (
+              <p className="text-sm text-ink" data-testid="verify-still-open">
+                Still open:{" "}
+                {[
+                  skippedCount > 0 ? `${skippedCount} question${skippedCount === 1 ? "" : "s"}` : null,
+                  link.requires_signature && !submittedWithSignature ? "your signature" : null,
+                ]
+                  .filter(Boolean)
+                  .join(" and ")}
+                . You can use the same link again.
+              </p>
+            )}
             <StatusBadge
               status={submittedWithSignature ? "filled" : "needs_human"}
-              label={submittedWithSignature ? "Verified & Signed" : "Submitted · Signature Pending"}
+              label={submittedWithSignature ? "Signed by you" : "Not signed yet"}
             />
           </section>
         ) : (
@@ -329,16 +362,18 @@ export function VerifyView() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <PenTool className="h-4 w-4 text-status-human" />
-                    <h3 className="text-sm font-semibold text-ink">Human Confirmation Signature</h3>
+                    <h3 className="text-sm font-semibold text-ink">Your signature</h3>
                   </div>
-                  <StatusBadge status="needs_human" label="Human Only" />
+                  <StatusBadge status="needs_human" label="Not signed yet" />
                 </div>
 
                 <label className="block space-y-1">
-                  <span className="text-xs font-medium text-ink-muted">Full Name</span>
+                  <span className="text-xs font-medium text-ink-muted">Your full name</span>
                   <input
                     type="text"
                     value={signerName}
+                    autoComplete="name"
+                    placeholder="Type your name to sign"
                     onChange={(e) => setSignerName(e.target.value)}
                     className="w-full rounded-fp border border-border bg-surface px-3 py-2 text-base sm:text-sm text-ink"
                   />
@@ -346,7 +381,7 @@ export function VerifyView() {
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs text-ink-muted">
-                    <span>Sign inside the box below</span>
+                    <span>Or sign in the box</span>
                     <button
                       type="button"
                       onClick={() => sigRef.current?.clear()}
@@ -371,8 +406,14 @@ export function VerifyView() {
 
             {skippedCount > 0 && (
               <p className="rounded-fp border border-border bg-surface-elevated p-3 text-xs text-ink-muted">
-                Advisory: {skippedCount} question{skippedCount === 1 ? "" : "s"} skipped — you can
-                still submit your answers now and fill the rest later.
+                You skipped {skippedCount} question{skippedCount === 1 ? "" : "s"}. You can submit now and
+                answer the rest later.
+              </p>
+            )}
+
+            {submitError && (
+              <p role="alert" className="rounded-fp border border-border bg-surface-elevated p-3 text-sm text-ink">
+                We could not send your answers. They are still on this page. Check your connection and send again.
               </p>
             )}
 
@@ -380,10 +421,10 @@ export function VerifyView() {
               type="submit"
               label={
                 submitting
-                  ? "Submitting Pass..."
+                  ? "Sending..."
                   : skippedCount > 0
-                  ? `Submit Answers Now (${skippedCount} skipped)`
-                  : "Confirm & Submit Check Pass"
+                  ? `Send my answers (${skippedCount} skipped)`
+                  : "Send my answers"
               }
               busy={submitting}
               className="w-full"
@@ -391,7 +432,7 @@ export function VerifyView() {
 
             <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-ink-muted">
               <ShieldCheck className="h-3.5 w-3.5" />
-              <span>AI never signs on your behalf — human confirmation only.</span>
+              <span>Only you can sign. The AI never signs for you.</span>
             </p>
           </form>
         )}

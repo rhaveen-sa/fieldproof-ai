@@ -3,7 +3,7 @@
 **Last updated:** 2026-12-10
 **Status:** the hackathon is over (submitted 2026-11-29). The product page, the demo video and the pitch deck are live. No pull requests are open. Work now is polish.
 **Repo:** https://github.com/rhaveen-sa/fieldproof-ai
-**Product page:** https://rhaveen-sa.github.io/fieldproof-ai/ (video first, then one link per view) | **Demo video:** https://youtu.be/dPfNbo41Crw (unlisted; MP4 in release `demo-video-2026-12-09`) | **Deck:** https://rhaveen-sa.github.io/fieldproof-ai/pitch.html
+**Product page:** https://rhaveen-sa.github.io/fieldproof-ai/ (video first, then one link per view) | **Demo video:** https://youtu.be/3DTJL14hhFI (cut v19, unlisted, uploaded 2026-12-14; the same cut is on the product page) | **Deck:** https://rhaveen-sa.github.io/fieldproof-ai/pitch.html
 **People:** `@rhaveen-sa` (engineering, owner), `@simonlampertcreativellc` (design)
 
 Rules for agents: [AGENTS.md](AGENTS.md). Verified numbers: [docs/FACTS.md](docs/FACTS.md).
@@ -49,11 +49,11 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 | #65 | Photo slot: when the photo model is under 50% sure, the slot the worker picked wins |
 | #79 | Homeowner page sends only the answers the homeowner gives, not the pre-filled drafts |
 | #80 | Plain photo names on screen ("Site photo", "Signature"), never raw file names |
-| #81 | Reonic visit 1 uses a real fibre cement roof photo. Live online review rerun on 2026-12-05: 6 risks worth EUR 8,550, 6 of 64 items filled. Saved in `frontend/public/demo-pack/reonic-1.json` |
+| #81 | Reonic visit 1 with a fibre cement roof photo, 6 of 64 items filled. Replaced in #97: that photo did not fit the house |
 | #83 | Product page at the site root: two lines, the 2:26 demo video, three facts, one link per view. Field App moved to `/worker` |
 | #84 | Public site ships the fibre cement photo. `backend/tests/test_demo_pack_images.py` fails if a saved visit names a photo the site does not ship |
-| #85 | Office Desk opens with what the visit found (risk EUR 8,550, conflicts, 6/64 filled). `docs/JUDGE_PANEL.md` added |
-| #86 | Eval Lab shows measured numbers (2026-12-09, 135 cases): 4B first (89.6%), the 0.8B "runs right on the phone" (77.8%). Office Desk report leads with "6 risks found, EUR 8,550, before install day" |
+| #85 | Office Desk opens with what the visit found (extra cost, conflicts, filled count). `docs/JUDGE_PANEL.md` added |
+| #86 | Eval Lab shows measured numbers (2026-12-09, 135 cases): 4B first (89.6%), the 0.8B "runs right on the phone" (77.8%). Office Desk report leads with the risks and the total |
 | #87 | README and product page link the YouTube video |
 | #88 | Field App: "No site nearby? Try a sample photo" shows the EUR 2,500 fuse box warning at once. QR code to the public site on the product page, the stage view and the last pitch slide |
 | #89 | Hand-off: "Send" in the Field App saves the visit in the browser (`lib/fieldAppHandoff.ts`). The Office Desk shows "New visit from the Field App" with photos, items filled and risks. Same device only (no server on the public site). Best seen in the stage view |
@@ -62,10 +62,11 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 | #93 | Judge quick wins: the stage view uses plain words ("Field App and Office Desk, side by side" and one line on what to press). The office card shows the same open count as the Field App (for example 18 open points, with the breakdown). The two "Step 1 - Grid operator registration" sections show "(PV system)" and "(Heat pump)" (`lib/blockTitles.ts`, schema data unchanged). The sent card says "Your test visit". Browser tests 88/88 on 4 devices |
 | #94 | "Send Report to Reonic HQ" now shows "What Reonic HQ receives": the visit, the same checklist and risk totals as the Office Desk, each risk with EUR, the answers with their proof, and what is still open (`features/shared/ReonicReceipt.tsx`). The raw JSON is behind "Show the data (JSON)", with Copy and Export. It says a live upload needs Reonic API access. Browser tests 92/92 on 4 devices |
 | #95 | One family in every made-up view: the Reonic HQ report (`/checklist-preview`, `features/checklist/mockAnswers.ts`) is now the Weber family, Lindenstrasse 14, 86150 Augsburg, like the homeowner page and the Weber sample visit. Its answers match the sample visit (gas boiler, no competing offer, 35° pantile roof, 10-20 m to neighbours, § 14a Module 1). The consultant is Jonas Brenner. Visit 1 (real Reonic data) is unchanged. Browser tests 96/96 on 4 devices |
+| #97 | Link preview for shared links (title, text and a 1200x630 card). **Visit 1 corrected:** the photos now fit the recorded conversation, the Gemini calls stream so no step drops, a price said at the visit replaces the typical price, and a filled answer needs a photo or a quote. New result: 23 of 64 items, 2 extra costs, EUR 4,215 (before: 6 of 64 and wrong risks). Plain front page for people with no background. Also: send while recording works, the homeowner page starts unsigned, `?api=` asks before it uses another server, Pages deploys only after CI passes. In the Office Desk the proof stays next to the clicked answer, a recorded visit shows only its own photos, and a manual edit says "Changed by hand". New demo video (cut v19): the corrected story, and one house from the opening shot to the installation shot |
 
 **Judge panel, third run (2026-12-10, live site after #91):** Reonic HQ 7, Installer owner 8, First-time visitor 8 (Yes). Details and feedback in `docs/JUDGE_PANEL.md`.
 
-**Open PRs:** none (2026-12-10). #55, #58 and #59 were closed as no longer applicable.
+**Open PRs:** none after #97 (2026-12-13). #55, #58 and #59 were closed as no longer applicable.
 
 ## Public site, live AI and hosting
 
@@ -86,17 +87,20 @@ Also merged that day: #61 (freeze removed), #63 (Cloud copy script, 81 + 75 rows
 
 1. **Offline model wording.** Decided by the owner on 2026-12-09: every doc says the trained model runs right on the phone.
 2. **Fuse box without a note.** Offline, the old fuse box is flagged only when the field note names the old fuses. "Try a sample photo" sends that note.
-3. **Online review coverage.** One cloud AI review fills 6 of 64 items on visit 1. The offline warnings and the conflicts are the strong part.
+3. **Online review coverage.** One cloud AI review fills 23 of 64 items on visit 1. Visits 2 and 3 (`?visit=reonic_2`, `reonic_3`) still show older runs with typical prices and photos that were not matched. They need a photo set and a new run.
 4. **Hand-off limits.** The Field App to Office Desk hand-off works on one device only. "Send Report to Reonic HQ" builds the report in Reonic's format. A direct upload into Reonic needs Reonic API access.
-5. **Video vs site numbers.** The video shows 1 conflict and readiness 13%; the site shows 2 conflicts and 6/64. Accepted by the owner (no re-record). `docs/DEMO_SCRIPT.md` keeps "72/72 tests" because it matches the video. Everywhere else says 96/96.
+5. **Old video copies.** The old cut (v17, old visit 1 story) is still at https://youtu.be/dPfNbo41Crw (unlisted) and in the GitHub release `demo-video-2026-12-09`. Do not share them. The owner decides if they go.
 6. **Price or pilot offer.** Judges asked for one. Owner decision.
 7. **`npm audit` dev tools.** `tar`, `cross-spawn` and `glob` advisories are in build and test tools only (`@capacitor/cli`, `vite-plugin-pwa`). `npm audit --omit=dev` shows 0.
 8. **`uv sync` removes the photo model.** Always run `uv sync --extra vision`.
 9. **Local backend key.** Restart the backend with the Gemini key from `.env` before a live demo.
+10. **Eval Lab headline.** The product page card leads with the phone model (0.7% to 77.8%). The Eval Lab page and the video still lead with the 4B research model (0.7% to 89.6%). 4 judges flagged the mismatch. Owner decision.
+11. **Judge feedback outside the product page.** "Re-Send to Reonic HQ (58 warnings)" wording, the "Checklist Review" page title, German screens. See `docs/JUDGE_PANEL.md`, fourth run.
+12. **Returning visitors see the old page once.** The offline cache (PWA, `autoUpdate`) loads a new deploy in the background. The visitor sees it on the next visit.
 
 ## Next steps
 
-- `@rhaveen-sa`: decide items 5 and 6.
+- `@rhaveen-sa`: decide items 5, 6 and 10.
 - Any agent: follow [AGENTS.md](AGENTS.md). Branch from `origin/main`. Keep both deck copies identical. Run the judge panel (`docs/JUDGE_PANEL.md`) after a big change to the product page or the video.
 
 ## Backend and partner lane (state on 2026-11-29, kept for history)

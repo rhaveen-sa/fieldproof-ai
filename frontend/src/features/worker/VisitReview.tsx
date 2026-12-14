@@ -86,6 +86,12 @@ export function VisitReview({
   const sorted = sortReviewIssues(issues);
   const totalRisk = sorted.reduce((s, i) => s + (i.riskEur ?? 0), 0);
 
+  // The parent re-renders often while it records. A ref keeps the send timer from restarting.
+  const onSentRef = useRef(onSent);
+  useEffect(() => {
+    onSentRef.current = onSent;
+  }, [onSent]);
+
   useEffect(() => {
     headingRef.current?.focus();
   }, [stage]);
@@ -95,10 +101,10 @@ export function VisitReview({
     const id = window.setTimeout(() => {
       setSentAt(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
       setStage("sent");
-      onSent?.();
+      onSentRef.current?.();
     }, SEND_DURATION_MS);
     return () => window.clearTimeout(id);
-  }, [stage, onSent]);
+  }, [stage]);
 
   const shell = cn("flex flex-col", embedded ? "min-h-[32rem]" : "min-h-[calc(100dvh-9rem)]");
 
