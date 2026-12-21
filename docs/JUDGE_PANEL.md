@@ -71,7 +71,7 @@ One fresh agent per round played an office worker with no background. Each saw t
 | 2, corrected visit 1 | 8 | 7 | 7 | 7 | Fail. What, who and how were clear. The problem was a guess |
 | 3, problem first | 7 | 8 | 8 | 8 | **Pass.** All four points clear |
 
-Rounds 2 and 3 used the cover of video cut v18. The page now has cut v19: same text on the cover, but the installation shot shows the same house as the opening shot. After round 3, two small wording changes went in without another round: "records the talk with the owner" and "the installer's words". Still open: "[FP-01]" in the header means nothing to visitors, and the phone screen does not say which two costs make EUR 4,215. These are agents, not real people.
+Rounds 2 and 3 used the cover of video cut v18. The page now has cut v20: the same cover text over the two-installer roof shot. After round 3, two small wording changes went in without another round: "records the talk with the owner" and "the installer's words". Still open: "[FP-01]" in the header means nothing to visitors, and the phone screen does not say which two costs make EUR 4,215. These are agents, not real people.
 
 The results below are older. They describe the old visit 1 story (roof tiles, EUR 8,550), which was wrong and is gone since #97.
 
