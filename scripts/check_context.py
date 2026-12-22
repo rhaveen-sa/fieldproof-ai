@@ -29,7 +29,8 @@ BANNED = [
     (r"\b(?:46|32|24|57|51|56|60|64|68|28)\s?/\s?(?:46|32|24|57|51|56|60|64|68|28)\b", "stale test count; use docs/FACTS.md"),
     (r"\b(?:51 of 51|28 of 28)\b", "old test count; use docs/FACTS.md"),
     (r"`?7[24]/7[24]`?\s*(?:pytest|backend)|backend_tests-7[24]", "old backend test count; use docs/FACTS.md"),
-    (r"8,100|8\.100 ?€|\b5 risks worth|Five risks", "old Reonic visit 1 risk total (now 6 risks worth EUR 8,550); use docs/FACTS.md"),
+    (r"8,100|8\.100 ?€|\b[56] risks worth|(?:Five|Six) risks", "old Reonic visit 1 risk total (now EUR 4,215); use docs/FACTS.md"),
+    (r"beaver.tail|1 in 10 (?:checklist )?items", "old visit 1 story or fill rate; use docs/FACTS.md"),
     (r"Champion\s*4B|4B\s*Champion|4B beats the teacher", "the 4B is a research build, not the shipped model"),
     (r"Gemini once|one Gemini call|Single Gemini Pass|Big cloud AI", "the Gemini review runs 4 stages; say 'the Gemini review'"),
 ]

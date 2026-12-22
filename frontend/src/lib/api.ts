@@ -23,7 +23,21 @@ import type {
 /**
  * Runtime override for field phone tests: open the app with `?api=https://my-laptop.example:8000`.
  * The value is kept in localStorage. Use `?api=reset` to clear it. Only http(s) URLs are accepted.
+ * A crafted link must not send photos or signatures to a stranger: any host outside the laptop or
+ * the local network needs a clear yes from the user.
  */
+const API_BASE_KEY = "fp_api_base_v2";
+
+function isLocalNetworkHost(hostname: string): boolean {
+  return (
+    /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/i.test(hostname) ||
+    /^10\.\d+\.\d+\.\d+$/.test(hostname) ||
+    /^192\.168\.\d+\.\d+$/.test(hostname) ||
+    /^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(hostname) ||
+    /\.(local|localhost|test)$/i.test(hostname)
+  );
+}
+
 function resolveApiBase(): string {
   const fallback =
     (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ??
@@ -31,11 +45,20 @@ function resolveApiBase(): string {
   if (typeof window === "undefined") return fallback;
   try {
     const param = new URLSearchParams(window.location.search).get("api");
-    if (param === "reset") window.localStorage.removeItem("fp_api_base");
+    window.localStorage.removeItem("fp_api_base"); // old key, saved without a check
+    if (param === "reset") window.localStorage.removeItem(API_BASE_KEY);
     else if (param && /^https?:\/\//i.test(param)) {
-      window.localStorage.setItem("fp_api_base", new URL(param).origin);
+      const target = new URL(param);
+      const known = window.localStorage.getItem(API_BASE_KEY) === target.origin;
+      if (
+        known ||
+        isLocalNetworkHost(target.hostname) ||
+        window.confirm(`Send your photos, answers and signature to ${target.host}? Choose Cancel if you do not know this address.`)
+      ) {
+        window.localStorage.setItem(API_BASE_KEY, target.origin);
+      }
     }
-    const saved = window.localStorage.getItem("fp_api_base");
+    const saved = window.localStorage.getItem(API_BASE_KEY);
     if (saved && /^https?:\/\//i.test(saved)) return saved.replace(/\/$/, "");
   } catch {
     /* storage blocked: use build default */
@@ -105,7 +128,7 @@ function buildInlineDemoThumb(label: string, accent = "#ff5500"): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-/** Compressed copies of the real Reonic photos used by the saved visits in demo-pack/. */
+/** Compressed copies of Reonic's AI-generated challenge photos used by the saved visits in demo-pack/. */
 const DEMO_PACK_IMAGES = new Set([
   "Gemini_Generated_Image_1l7ird1l7ird1l7i.jpeg",
   "Gemini_Generated_Image_1q04fs1q04fs1q04.jpeg",
@@ -113,7 +136,10 @@ const DEMO_PACK_IMAGES = new Set([
   "Gemini_Generated_Image_2ev91n2ev91n2ev9.jpeg",
   "Gemini_Generated_Image_2lwd9u2lwd9u2lwd.jpeg",
   "Gemini_Generated_Image_3pcwxa3pcwxa3pcw.jpeg",
+  "Gemini_Generated_Image_5cq8xi5cq8xi5cq8.jpeg",
+  "Gemini_Generated_Image_6rqpx36rqpx36rqp.jpeg",
   "Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg",
+  "Gemini_Generated_Image_jjtt1yjjtt1yjjtt.jpeg",
 ]);
 
 /** Site photos bundled with the app (frontend/public/demo-pack/gallery). */
@@ -373,7 +399,7 @@ function buildOfflineFallbackAudit(
   );
   const autoRefiledTo = slotMismatch ? detectedSlot : null;
   const advisoryWarning = unrelatedClue
-    ? "Unrelated subject detected — does not match solar/electrical/heating site equipment. Retake or keep anyway."
+    ? "This photo does not show solar, electrical or heating equipment. Retake it or keep it anyway."
     : slotMismatch
     ? `Looks like ${detectedSlot} instead of ${cleanExpected}. Auto-filed to ${detectedSlot} (you can override).`
     : null;
@@ -672,11 +698,17 @@ export async function createCustomerLink(
   }
 }
 
+/** Sample links work without a server. Every other link must reach the real server. */
+function isSampleCheckToken(token: string): boolean {
+  return token === "demo" || token.startsWith("demo-") || /^visit_0[1-5]$/.test(token);
+}
+
 export async function fetchCustomerCheck(token: string): Promise<ApiResult<CustomerCheckLinkResponse>> {
   try {
     const data = await fetchJson<CustomerCheckLinkResponse>(`/api/verify/${encodeURIComponent(token)}`);
     return { data, source: "live" };
-  } catch {
+  } catch (err) {
+    if (!isSampleCheckToken(token)) throw err;
     const visitId = token.startsWith("demo-") ? token.replace("demo-", "") : "visit_01";
     return { data: getMockCustomerLink(getMockVisit(visitId), token), source: "mock_fallback" };
   }
@@ -729,13 +761,10 @@ export async function submitCustomerCheck(
       body: JSON.stringify(payload),
     });
     return { data, source: "live" };
-  } catch {
-    const visit = getMockVisit("visit_01");
-    visit.readiness_score = 100;
-    visit.missing_count = 0;
-    visit.conflict_count = 0;
-    visit.needs_human_count = 0;
-    return { data: visit, source: "mock_fallback" };
+  } catch (err) {
+    // Never show "sent" when a real link could not send.
+    if (!isSampleCheckToken(token)) throw err;
+    return { data: getMockVisit("visit_01"), source: "mock_fallback" };
   }
 }
 

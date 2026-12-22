@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: "FieldProof AI",
         short_name: "FieldProof",
-        description: "Offline Site-Visit Audit Agent for PV, Heat Pump, Battery & Wallbox",
+        description: "Site-visit copilot for solar and heat-pump installers. Know before install day.",
         theme_color: "#0a0a0a",
         background_color: "#0a0a0a",
         display: "standalone",

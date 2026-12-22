@@ -77,7 +77,7 @@ STAGE2_SYSTEM_PROMPT = (
     "Use canonical topics: roof_tile_type, roof_age, electrical_history, hot_water_supply, "
     "hot_water_space, indoor_access_width, neighbor_distance, ownership, timeline, "
     "listed_building, scaffolding, battery_location, wallbox_location, cable_routing, "
-    "enwg_14a_control, existing_system.\n"
+    "enwg_14a_control, existing_system, quoted_cost, included_in_offer.\n"
     "Rules:\n"
     "- For electrical_history use 'replacement_needed' (Diazed/Neozed screw fuses, wooden backing, "
     "missing SLS/APZ/zRFZ) or 'modern_compliant' (modern cabinet with SLS/APZ, no replacement needed).\n"
@@ -87,7 +87,22 @@ STAGE2_SYSTEM_PROMPT = (
     "WP/R290 Schutzbereich, BWWP, Eternit/Wellplatten, Leerrohr, Weisse Wanne, Kernbohrung, "
     "Mehrspartenhauseinfuehrung, Funkloch, Steuerbox/iMSys/EEBUS/Relais, Balkonkraftwerk, Bestands-PV, Solarthermie.\n"
     "- Mark verbal estimates such as 'I think', 'maybe', 'probably', 'vielleicht', 'eigentlich' or 'ich glaube' as "
-    "certainty: homeowner_guess. Never fabricate segment numbers or quotes."
+    "certainty: homeowner_guess. Never fabricate segment numbers or quotes.\n"
+    "- Copy each quote word for word from the one segment you name.\n"
+    "- When the consultant corrects the homeowner, emit the consultant's statement as its own claim with "
+    "certainty 'definite'.\n"
+    "- timeline is only about when the installation should happen. Use one of: 'ASAP', 'In 2-3 months', "
+    "'In 3-6 months', 'Later'. A number of months said by the homeowner beats words like 'next year'.\n"
+    "- For hot_water_supply emit one claim per device: 'Hot water tank', 'Instantaneous water heater' or 'Combi boiler'.\n"
+    "- For existing_system use 'none' when the homeowner says that this house has no solar system yet. "
+    "Ignore systems at other addresses.\n"
+    "- quoted_cost: emit it when the consultant names a price for EXTRA work on top of the normal offer, caused by "
+    "one of these hazards: METER_CABINET_REPLACEMENT, ASBESTOS_SUSPICION, HEAT_PUMP_CLEARANCE_OR_TANK, "
+    "CABLE_ROUTING_PENETRATION, INTERNET_CONTROL_BOX, EXISTING_SYSTEM_CONFLICT. claim_value is "
+    "'<HAZARD_CODE>: <whole euros in digits>', for example 'METER_CABINET_REPLACEMENT: 2900'. Quote the line where "
+    "the price is said. A low ceiling or narrow door that needs a special tank is HEAT_PUMP_CLEARANCE_OR_TANK.\n"
+    "- included_in_offer: emit it when the consultant says that such work is already part of the normal offer. "
+    "claim_value is the hazard code. A core hole through the wall is CABLE_ROUTING_PENETRATION."
 )
 
 STAGE34_SYSTEM_PROMPT = (
@@ -108,7 +123,10 @@ STAGE34_SYSTEM_PROMPT = (
     "ASBESTOS_SUSPICION (TRGS-519), HEAT_PUMP_CLEARANCE_OR_TANK (TA-LAERM / R290 Schutzbereich), "
     "CABLE_ROUTING_PENETRATION (DIN-18015 / Weisse Wanne), INTERNET_CONTROL_BOX (ENWG-14A Steuerbox/EEBUS), "
     "and EXISTING_SYSTEM_CONFLICT (VDE-AR-N-4105 Balkonkraftwerk/Bestands-PV/Solarthermie).\n"
-    "5. Output concise plain-English customer_question for every missing or conflict item."
+    "5. Output concise plain-English customer_question for every missing or conflict item.\n"
+    "6. Every filled value needs its proof: set evidence_segment to the segment number of the transcript claim, or "
+    "evidence_photo to the filename of the photo. If you have no proof, leave the item missing.\n"
+    "7. When the consultant corrected the homeowner on site, the consultant's statement counts. That is not a conflict."
 )
 
 
@@ -121,6 +139,8 @@ class _GeminiItemDecision(BaseModel):
     customer_question: str | None = None
     conflict_homeowner_claim: str | None = None
     conflict_photo_fact: str | None = None
+    evidence_segment: int | None = None
+    evidence_photo: str | None = None
 
 
 class _GeminiStage34Output(BaseModel):
@@ -145,7 +165,9 @@ def _call_gemini_interaction(
     from google import genai
 
     client = genai.Client(api_key=settings.gemini_api_key)
-    interaction = client.interactions.create(
+    # Stream the answer: the server closes a silent connection after about 60 s, and the long
+    # transcript and checklist calls need more than that.
+    events = client.interactions.create(
         model=settings.gemini_model,
         system_instruction=system_instruction,
         input=input_payload,
@@ -154,11 +176,30 @@ def _call_gemini_interaction(
             "mime_type": "application/json",
             "schema": response_schema,
         },
+        generation_config={"thinking_level": "low", "thinking_summaries": "auto"},
+        stream=True,
     )
-    output_text = getattr(interaction, "output_text", None)
-    if not output_text:
-        raise RuntimeError("Gemini interaction returned empty output_text")
-    return _strip_code_fences(str(output_text))
+    parts: list[str] = []
+    completed = False
+    for event in events:
+        if event.event_type == "step.delta" and getattr(event.delta, "type", "") == "text":
+            parts.append(event.delta.text)
+        elif event.event_type == "interaction.completed":
+            completed = True
+        elif event.event_type == "error":
+            raise RuntimeError(f"Gemini stream error: {getattr(event, 'error', None)}")
+    if not completed or not parts:
+        raise RuntimeError("Gemini stream ended without a full answer")
+    return _strip_code_fences("".join(parts))
+
+
+def _call_gemini_with_retry(**kwargs: Any) -> str:
+    """One more try when the connection drops on a long text call."""
+    try:
+        return _call_gemini_interaction(**kwargs)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Gemini call failed, trying once more: %s", exc)
+        return _call_gemini_interaction(**kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -577,9 +618,14 @@ def _deterministic_stage2_claims(transcript: list[TranscriptSegment]) -> Stage2T
             add("timeline", "ASAP")
         elif any(k in lower for k in ("2-3 months", "2 bis 3 monate", "zwei bis drei monate")):
             add("timeline", "In 2-3 months")
-        elif any(k in lower for k in ("3-6 months", "3 bis 6 monate", "drei bis sechs monate")):
+        elif any(
+            k in lower
+            for k in ("3-6 months", "4-6 months", "3 bis 6 monate", "drei bis sechs monate", "four, five, six months")
+        ):
             add("timeline", "In 3-6 months")
-        elif any(k in lower for k in ("spaeter", "later", "naechstes jahr", "next year")):
+        elif any(k in lower for k in ("spaeter", "later", "naechstes jahr", "next year")) and any(
+            k in lower for k in ("install", "project", "start", "beginn", "einbau", "projekt", "umsetz", "montage")
+        ):
             add("timeline", "Later")
 
         # Listed building
@@ -607,6 +653,72 @@ def _deterministic_stage2_claims(transcript: list[TranscriptSegment]) -> Stage2T
     return Stage2TranscriptResult(claims=claims)
 
 
+def _plain(text: str) -> str:
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
+def _keep_grounded_claims(
+    claims: list[TranscriptClaim],
+    transcript: list[TranscriptSegment],
+    voice_notes: list[str],
+) -> list[TranscriptClaim]:
+    """Keep only claims whose quote is really in the transcript. Correct a wrong line number."""
+    by_segment = {seg.segment: _plain(seg.text) for seg in transcript}
+    notes = _plain(" ".join(voice_notes))
+    kept: list[TranscriptClaim] = []
+    for claim in claims:
+        quote = _plain(claim.quote)
+        if not quote:
+            continue
+        if quote in by_segment.get(claim.segment, ""):
+            kept.append(claim)
+            continue
+        hits = [n for n, text in by_segment.items() if quote in text]
+        if hits:
+            nearest = min(hits, key=lambda n: abs(n - claim.segment))
+            kept.append(claim.model_copy(update={"segment": nearest}))
+        elif quote in notes:
+            kept.append(claim)
+        else:
+            logger.warning("Dropped a claim without a matching quote: %s", claim.topic)
+    return kept
+
+
+_CORRECTABLE_TOPICS = {"roof_tile_type", "roof_material", "electrical_history", "meter_cabinet"}
+
+
+def _drop_corrected_claims(claims: list[TranscriptClaim]) -> list[TranscriptClaim]:
+    """Drop a homeowner guess ("I think") that the consultant corrected within the next few lines.
+
+    A firm homeowner statement stays, so a planner still sees that conflict.
+    """
+    def corrected(claim: TranscriptClaim) -> bool:
+        return (
+            claim.speaker == "homeowner"
+            and claim.certainty == "homeowner_guess"
+            and claim.topic.lower() in _CORRECTABLE_TOPICS
+            and any(
+                c.speaker == "consultant"
+                and c.certainty == "definite"
+                and c.topic.lower() == claim.topic.lower()
+                and 0 < c.segment - claim.segment <= 4
+                and c.claim_value.lower() != claim.claim_value.lower()
+                for c in claims
+            )
+        )
+
+    return [c for c in claims if not corrected(c)]
+
+
+def _parse_quoted_cost(value: str) -> tuple[str, int] | None:
+    """Read 'METER_CABINET_REPLACEMENT: 3500' as (code, euros)."""
+    match = re.match(r"\s*([A-Z_]+)\s*:\s*(\d[\d.,]*)", value)
+    if not match:
+        return None
+    euros = int(re.sub(r"[.,]\d{2}$", "", match.group(2)).replace(",", "").replace(".", ""))
+    return (match.group(1), euros) if 50 <= euros <= 50_000 else None
+
+
 def stage2_extract_claims(
     transcript: list[TranscriptSegment],
     voice_notes: list[str],
@@ -619,13 +731,13 @@ def stage2_extract_claims(
                 "transcript": [seg.model_dump() for seg in transcript],
                 "voice_notes": voice_notes,
             }
-            raw = _call_gemini_interaction(
+            raw = _call_gemini_with_retry(
                 system_instruction=STAGE2_SYSTEM_PROMPT,
                 input_payload=json.dumps(payload),
                 response_schema=Stage2TranscriptResult.model_json_schema(),
             )
             parsed = Stage2TranscriptResult.model_validate_json(raw)
-            return parsed, True
+            return Stage2TranscriptResult(claims=_keep_grounded_claims(parsed.claims, transcript, voice_notes)), True
         except Exception as exc:  # noqa: BLE001
             logger.warning("Gemini Stage 2 failed; using deterministic fallback: %s", exc)
     return _deterministic_stage2_claims(transcript), False
@@ -717,7 +829,14 @@ def stage3_detect_conflicts(
     conflicts: dict[str, dict[str, Any]] = {}
 
     usable_photos = [p for p in photo_analyses if p.quality.usable]
+    claims = _drop_corrected_claims(claims)
     homeowner_claims = [c for c in claims if c.speaker == "homeowner"]
+    homeowner_hot_water = {
+        v
+        for c in homeowner_claims
+        if c.topic.lower() in {"hot_water_supply", "hot_water"}
+        for v in (_normalize_hot_water(c.claim_value) or _normalize_hot_water(c.quote))
+    }
 
     # 1. Hot water setup conflict (gas boiler with tank vs instantaneous heater)
     for photo in usable_photos:
@@ -726,7 +845,8 @@ def stage3_detect_conflicts(
             if fkey in {"hot_water_setup", "hot_water", "heating_system"}:
                 hw_photo_vals = _normalize_hot_water(fact.observed_value)
                 photo_val = hw_photo_vals[0] if hw_photo_vals else None
-                if not photo_val:
+                # A house can have a tank and a small heater. It is a conflict only if nobody named the one in the photo.
+                if not photo_val or photo_val in homeowner_hot_water:
                     continue
                 for hc in homeowner_claims:
                     if hc.topic.lower() in {"hot_water_supply", "hot_water"}:
@@ -767,13 +887,16 @@ def stage3_detect_conflicts(
 
             # 3. Roof tile conflict (corrugated fibre cement photo vs homeowner claiming standard tiles)
             if fkey in {"roof_tile_type", "asbestos_risk"} and _normalize_roof_tile(fact.observed_value) == "Corrugated fibre cement":
-                for hc in homeowner_claims:
+                roof_claims = homeowner_claims
+                if not any(c.topic.lower() in {"roof_tile_type", "roof_material"} for c in roof_claims):
+                    roof_claims = claims
+                for hc in roof_claims:
                     if hc.topic.lower() in {"roof_tile_type", "roof_material"}:
                         hc_tile = _normalize_roof_tile(hc.claim_value) or _normalize_roof_tile(hc.quote) or hc.claim_value
                         if hc_tile != "Corrugated fibre cement":
                             conflicts["roof_tile_type"] = {
                                 "winning_value": "Corrugated fibre cement",
-                                "homeowner_claim": f"Homeowner described {hc.claim_value} (segment {hc.segment}): \"{hc.quote}\"",
+                                "homeowner_claim": f"{hc.speaker.capitalize()} described {hc.claim_value} (segment {hc.segment}): \"{hc.quote}\"",
                                 "photo_fact": f"Photo {photo.filename} shows corrugated fibre cement roof panels.",
                                 "photo_file": photo.filename,
                                 "claim": hc,
@@ -808,8 +931,15 @@ def _default_customer_question(
     return f"Could you please confirm or provide: {item.label}?"
 
 
+def _rules_out_fibre_cement(text: str) -> bool:
+    """True for 'None visible (concrete tiles, not corrugated fibre cement)'."""
+    return bool(re.search(r"^\s*(no|none|kein\w*)\b|\b(no|not|without|kein\w*)\s+(corrugated|fib|eternit|asbest)", text.lower()))
+
+
 def _normalize_roof_tile(text: str) -> str | None:
     lower = text.lower()
+    if _rules_out_fibre_cement(text):
+        lower = re.sub(r"eternit|corrugated|fibre cement|fiber cement|faserzement|wellplatten", "", lower)
     if any(k in lower for k in ("eternit", "corrugated", "fibre cement", "fiber cement", "faserzement", "wellplatten")):
         return "Corrugated fibre cement"
     if any(k in lower for k in ("frankfurt", "frankfurter")):
@@ -887,12 +1017,18 @@ def _classify_meter_cabinet(text: str) -> Literal["Yes", "No"] | None:
     return None
 
 
+def _is_absence_clue(clue: str) -> bool:
+    """True for photo clues like 'no conduit visible' or 'verify before drilling'."""
+    return bool(re.search(r"\bvisible\b|\bverify\b|\bcheck\b|\bmust be\b", clue.lower()))
+
+
 def _extract_candidate_facts(
     photo_analyses: list[PhotoStage1Result],
     claims: list[TranscriptClaim],
     voice_notes: list[str],
 ) -> dict[str, Any]:
     """Consolidate Stage 1 photos, Stage 2 transcript claims and voice notes into typed signals."""
+    claims = _drop_corrected_claims(claims)
     usable_photos = [p for p in photo_analyses if p.quality.usable]
     voice_text = " ".join(voice_notes)
     voice_lower = voice_text.lower()
@@ -929,6 +1065,8 @@ def _extract_candidate_facts(
         "internet_control_box_flagged": False,
         "existing_system_flagged": False,
         "r290_schutzbereich_flagged": False,
+        "quoted_costs": {},
+        "included_in_offer": set(),
     }
 
     # Usable photo facts (highest trust)
@@ -942,7 +1080,7 @@ def _extract_candidate_facts(
                 signals["roof_tile_evidence"].append(ref)
                 if norm_tile == "Corrugated fibre cement":
                     signals["asbestos_flagged"] = True
-            elif fkey == "asbestos_risk":
+            elif fkey == "asbestos_risk" and not _rules_out_fibre_cement(fact.observed_value):
                 signals["asbestos_flagged"] = True
             elif fkey in {"meter_cabinet_age", "fuse_type", "meter_cabinet", "electrical"}:
                 cls = _classify_meter_cabinet(fact.observed_value)
@@ -963,6 +1101,16 @@ def _extract_candidate_facts(
     for claim in claims:
         ref = EvidenceRef(type="transcript", segment=claim.segment, quote=claim.quote, detail=claim.claim_value)
         topic = claim.topic.lower()
+        if topic == "quoted_cost":
+            # Only the consultant can quote a price.
+            quoted = _parse_quoted_cost(claim.claim_value) if claim.speaker == "consultant" else None
+            if quoted:
+                signals["quoted_costs"].setdefault(quoted[0], (quoted[1], ref))
+            continue
+        if topic == "included_in_offer":
+            if claim.speaker == "consultant":
+                signals["included_in_offer"].add(claim.claim_value.strip().upper())
+            continue
         if _has_no_tank_space(claim.quote) or _has_no_tank_space(claim.claim_value):
             signals["no_tank_space"] = True
 
@@ -1069,13 +1217,20 @@ def _extract_candidate_facts(
                 signals["hot_water_supply"].append(hw)
                 signals["hot_water_evidence"].append(vref)
 
-    all_text_lower = " ".join(
-        [voice_lower]
-        + [c.quote.lower() for c in claims]
-        + [" ".join(p.hazard_clues).lower() for p in usable_photos]
+    no_existing_system = any(
+        c.topic.lower() == "existing_system" and c.claim_value.strip().lower() in {"none", "no"} for c in claims
+    )
+    spoken_lower = " ".join([voice_lower] + [c.quote.lower() for c in claims if c.topic.lower() != "existing_system"])
+    if not no_existing_system:
+        spoken_lower += " " + " ".join(c.quote.lower() for c in claims if c.topic.lower() == "existing_system")
+    all_text_lower = " ".join([spoken_lower] + [" ".join(p.hazard_clues).lower() for p in usable_photos])
+    # "No LAN port visible" in a photo proves nothing. Only a clue about something seen or said may raise a risk.
+    proven_text_lower = " ".join(
+        [spoken_lower]
+        + [c.lower() for p in usable_photos for c in p.hazard_clues if not _is_absence_clue(c)]
     )
     if any(
-        k in all_text_lower
+        k in proven_text_lower
         for k in (
             "no conduit",
             "no empty conduit",
@@ -1091,7 +1246,7 @@ def _extract_candidate_facts(
     ):
         signals["cable_routing_flagged"] = True
     if any(
-        k in all_text_lower
+        k in proven_text_lower
         for k in (
             "no lan",
             "no ethernet",
@@ -1169,6 +1324,7 @@ def _build_flags(
             )
         )
 
+    quoted_costs: dict[str, tuple[int, EvidenceRef]] = signals.get("quoted_costs") or {}
     if TradeType.HEAT_PUMP in trades_in_scope:
         hp_reasons: list[str] = []
         nd = signals["neighbor_distance_m"]
@@ -1193,6 +1349,8 @@ def _build_flags(
         )
         if signals["no_tank_space"] and has_instantaneous:
             hp_reasons.append("Instantaneous water heater setup reports no space for a hot water storage tank.")
+        if not hp_reasons and "HEAT_PUMP_CLEARANCE_OR_TANK" in quoted_costs:
+            hp_reasons.append("The heat pump room needs a special tank or extra work.")
         if hp_reasons:
             flags.append(
                 VisitFlag(
@@ -1240,6 +1398,15 @@ def _build_flags(
                 citations=lookup_rule_citations("VDE-AR-N-4105"),
             )
         )
+
+    # Work that the offer already includes is not an extra cost.
+    included: set[str] = signals.get("included_in_offer") or set()
+    flags = [f for f in flags if f.code not in included or f.code in quoted_costs]
+    # A price that the consultant said at the visit beats the typical price.
+    for flag in flags:
+        if flag.code in quoted_costs:
+            flag.risk_eur, flag.risk_evidence = quoted_costs[flag.code]
+            flag.risk_basis = "quoted"
 
     conflict_items = [it for it in items.values() if it.status == ItemStatus.CONFLICT]
     if conflicts or conflict_items:
@@ -1307,7 +1474,7 @@ def _apply_live_stage34_overlay(
             "voice_notes": voice_notes,
             "existing_human_overrides": locked,
         }
-        raw = _call_gemini_interaction(
+        raw = _call_gemini_with_retry(
             system_instruction=STAGE34_SYSTEM_PROMPT,
             input_payload=json.dumps(payload),
             response_schema=_GeminiStage34Output.model_json_schema(),
@@ -1321,6 +1488,8 @@ def _apply_live_stage34_overlay(
                 {iid: val.value for iid, val in items.items()},
             )
         }
+        claim_by_segment = {c.segment: c for c in claims}
+        usable_files = {p.filename for p in photo_analyses if p.quality.usable}
         for dec in parsed.items:
             existing = items.get(dec.item_id)
             spec = schema_lookup.get(dec.item_id)
@@ -1328,6 +1497,18 @@ def _apply_live_stage34_overlay(
                 continue
             if spec.type in {ItemType.TITLE, ItemType.DESCRIPTION, ItemType.SIGNATURE}:
                 continue
+            proof: list[EvidenceRef] = []
+            if dec.evidence_segment in claim_by_segment:
+                said = claim_by_segment[dec.evidence_segment]
+                proof.append(
+                    EvidenceRef(type="transcript", segment=said.segment, quote=said.quote, detail=said.claim_value)
+                )
+            if dec.evidence_photo in usable_files:
+                proof.append(EvidenceRef(type="photo", file=dec.evidence_photo, detail=dec.note))
+            # No proof, no answer. An item that is already filled from the rules keeps its own proof.
+            if dec.status in {"filled", "conflict"} and spec.type != ItemType.IMAGE and not proof:
+                continue
+            before = existing.value
             if spec.type == ItemType.RADIO and dec.value is not None:
                 matched = _match_option(str(dec.value), spec.options)
                 if matched is None:
@@ -1341,6 +1522,8 @@ def _apply_live_stage34_overlay(
                 existing.value = dec.value.strip()
             elif spec.type == ItemType.IMAGE:
                 continue
+            if proof and (existing.value != before or not existing.evidence):
+                existing.evidence = proof
             if dec.status == "conflict":
                 existing.status = ItemStatus.CONFLICT
             elif dec.status == "filled" and existing.value not in (None, "", []):
@@ -1528,7 +1711,7 @@ def stage4_assemble_checklist(
                 target.conflict_homeowner_claim = info["homeowner_claim"]
                 target.conflict_photo_fact = info["photo_fact"]
                 target.customer_question = info["question"]
-                target.note = "Photo fact disagrees with homeowner statement; human planner confirmation required."
+                target.note = "The photo and the homeowner disagree. A planner must decide."
                 hc: TranscriptClaim = info["claim"]
                 target.evidence = [
                     EvidenceRef(type="photo", file=info["photo_file"], detail=info["photo_fact"]),

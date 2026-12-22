@@ -532,7 +532,7 @@ export function ChecklistPreview() {
             </section>
           ))}
           <p className="flex items-center gap-1.5 text-xs text-ink-muted">
-            <UserCheck className="h-3.5 w-3.5" /> This page shows an example visit, so you can see a complete Reonic checklist. The real Reonic visits are in the Office Desk.
+            <UserCheck className="h-3.5 w-3.5" /> This page shows an example visit, so you can see a complete Reonic checklist. The recorded Reonic visits are in the Office Desk.
           </p>
         </div>
       </div>

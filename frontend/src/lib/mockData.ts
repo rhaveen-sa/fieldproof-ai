@@ -20,9 +20,9 @@ export const DEMO_VISITS: DemoVisitMeta[] = [
 ];
 
 export const REAL_REONIC_VISITS: Array<{ idx: number; id: string; label: string; summary: string }> = [
-  { idx: 1, id: "reonic_1", label: "Reonic #1", summary: "Real Reonic 324-seg transcript + 48-photo pack (HP + PV)" },
-  { idx: 2, id: "reonic_2", label: "Reonic #2", summary: "Real Reonic 334-seg transcript + 48-photo pack (PV + Battery + HP)" },
-  { idx: 3, id: "reonic_3", label: "Reonic #3", summary: "Real Reonic 292-seg transcript + 48-photo pack (Oil -> HP)" },
+  { idx: 1, id: "reonic_1", label: "Reonic #1", summary: "Recorded conversation, AI-made sample photos (heat pump and solar)" },
+  { idx: 2, id: "reonic_2", label: "Reonic #2", summary: "Recorded conversation, AI-made sample photos (solar, battery and heat pump)" },
+  { idx: 3, id: "reonic_3", label: "Reonic #3", summary: "Recorded conversation, AI-made sample photos (oil heating to heat pump)" },
 ];
 
 const NOW = "2026-11-28T12:00:00Z";
@@ -149,7 +149,7 @@ function makeBaseVisit(
       },
       photo_house_connection_box: {
         item_id: "photo_house_connection_box",
-        label: "Photo of House Connection Box (HAK)",
+        label: "Photo of the house connection box",
         type: "Image",
         block_id: "pv",
         segment_id: "pv_electrical",
@@ -157,12 +157,12 @@ function makeBaseVisit(
         status: "missing",
         confidence: null,
         evidence: [],
-        customer_question: "Please take one clear photo of the HAK main connection box.",
+        customer_question: "Please take one clear photo of the grey box where the power cable enters your house. Keep its cover closed.",
         human_locked: false,
       },
       photo_equipotential_bonding: {
         item_id: "photo_equipotential_bonding",
-        label: "Photo of Main Equipotential Bonding (PAS)",
+        label: "Photo of the grounding rail",
         type: "Image",
         block_id: "pv",
         segment_id: "pv_electrical",
@@ -170,7 +170,7 @@ function makeBaseVisit(
         status: "missing",
         confidence: null,
         evidence: [],
-        customer_question: "Please upload a clear photo of the main grounding rail (PAS).",
+        customer_question: "Please take one clear photo of the metal rail with the green and yellow cables. It is often on the basement wall.",
         human_locked: false,
       },
       hot_water_supply: {

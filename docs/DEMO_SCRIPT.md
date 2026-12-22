@@ -10,7 +10,7 @@ Numbers come from [FACTS.md](FACTS.md) only.
 3. Warm Reonic visit 1: open [127.0.0.1:5173/planner?visit=reonic_1](http://127.0.0.1:5173/planner?visit=reonic_1) once. It must load at once.
 4. Put 2 photos on the desktop for the upload:
    - **Old fuse box:** `data/reonic-challenge/images/Gemini_Generated_Image_hsizg1hsizg1hsiz.jpeg`
-   - **Roof:** `data/reonic-challenge/images/Gemini_Generated_Image_j2dsl7j2dsl7j2ds.jpeg` (old fibre cement roof)
+   - **Roof:** `data/reonic-challenge/images/Gemini_Generated_Image_ud0zlwud0zlwud0z.jpeg` (concrete tile roof)
 5. Open 3 browser tabs: `/worker` (phone size: DevTools, iPhone 15), `/planner?visit=reonic_1` and `/verify/demo`.
 6. Turn on the screen recorder (macOS: `Cmd+Shift+5`). Turn off notifications.
 
@@ -24,8 +24,8 @@ Numbers come from [FACTS.md](FACTS.md) only.
 | 0:35 | Field App, photo result | Point at the warning | "Old fuse box. It must be replaced, about EUR 2,500. Gradium reads the warning out loud. The app also tells me which photo I still need." |
 | 0:50 | Field App | Upload the **roof** photo. Click **Next photo** | "If the photo model is unsure, the slot I picked wins." |
 | 0:58 | Field App, review | Click **Send to the office**. Show **Critical: check before sending**. Click **Confirm & send** | "I see the critical points first. I can always send. The app never blocks me." |
-| 1:10 | **Office Desk** `/planner?visit=reonic_1` | Open the red mismatch card | "In the office, the Gemini review compares what the owner said with the photos. This is real Reonic visit 1. The owner said clay tiles. The photos show fibre cement panels, which can contain asbestos." |
-| 1:28 | Office Desk, or pitch slide 8 (EUR 8,550) | Point at the risk total | "One visit. 6 risks worth EUR 8,550. All found before install day." |
+| 1:10 | **Office Desk** `/planner?visit=reonic_1` | Click **Meter cabinet replacement** | "In the office, the Gemini review reads the photos and the conversation. This is recorded Reonic visit 1. The consultant said: this whole cabinet has to go. FieldProof saved the line, the photo and the price." |
+| 1:28 | Office Desk, or pitch slide 8 (EUR 4,215) | Point at the risk total | "One visit. EUR 4,215 of extra cost. Known before install day, with the words that prove it." |
 | 1:35 | Office Desk | Click **Send Report to Reonic HQ**. Click **Preview Reonic JSON** | "The planner exports the Reonic checklist for HQ. Every answer links to its photo." |
 | 1:43 | **Homeowner Link** `/verify/demo` | Show the signature box | "The homeowner sends a missing photo and signs later by link. The AI never signs." |
 | 1:50 | Pitch slide 5 (Results) | none | "Our offline model went from 0.7% to 77.8% after training. The big cloud model gets 79.6%. Aikido scanned the code: 0 open issues. ClickHouse stores every test run. Try it yourself: the links are at the top of our README." |
@@ -35,7 +35,7 @@ Numbers come from [FACTS.md](FACTS.md) only.
 Follows the 4 beats Reonic asked for. Screen cues are in brackets.
 
 **Hook** [Pitch slide 8]
-1. One real Reonic site visit. 6 risks worth EUR 8,550. All found before install day.
+1. One recorded Reonic site visit. EUR 4,215 of extra cost. Known before install day.
 2. Today, someone fills the Reonic checklist by hand after each visit. It is slow, and things get missed.
 3. They miss an old meter cabinet, an asbestos roof or a photo nobody took.
 4. FieldProof is a copilot for this. It reads the photos and the conversation and fills the checklist for you. It flags what is missing or does not match.
@@ -51,14 +51,14 @@ Follows the 4 beats Reonic asked for. Screen cues are in brackets.
 10. The planner can change any answer. The checklist updates at once.
 
 **3. Gaps and conflicts** [Office Desk, red conflict card]
-11. Here is a conflict. The homeowner said clay tiles. The photos show fibre cement, which can contain asbestos.
+11. The owner guessed the roof tiles wrong. The consultant corrected it. FieldProof kept the right answer, with the quote.
 12. FieldProof flags it. The planner trusts the photo, and the answer is fixed.
 13. A photo is missing? The homeowner sends it later by link and signs. The AI never signs.
 
 **4. How we know it works** [Pitch slide 6, then slide 10]
 14. We tested it on 10 visits where we wrote the right answers first. It caught every hazard and every conflict.
 15. ClickHouse stores every test run, so we can compare each change.
-16. Where it still fails: on real visits, the Gemini review fills about 1 in 10 items. It never guesses. The planner fills the rest, with the proof in front of them.
+16. Where it still fails: on recorded visit 1, the Gemini review filled 23 of 64 items. It never guesses. The planner fills the rest, with the proof in front of them.
 17. On site, a small offline model trained with Distil Labs warns about an old fuse box in about 1.5 seconds. It needs no signal.
 18. Find the gaps before install day, not on it. The links are at the top of our README.
 
@@ -70,7 +70,7 @@ Follows the 4 beats Reonic asked for. Screen cues are in brackets.
 
 ## Honest limits (say them if a judge asks)
 
-- The online review fills about 1 in 10 checklist items. The offline warnings are the strong part.
+- The online review filled 23 of 64 checklist items on recorded visit 1. A person answers the rest.
 - "Send Report to Reonic HQ" shows the report. It does not post to a Reonic server yet.
 - Tavily uses saved citations, because there is no key.
 
@@ -83,9 +83,9 @@ Follows the 4 beats Reonic asked for. Screen cues are in brackets.
 | 3 | Advisory, never blocking |
 | 4 | How it works: 3 steps |
 | 5 | Results: 0.7% to 77.8% |
-| 6 | Tests: 76/76, 72/72, Aikido |
-| 7 | Real Reonic visit: clay tiles vs fibre cement |
-| 8 | One visit: 6 risks, EUR 8,550 |
+| 6 | Tests: 84/84, 120/120, Aikido |
+| 7 | One recorded visit: "this whole cabinet has to go" |
+| 8 | One visit: 2 extra costs, EUR 4,215 |
 | 9 | Who it helps |
 | 10 | Honest limits |
 | 11 | Live demo link |

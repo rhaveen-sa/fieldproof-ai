@@ -258,6 +258,9 @@ class VisitFlag(BaseModel):
     code: str
     rule: str
     risk_eur: int = 0
+    # "quoted": the consultant said this price at the visit (see risk_evidence). "typical": a usual price, not a quote.
+    risk_basis: Literal["typical", "quoted"] = "typical"
+    risk_evidence: EvidenceRef | None = None
     text: str
     citations: list[ComplianceCitation] = Field(default_factory=list)
 

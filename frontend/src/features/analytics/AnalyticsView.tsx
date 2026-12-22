@@ -21,7 +21,7 @@ export function AnalyticsView() {
       <div className="space-y-10">
         <header className="space-y-3">
           <h1 className="text-4xl font-bold leading-none tracking-[-0.03em] text-ink lg:text-5xl">
-            ClickHouse Eval Lab
+            Test results · ClickHouse Eval Lab
           </h1>
           <p className="max-w-[32rem] text-sm text-ink-muted">
             Eval runs and planner corrections, stored in ClickHouse.

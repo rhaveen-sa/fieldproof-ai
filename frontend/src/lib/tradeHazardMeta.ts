@@ -110,6 +110,13 @@ const HAZARD_META_BY_CODE: Record<string, HazardMeta> = {
     meaning: "The outdoor unit may be too loud at night. It needs more distance.",
     category: "Acoustic",
   },
+  HEAT_PUMP_CLEARANCE_OR_TANK: {
+    code: "HEAT_PUMP_CLEARANCE_OR_TANK",
+    ruleBadge: "TA-LAERM",
+    shortTitle: "The heat pump spot is too tight",
+    meaning: "The spot is too small, too low or too close to a neighbour. It needs special parts or extra work.",
+    category: "Space",
+  },
   CABLE_ROUTING_PENETRATION: {
     code: "CABLE_ROUTING_PENETRATION",
     ruleBadge: "DIN-18015",
@@ -180,6 +187,20 @@ export function getHazardMeta(code: string, rule?: string): HazardMeta {
     meaning: "Check this before the install day.",
     category: "Compliance",
   };
+}
+
+/** Where the euro amount comes from: words said at the visit, or a usual price. */
+export function priceSource(flag: {
+  risk_eur?: number;
+  risk_basis?: string;
+  risk_evidence?: { segment?: number | null; quote?: string | null } | null;
+}): string {
+  if (!flag.risk_eur) return "";
+  if (flag.risk_basis !== "quoted") return "Typical price, not a quote.";
+  const said = flag.risk_evidence;
+  if (!said?.quote) return "Price said at the visit.";
+  const first = /^.*?[.!?](?=\s|$)/.exec(said.quote)?.[0] ?? said.quote;
+  return `Price said at the visit: “${first}”${said.segment ? ` (line ${said.segment})` : ""}`;
 }
 
 /** Plain cost line for the screen, e.g. "Extra cost if missed: about EUR 2,500". */
