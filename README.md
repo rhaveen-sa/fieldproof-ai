@@ -4,7 +4,7 @@
 
 [![Product page](https://img.shields.io/badge/Product_page_%2B_demo-open-ff5500)](https://rhaveen-sa.github.io/fieldproof-ai/)
 [![Pitch deck](https://img.shields.io/badge/Pitch_deck-open-111111)](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
-[![Demo video](https://img.shields.io/badge/Demo_video-YouTube-ff0000)](https://youtu.be/3DTJL14hhFI)
+[![Demo video](https://img.shields.io/badge/Demo_video-YouTube-ff0000)](https://youtu.be/r9eoGaASL-I)
 ![Backend tests](https://img.shields.io/badge/backend_tests-84%2F84-2ea44f)
 ![Browser tests](https://img.shields.io/badge/browser_tests-120%2F120_on_4_devices-2ea44f)
 [![Aikido](https://img.shields.io/badge/Aikido-0_open_issues-2ea44f)](docs/AIKIDO_SCAN.md)
@@ -12,7 +12,7 @@
 
 > **Judges, start here.**
 > **Open:** [the product page](https://rhaveen-sa.github.io/fieldproof-ai/): what it is in two lines, the demo video, then one click into each view.
-> **Watch:** [the 2:26 demo video on YouTube](https://youtu.be/3DTJL14hhFI) (or [on the product page](https://rhaveen-sa.github.io/fieldproof-ai/#demo))
+> **Watch:** [the 2:26 demo video on YouTube](https://youtu.be/r9eoGaASL-I) (or [on the product page](https://rhaveen-sa.github.io/fieldproof-ai/#demo))
 > **Try it:** [Field App (consultant)](https://rhaveen-sa.github.io/fieldproof-ai/worker) · [Office Desk (planner, recorded visit 1)](https://rhaveen-sa.github.io/fieldproof-ai/planner?visit=reonic_1) · [Reonic HQ report](https://rhaveen-sa.github.io/fieldproof-ai/checklist-preview) · [Homeowner Link](https://rhaveen-sa.github.io/fieldproof-ai/verify/demo) · [Stage view](https://rhaveen-sa.github.io/fieldproof-ai/stage?visit=reonic_1)
 > **Proof:** [Partner proof](docs/PARTNER_PROOF.md) · [Judge panel](docs/JUDGE_PANEL.md) · [Aikido security scan](docs/AIKIDO_SCAN.md) · [Verified numbers](docs/FACTS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Pitch deck](https://rhaveen-sa.github.io/fieldproof-ai/pitch.html)
 
@@ -20,7 +20,7 @@ Built for the **Reonic: Site Visit Copilot** track at Big Berlin Hack 2026.
 
 ## Product tour: one recorded visit, every view (2 minutes, nothing to install)
 
-**Watch first:** [the demo video](https://youtu.be/3DTJL14hhFI). A consultant photographs an old fuse box in a basement with no signal. FieldProof warns on the spot. In the office it fills the Reonic checklist, with proof for every answer. In recorded visit 1 it found EUR 4,215 of extra cost before install day: a new meter cabinet (EUR 3,500) and a special tank for a low basement (EUR 715).
+**Watch first:** [the demo video](https://youtu.be/r9eoGaASL-I). A consultant photographs an old fuse box in a basement with no signal. FieldProof warns on the spot. In the office it fills the Reonic checklist, with proof for every answer. In recorded visit 1 it found EUR 4,215 of extra cost before install day: a new meter cabinet (EUR 3,500) and a special tank for a low basement (EUR 715).
 
 Recorded Reonic visit 1 is already filled in. The conversation is real. The photos are AI-generated samples from the Reonic challenge, and we matched them to the conversation. Open the links in order:
 
